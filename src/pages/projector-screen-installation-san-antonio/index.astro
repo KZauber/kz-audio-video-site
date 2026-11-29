@@ -1,0 +1,308 @@
+---
+/**
+ * Projector and screen installation (Kelly approved 2026-11-29, after the five companies that beat KZ
+ * on the Google map all showed a separate page for it).
+ *
+ * Facts on this page come only from: KZ's Google listing ("Projector and screen installation: Projector
+ * mounting, screen install and picture setup"; "4K and 8K projector systems with fixed or motorized
+ * screens ... From $3,500"), /home-theater-cost-san-antonio/ (projector and screen ranges, the Boerne
+ * quote), the project pages linked below, /home-theater-guide/ and /projector-vs-tv-home-theater/.
+ * Every price names KZ in the same sentence. FAQ questions are real Google "People also ask" questions,
+ * logged with their source in the SocialMedia repo, kz/website/faq-source-log.md (2026-11-29).
+ *
+ * Not this page's job: projector vs TV, micro LED vs projector, and how dark a projector room must be.
+ * Those guides already exist and are linked, not repeated.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/sections/HeroSection.astro';
+import TrustBar from '../../components/sections/TrustBar.astro';
+import ProjectsGrid from '../../components/sections/ProjectsGrid.astro';
+import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
+import FAQAccordion from '../../components/sections/FAQAccordion.astro';
+import CTASection from '../../components/sections/CTASection.astro';
+import LowVoltageFirst from '../../components/sections/LowVoltageFirst.astro';
+import { MONTY_HEINS } from '../../data/reviews';
+
+const PAGE_URL = 'https://kzaudioandvideo.com/projector-screen-installation-san-antonio/';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Projector and Screen Installation San Antonio TX",
+  "serviceType": "Projector and screen installation",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "KZ Audio & Video",
+    "url": "https://kzaudioandvideo.com",
+    "telephone": "+12109814098"
+  },
+  "areaServed": "San Antonio, TX",
+  "description": "Projector mounting, screen installation and picture setup for home theaters, media rooms and covered patios in San Antonio TX: 4K and 8K projectors with fixed-frame or motorized screens.",
+  "url": PAGE_URL
+};
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kzaudioandvideo.com" },
+    { "@type": "ListItem", "position": 2, "name": "Home Theater Installation San Antonio TX", "item": "https://kzaudioandvideo.com/home-theater-installation-san-antonio-tx/" },
+    { "@type": "ListItem", "position": 3, "name": "Projector and Screen Installation San Antonio" }
+  ]
+};
+
+// Real KZ jobs with a projector, each linked to its own project page. Photos are the jobs' own.
+const projects = [
+  {
+    title: 'Epson Laser Projector and Fixed-Frame Screen',
+    location: 'Stone Oak, San Antonio, TX',
+    service: 'Projector',
+    description: 'Epson laser projector, Screen Innovations fixed-frame screen and Martin Logan on-wall speakers, from prewire through the final walkthrough.',
+    imageSrc: '/images/projects/asanka-theater/Epson-projector-san-antonio-theater.jpg',
+    imageAlt: 'Epson laser projector on a ceiling mount in a KZ home theater in Stone Oak, San Antonio',
+    href: '/projects/stone-oak-home-theater-epson-martin-logan/',
+  },
+  {
+    title: 'JVC Projector in a Star Wars Theater',
+    location: 'San Antonio, TX',
+    service: 'Projector',
+    description: 'JVC projector on a fixed-frame screen with Dolby Atmos surround, in a dedicated theater built around the owner\'s collection.',
+    imageSrc: '/images/projects/davids-theater/home-theater-jvc.jpeg.jpg',
+    imageAlt: 'Fixed-frame projection screen between lit display shelves in a KZ Star Wars theater in San Antonio',
+    href: '/projects/star-wars-home-theater-san-antonio/',
+  },
+  {
+    title: 'Outdoor Projector by the Pool',
+    location: 'San Antonio, TX',
+    service: 'Outdoor Projector',
+    description: 'A projector ceiling-mounted under a limestone arch on a covered patio, with the picture facing the pool and rock speakers across the yard.',
+    imageSrc: '/images/projects/outdoor-av/san-antonio-projector-pool.jpg',
+    imageAlt: 'Projected picture on an outdoor screen on a covered patio beside a pool in San Antonio, Texas',
+    href: '/projects/hill-country-outdoor-av-pool/',
+  },
+];
+
+// Real questions only: Google "People also ask" for "projector screen installation",
+// San Antonio, 2026-11-29 (DataForSEO live SERP). Logged in kz/website/faq-source-log.md.
+const faqs = [
+  {
+    question: 'How much does it cost to mount a projector?',
+    answer: "At KZ Audio & Video, a projector and screen system starts at $3,500 installed. An entry-level 4K projector with a quality fixed-frame screen runs $3,500 to $8,000 installed at KZ, and a laser projector with a larger or motorized screen runs $8,000 to $18,000 or more. What moves the number is the projector, the size and type of screen, and whether the power and HDMI can go in before drywall or have to be fished through a finished ceiling. For a real example, a theater KZ quoted in Boerne in October 2026 paired an Epson LS12000 4K laser projector with a 150-inch fixed screen, and KZ's quote put the two at about $8,600 at manufacturer retail, before wiring and installation. We give you a written quote after we measure the room.",
+  },
+  {
+    question: 'What is the best way to mount a projector on the ceiling?',
+    answer: "Start from the screen, not the ceiling. The screen size comes from the seats, and the projector goes where its lens needs to sit to fill that screen: a standard throw projector needs about 10 to 14 feet for a 100 to 120 inch picture, and a short throw projector about 3 to 6 feet. The mount is secured into the framing or proper anchors and lined up with the screen, with the power and HDMI run inside the ceiling to that exact spot so no cables hang down. In a new build, KZ runs projector power and signal to the ceiling mount point at framing, before drywall. In a finished room, we fish the wire through the ceiling. Once the projector is up, we square the picture to the screen edges, focus it, and measure color and brightness with a meter.",
+  },
+  {
+    question: 'Is it worth getting a projector screen?',
+    answer: "For a projector that will be the main picture in the room, yes. A screen made for projection is sized to the seats, and every dedicated theater on our projects page runs one, including a Screen Innovations fixed-frame screen in Stone Oak and a fixed-frame screen in the Star Wars theater in San Antonio. If the room gets daylight you cannot fully block, the screen matters even more: an ambient light rejecting screen is the single most effective upgrade for a projector in a room with any ambient light, as our projector room lighting guide explains. If the room is bright all day, a large TV or a micro LED wall may suit it better, and we will tell you so on the consultation.",
+  },
+  {
+    question: 'How to setup a projector screen at home?',
+    answer: "Plan it in this order. First, size the screen to the seats: for a 4K picture, sit about 1 to 1.5 times the screen's diagonal away, so a seat 10 feet back works with a screen of about 80 to 120 inches. Second, set the height so the center of the screen sits near seated eye level, not high on the wall. Third, place the projector at the distance its lens needs for that screen size, and run its power and HDMI inside the ceiling or wall. Fourth, mount the screen level, leaving room for the front speakers at its edges and the center speaker above or below it. Last, set up the picture: square it to the screen edges, focus it, then measure color and brightness with a meter. That is the order KZ follows on every projector install.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    "name": question,
+    "acceptedAnswer": { "@type": "Answer", "text": answer },
+  })),
+};
+
+const featured = MONTY_HEINS;
+---
+
+<BaseLayout
+  title="Projector Installation San Antonio TX | KZ Audio & Video"
+  description="Projector and screen installation in San Antonio TX by KZ Audio & Video: 4K and 8K projectors, fixed or motorized screens and picture setup. (210) 981-4098."
+  schema={[schema, breadcrumb, faqSchema]}
+>
+
+  <HeroSection
+    overline="Projectors · Screens · San Antonio"
+    heading="Projector and Screen Installation in San Antonio TX"
+    subhead="KZ Audio & Video mounts the projector, installs the screen and sets up the picture for home theaters, media rooms and covered patios across San Antonio and the Texas Hill Country."
+    imageSrc="/images/projects/asanka-theater/screen-innovations-projector-screen-san-antonio.jpg"
+    imageAlt="Screen Innovations fixed-frame projection screen with Martin Logan on-wall speakers in a KZ home theater in Stone Oak, San Antonio"
+    imagePosition="object-center"
+    compact={true}
+    scrim={0.55}
+  />
+
+  <TrustBar />
+
+  <!-- Self-contained answer, written to be quoted. Prices: /home-theater-cost-san-antonio/ and the
+       Google listing ("From $3,500"). -->
+  <section id="projector-installation-san-antonio" class="section bg-charcoal">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7">
+          <p class="overline mb-3">The Short Answer</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">Projector and Screen Installation in San Antonio</h2>
+          <p class="text-body-lg text-stone leading-relaxed">
+            KZ Audio &amp; Video installs projectors and screens in dedicated theaters, media rooms and covered patios across San Antonio and the Texas Hill Country, and has been in the audio business since 1999. We size the screen to the seats, mount the projector where its lens needs to sit, run the power and HDMI inside the walls and ceiling, and set up the picture with a meter so color and brightness suit the room. We install 4K and 8K projectors with fixed-frame or motorized screens. At KZ, an entry-level 4K projector with a fixed-frame screen runs $3,500 to $8,000 installed, and a laser projector with a larger or motorized screen runs $8,000 to $18,000 or more. In a new build, the projector power and signal go in at framing, before drywall. Our own crew does the work, and every project starts with a free in-home consultation and a written quote.
+          </p>
+        </div>
+        <div class="lg:col-span-5 card p-7">
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-4">What to settle before you pick a projector</h3>
+          <ul class="flex flex-col gap-3">
+            {[
+              "How far from the screen will the seats be?",
+              "How much daylight reaches the screen wall?",
+              "Can the power and HDMI run inside the ceiling to the mount?",
+              "Who sets up the picture, and do they measure it?",
+            ].map((q) => (
+              <li class="flex gap-3 text-body-sm text-stone leading-relaxed">
+                <svg class="flex-shrink-0 mt-1 text-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>{q}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/projector-vs-tv-home-theater/" class="btn-text text-sm cursor-pointer">Projector or TV? &rarr;</a>
+            <a href="/how-far-to-sit-from-tv/" class="btn-text text-sm cursor-pointer">Screen size from your seats &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What the install covers. Each card is backed by the Google listing, the theater guide or a project page. -->
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">What We Install</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">What a KZ Projector Installation Includes</h2>
+      <p class="text-body-lg text-stone mb-12 max-w-2xl">
+        Projector mounting, screen installation and picture setup, planned around the seats and the light in your room.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          {
+            title: '4K and 8K Projectors',
+            desc: 'Lamp or laser, matched to the screen size, the seating distance and how much light the room gets. Epson and JVC projectors run in theaters on our projects page.',
+          },
+          {
+            title: 'Fixed-Frame Screens',
+            desc: 'A screen in a fixed frame on the screen wall, sized to the seats. Our Stone Oak and Star Wars theaters both run fixed-frame screens.',
+          },
+          {
+            title: 'Motorized Screens',
+            desc: 'A screen that drops when the movie starts and rolls back up after, for a media room in a family room or bonus room.',
+          },
+          {
+            title: 'Ceiling Mount and Placement',
+            desc: 'The projector goes where its lens needs to sit for the screen size, on a mount secured into the framing, with every wire inside the ceiling.',
+          },
+          {
+            title: 'Picture Setup',
+            desc: 'The picture squared to the screen edges and focused, then color and brightness measured with a meter instead of set by eye.',
+          },
+          {
+            title: 'One Button for the Room',
+            desc: 'Projector, screen, sound and lights on one remote or keypad, so one button dims the lights, drops the screen and starts the movie.',
+          },
+        ].map(({ title, desc }) => (
+          <div class="card p-7 flex flex-col gap-3">
+            <h3 class="font-sans font-semibold text-h4 text-warm-white">{title}</h3>
+            <p class="text-body-sm text-stone leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- The choosing questions already have their own guides. Link them, do not repeat them. -->
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <p class="overline mb-3">Before You Choose</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">Picking the Projector, the Screen and the Room</h2>
+      <p class="text-body-lg text-stone mb-10 max-w-2xl">
+        The right projector depends on the room. These guides answer the questions that come before the install.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {[
+          { href: '/projector-vs-tv-home-theater/', title: 'Projector vs TV for a Home Theater', desc: 'Which one fits your room, screen sizes and cost, lamp or laser, and how much throw distance a projector needs.' },
+          { href: '/projector-room-lighting/', title: 'Does a Projector Room Need to Be Dark?', desc: 'How much light a projector can handle, and what a light rejecting screen changes.' },
+          { href: '/how-far-to-sit-from-tv/', title: 'How Far Should You Sit From the Screen?', desc: 'Screen size from your seating distance, the same rule we use to size a projector screen.' },
+          { href: '/micro-led-wall-vs-projector/', title: 'Micro LED Wall vs Projector', desc: 'When a bright room calls for a micro LED wall instead of projection.' },
+        ].map(({ href, title, desc }) => (
+          <a href={href} class="card card-hover p-7 flex flex-col gap-3 group no-underline cursor-pointer">
+            <h3 class="font-sans font-semibold text-h4 text-warm-white">{title}</h3>
+            <p class="text-body-sm text-stone leading-relaxed flex-1">{desc}</p>
+            <span class="btn-text text-sm">Read the guide &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProjectsGrid
+    projects={projects}
+    overline="Real KZ Jobs"
+    heading="Projectors and Screens KZ Has Installed"
+    intro="Each of these was installed by our own crew. Open any one for the full project."
+    bg="bg-slate-surface"
+  />
+
+  <TestimonialsSection featured={featured} />
+
+  <!-- Prices: /home-theater-cost-san-antonio/ (projector and screen answer, and the Boerne quote). -->
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">Investment Guide</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">What Projector and Screen Installation Costs at KZ</h2>
+      <p class="text-body-lg text-stone mb-10 max-w-2xl">
+        At KZ Audio &amp; Video, the projector, the screen and the room set the price. These are the ranges from our cost page and one real quote.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { tier: 'Entry 4K Projector and Screen', range: '$3,500 to $8,000', desc: 'At KZ, an entry-level 4K projector with a quality fixed-frame screen, installed.' },
+          { tier: 'Laser Projector and Screen', range: '$8,000 to $18,000+', desc: 'At KZ, a 4K laser projector with a larger or motorized screen, installed.' },
+          { tier: 'A Real KZ Quote', range: 'About $8,600', desc: 'In a KZ quote for a Boerne theater in October 2026, an Epson LS12000 4K laser projector and a 150-inch fixed screen at manufacturer retail, before wiring and installation.' },
+        ].map(({ tier, range, desc }) => (
+          <div class="card p-7">
+            <p class="overline mb-2">{tier}</p>
+            <p class="font-display text-h3 text-gold mb-4">{range}</p>
+            <p class="text-body text-stone">{desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-body-sm text-stone mt-6">
+        Final pricing at KZ depends on the projector, the screen size and type, and the wiring. We give you a written quote before any work begins.
+      </p>
+      <a href="/home-theater-cost-san-antonio/" class="inline-flex items-center gap-2 text-gold font-sans font-medium mt-6 cursor-pointer hover:text-warm-white transition-colors">
+        See the full home theater cost guide and the line-by-line quote
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <FAQAccordion
+    heading="Projector and Screen Installation: Frequently Asked Questions"
+    faqs={faqs}
+  />
+
+  <LowVoltageFirst
+    heading="Low Voltage First, Then the Projector"
+    rough="Projector power and signal to the ceiling mount point, power for a motorized screen, and a wire path from the equipment to the screen wall, pulled and labeled while the walls are open."
+    installs="We come back at trim, mount the projector and the screen, connect the equipment, and set up and measure the picture."
+    existing="In a finished room we fish the power and signal through the ceiling to the mount first, then install the projector and screen."
+  />
+
+  <CTASection
+    heading="Planning a Projector Room?"
+    body="Book a free in-home consultation. We measure the room and the seats, look at the light, and give you a written quote."
+    ctaLabel="Book a Free Consultation"
+    ctaHref="/contact-kz-audio-video-san-antonio-tx/"
+    secondaryLabel="Call (210) 981-4098"
+    secondaryHref="tel:2109814098"
+  />
+
+</BaseLayout>

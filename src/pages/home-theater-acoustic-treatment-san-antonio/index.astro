@@ -1,0 +1,293 @@
+---
+/**
+ * Home theater acoustic treatment, riser platforms and seating (Kelly approved 2026-11-29, after the
+ * five companies that beat KZ on the Google map all showed a separate page for it).
+ *
+ * Facts on this page come only from: KZ's Google listing ("Theater seating and acoustic treatment:
+ * Riser platforms, recliners and acoustic panels for a quieter, clearer room"), /home-theater-guide/
+ * (acoustics, risers, seating distance), /home-theater-room-conversion-san-antonio/ (panels, bass
+ * traps, soft furnishings, construction coordinated with general contractors), the project pages
+ * linked below, and /home-theater-cost-san-antonio/ for prices. KZ publishes no price for panels or
+ * risers on their own, so none is given. Every price names KZ in the same sentence.
+ * FAQ questions are real Google "People also ask" questions, logged with their source in the
+ * SocialMedia repo, kz/website/faq-source-log.md (2026-11-29).
+ *
+ * No KZ job photo shows acoustic panels. The photos here are real KZ risers and theater seating.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/sections/HeroSection.astro';
+import TrustBar from '../../components/sections/TrustBar.astro';
+import ProjectsGrid from '../../components/sections/ProjectsGrid.astro';
+import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
+import FAQAccordion from '../../components/sections/FAQAccordion.astro';
+import CTASection from '../../components/sections/CTASection.astro';
+import LowVoltageFirst from '../../components/sections/LowVoltageFirst.astro';
+import { BRANDE_SCHRIEWER } from '../../data/reviews';
+
+const PAGE_URL = 'https://kzaudioandvideo.com/home-theater-acoustic-treatment-san-antonio/';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Home Theater Acoustic Treatment San Antonio TX",
+  "serviceType": "Home theater acoustic treatment and seating",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "KZ Audio & Video",
+    "url": "https://kzaudioandvideo.com",
+    "telephone": "+12109814098"
+  },
+  "areaServed": "San Antonio, TX",
+  "description": "Acoustic panels, riser platforms and theater seating for dedicated home theaters and media rooms in San Antonio TX, planned with the screen and speakers for a quieter, clearer room.",
+  "url": PAGE_URL
+};
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kzaudioandvideo.com" },
+    { "@type": "ListItem", "position": 2, "name": "Home Theater Installation San Antonio TX", "item": "https://kzaudioandvideo.com/home-theater-installation-san-antonio-tx/" },
+    { "@type": "ListItem", "position": 3, "name": "Home Theater Acoustic Treatment San Antonio" }
+  ]
+};
+
+// Real KZ theaters with a riser and theater seating. The new-build theater's town is not named
+// (Kelly, 2026-10-25: new copy does not state that house's town).
+const projects = [
+  {
+    title: 'Two Rows on a Riser with Step Lights',
+    location: 'Canyon Lake, TX',
+    service: 'Seating',
+    description: 'Leather power recliners on a raised platform with blue LED step lights, a projection screen and in-wall surround sound.',
+    imageSrc: '/images/projects/monty-theater/Canyon-Lake-Tesac-Home-Theater-Projection-Screen.jpeg.jpg',
+    imageAlt: 'Leather power recliners on a riser facing a projection screen in a KZ home theater in Canyon Lake, Texas',
+    href: '/projects/canyon-lake-dedicated-home-theater/',
+  },
+  {
+    title: 'Tiered Seating in a Star Wars Theater',
+    location: 'San Antonio, TX',
+    service: 'Seating',
+    description: 'Two rows of recliners with the back row raised, in-wall surround sound and a JVC projector.',
+    imageSrc: '/images/projects/davids-theater/home-theater-seating.jpeg.jpg',
+    imageAlt: 'Two rows of black leather recliners, the back row on a carpeted riser, in a KZ theater in San Antonio',
+    href: '/projects/star-wars-home-theater-san-antonio/',
+  },
+  {
+    title: 'Seating Platform in a New Build',
+    location: 'New Construction',
+    service: 'Seating',
+    description: 'Two rows of leather recliners with the back row on a platform, in a theater KZ wired at framing before the drywall went up.',
+    imageSrc: '/images/projects/young-theater/stone-oak-theater-seating.jpeg.jpg',
+    imageAlt: 'Two rows of leather recliners, the back row on a platform, in a new construction theater KZ wired at framing',
+    href: '/projects/stone-oak-new-construction-home-theater/',
+  },
+];
+
+// Real questions only: Google "People also ask" for "home theater acoustic panels" and
+// "home theater seating riser platform", San Antonio, 2026-11-29 (DataForSEO live SERP).
+// Logged in kz/website/faq-source-log.md.
+const faqs = [
+  {
+    question: 'Do acoustic sound panels actually work?',
+    answer: "Yes, for the job they are made for. Bare walls and hard floors bounce sound around a room, and that echo makes dialogue hard to follow and surround effects sound diffuse. Acoustic panels absorb those reflections, so voices come through clearer. Panels do the most in a dedicated theater with hard surfaces facing the speakers. They are not soundproofing: keeping a movie out of the bedrooms is construction work in the walls, ceiling and door. A room that already has carpet, heavy curtains and upholstered seating may need less treatment than you expect, which is why KZ looks at the room on the consultation and tells you whether treatment is needed or optional.",
+  },
+  {
+    question: 'Are acoustic panels good for surround sound?',
+    answer: "Yes. Surround sound works because each speaker is placed so its sound comes from its own direction, and hard walls blur that by bouncing sound back at the seats. Panels on the reflecting walls absorb those bounces, so dialogue from the center speaker stays clear and the surround effects stay where they belong. Panels are one part of the result. Speaker placement comes first: surrounds beside and slightly behind the seats, and Dolby Atmos height speakers about 45 degrees in front of and behind the main seat. Once the room is treated, the receiver's room correction measures it from the seats and sets each speaker's level and timing. KZ plans the panels, the speaker layout and that calibration together.",
+  },
+  {
+    question: 'What to use instead of acoustic panels?',
+    answer: "Soft furnishings do part of the same job. Carpet, heavy curtains and upholstered seating all absorb reflections, and a room that already has them may need little added treatment. Converted garages finished with drywall and carpet often perform surprisingly well without heavy treatment. Darker walls and ceilings help the picture rather than the sound, by reducing light that bounces back at the screen. Where a room still echoes after that, usually a dedicated theater with hard walls facing the speakers, acoustic panels and bass traps in the corners are the next step. KZ looks at the room on the consultation and tells you whether treatment is needed or optional.",
+  },
+  {
+    question: 'What is the best soundproofing for a home theater?',
+    answer: "Soundproofing is built into the room, not hung on the wall. Keeping a movie from reaching the rest of the house depends on the walls, ceiling, floor and door, which is construction work. In a new build or a conversion, the builder or a general contractor does that part, and KZ coordinates with them. Where the room sits helps too: an attic theater is set apart from the rest of the house, so sound does not travel down to the bedrooms. Acoustic panels are a different tool. They absorb echo inside the room and make dialogue clearer, but they are not soundproofing. KZ plans the speakers, panels and seating inside the room and works with your builder on the walls around it.",
+  },
+  {
+    question: 'What is a riser in theatre?',
+    answer: "In a home theater, a riser is a raised platform for the second row of seats, so the people in back can see the screen over the people in front. One row of seats needs no riser; two rows usually do. A riser changes more than the floor. It affects the wiring, since power recliners and step lights need power in the platform, and it affects the lighting and sometimes the ceiling height over the back row, so it belongs in the plan before anything is built. KZ's Canyon Lake theater runs two rows of leather power recliners, the back row on a carpeted riser with blue LED step lights along its edge.",
+  },
+  {
+    question: 'Where to place seats in home theater?',
+    answer: "Place the seats first, then size the screen to them. For a 4K picture, the sweet spot is a seat about 1 to 1.5 times the screen's diagonal away: a seat 10 feet back works with a screen of about 80 to 120 inches. Closer in that range feels more immersive, and farther feels more relaxed. The speakers are placed around the main seat, with the surrounds beside and slightly behind it and Dolby Atmos height speakers about 45 degrees in front of and behind it. A second row needs a riser so it can see over the first. Recliners, love seats or a sectional all work; the choice is personal and a real part of the budget. KZ plans the seats, the screen and the speakers together.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    "name": question,
+    "acceptedAnswer": { "@type": "Answer", "text": answer },
+  })),
+};
+
+const featured = BRANDE_SCHRIEWER;
+---
+
+<BaseLayout
+  title="Home Theater Acoustic Treatment San Antonio | KZ Audio"
+  description="Home theater acoustic treatment in San Antonio TX: acoustic panels, riser platforms and theater seating, planned by KZ Audio & Video. Call (210) 981-4098."
+  schema={[schema, breadcrumb, faqSchema]}
+>
+
+  <HeroSection
+    overline="Acoustics · Risers · Seating · San Antonio"
+    heading="Home Theater Acoustic Treatment in San Antonio TX"
+    subhead="Acoustic panels, riser platforms and theater seating, planned as part of the room so dialogue stays clear and every seat sees the screen. KZ Audio & Video designs and installs them with the rest of your theater."
+    imageSrc="/images/projects/monty-theater/Canyon-Lake-Tesac-Home-Theater-Custom-Seating.jpeg.jpg"
+    imageAlt="Two rows of leather power recliners on a carpeted riser with LED step lights in a KZ home theater in Canyon Lake, Texas"
+    imagePosition="object-center"
+    compact={true}
+  />
+
+  <TrustBar />
+
+  <!-- Self-contained answer, written to be quoted. Price: /home-theater-cost-san-antonio/. -->
+  <section id="home-theater-acoustic-treatment" class="section bg-charcoal">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7">
+          <p class="overline mb-3">The Short Answer</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">Home Theater Acoustic Treatment in San Antonio</h2>
+          <p class="text-body-lg text-stone leading-relaxed">
+            KZ Audio &amp; Video plans acoustic treatment, riser platforms and seating as part of the theater design, alongside the screen and the speakers. Bare walls and hard floors bounce sound around the room and muddy dialogue, so we place acoustic panels where the reflections are, add bass traps in the corners where a room needs them, and count the carpet and upholstered seats as part of the treatment. A second row of seats usually means a riser so the back row can see over the front, and a riser changes the wiring, the lighting and sometimes the ceiling height, so we plan it before anything is built. Then the receiver's room correction measures the finished room from the seats. At KZ, a mid-tier dedicated theater with tiered seating and acoustic treatment runs $15,000 to $40,000 installed. Every project starts with a free in-home consultation and a written quote.
+          </p>
+        </div>
+        <div class="lg:col-span-5 card p-7">
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-4">What to settle before the room is built</h3>
+          <ul class="flex flex-col gap-3">
+            {[
+              "How many rows of seats, and does the back row need a riser?",
+              "Which hard walls face the speakers?",
+              "Recliners, love seats or a sectional?",
+              "Where does power go for power recliners and step lights?",
+            ].map((q) => (
+              <li class="flex gap-3 text-body-sm text-stone leading-relaxed">
+                <svg class="flex-shrink-0 mt-1 text-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>{q}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/home-theater-guide/" class="btn-text text-sm cursor-pointer">Theater planning guide &rarr;</a>
+            <a href="/surround-sound-speaker-placement/" class="btn-text text-sm cursor-pointer">Speaker placement &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">What We Plan and Install</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">Acoustic Panels, Risers and Seating, Planned Together</h2>
+      <p class="text-body-lg text-stone mb-12 max-w-2xl">
+        Riser platforms, recliners and acoustic panels for a quieter, clearer room, decided with the screen size and the speaker layout instead of after them.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          {
+            title: 'Acoustic Panels',
+            desc: 'Panels on the walls where sound reflects back at the seats, absorbing the echo that muddies dialogue and makes surround effects sound diffuse.',
+          },
+          {
+            title: 'Bass Traps',
+            desc: 'Treatment in the corners where bass builds up, in the rooms that need it.',
+          },
+          {
+            title: 'Riser Platforms',
+            desc: 'A raised platform for the second row so those seats see over the front row. Our Canyon Lake theater runs two rows on a riser with LED step lights.',
+          },
+          {
+            title: 'Theater Seating',
+            desc: 'Recliners, love seats or a sectional, set at the distance the screen size calls for. The Canyon Lake theater uses leather power recliners.',
+          },
+          {
+            title: 'Wall and Ceiling Color',
+            desc: 'Darker walls and a darker ceiling reduce light bouncing back at the screen and noticeably improve contrast.',
+          },
+          {
+            title: 'Room Correction',
+            desc: 'Once the room is finished, the receiver\'s room correction measures it from the seats and sets the level and timing of every speaker.',
+          },
+        ].map(({ title, desc }) => (
+          <div class="card p-7 flex flex-col gap-3">
+            <h3 class="font-sans font-semibold text-h4 text-warm-white">{title}</h3>
+            <p class="text-body-sm text-stone leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-body text-stone leading-relaxed mt-10 max-w-2xl">
+        Turning a spare room, a garage or an attic into a theater? See <a href="/home-theater-room-conversion-san-antonio/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">home theater room conversion</a>. For the whole build, from the screen to the speakers, see <a href="/home-theater-installation-san-antonio-tx/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">home theater installation in San Antonio</a>.
+      </p>
+    </div>
+  </section>
+
+  <ProjectsGrid
+    projects={projects}
+    overline="Real KZ Theaters"
+    heading="Risers and Theater Seating KZ Has Installed"
+    intro="Each of these theaters was installed by our own crew. Open any one for the full project."
+  />
+
+  <TestimonialsSection featured={featured} />
+
+  <!-- Prices: /home-theater-cost-san-antonio/ and /home-theater-installation-san-antonio-tx/. -->
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">Investment Guide</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">What Acoustic Treatment and Seating Cost at KZ</h2>
+      <p class="text-body-lg text-stone mb-10 max-w-2xl">
+        At KZ Audio &amp; Video, acoustic treatment and theater seating are part of a dedicated theater, and the theater tier sets the price.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {[
+          { tier: 'Mid-Tier Dedicated Theater', range: '$15,000 to $40,000', desc: 'At KZ, 4K projection, 7.1 Dolby Atmos, tiered seating and acoustic treatment, installed.' },
+          { tier: 'Premium Dedicated Theater', range: '$40,000 to $80,000+', desc: 'At KZ, laser projection, 9.2.4 Atmos, custom acoustics and motorized leather seating, installed.' },
+        ].map(({ tier, range, desc }) => (
+          <div class="card p-7">
+            <p class="overline mb-2">{tier}</p>
+            <p class="font-display text-h3 text-gold mb-4">{range}</p>
+            <p class="text-body text-stone">{desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-body-sm text-stone mt-6">
+        At KZ, the panels, the riser and the seats are priced for your room in a detailed, itemized written quote after we measure it.
+      </p>
+      <a href="/home-theater-cost-san-antonio/" class="inline-flex items-center gap-2 text-gold font-sans font-medium mt-6 cursor-pointer hover:text-warm-white transition-colors">
+        See the full home theater cost guide
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <FAQAccordion
+    heading="Acoustic Treatment and Theater Seating: Frequently Asked Questions"
+    faqs={faqs}
+  />
+
+  <LowVoltageFirst
+    heading="Low Voltage First, Then the Room"
+    rough="Speaker wire for every channel, the wiring to the screen wall, and power and wire paths into the riser for power recliners and step lights, pulled while the walls are open."
+    installs="After the low voltage is done we install the speakers, add the riser, the seats and the panels, and run room correction from the seats."
+    existing="In a finished room we run the same low voltage through the walls and ceiling first, then add the riser, the seats and the panels."
+  />
+
+  <CTASection
+    heading="Planning the Room Around the Seats?"
+    body="Book a free in-home consultation. We measure the room, talk through rows and seats, and give you a written quote."
+    ctaLabel="Book a Free Consultation"
+    ctaHref="/contact-kz-audio-video-san-antonio-tx/"
+    secondaryLabel="Call (210) 981-4098"
+    secondaryHref="tel:2109814098"
+  />
+
+</BaseLayout>

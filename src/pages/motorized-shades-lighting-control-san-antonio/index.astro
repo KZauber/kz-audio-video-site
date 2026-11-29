@@ -1,0 +1,301 @@
+---
+/**
+ * Motorized shades and lighting control (Kelly approved 2026-11-29, after the five companies that beat
+ * KZ on the Google map all showed a separate page for it).
+ *
+ * Facts on this page come only from: KZ's Google listing ("Lighting control: Scenes and dimming for the
+ * whole house from keypads, phone or schedule"; "Motorized shades: Shades that open and close on a
+ * button, schedule or scene"), kz/logs/KZ-GBP-Phase1-Services-2026-07-31.md (lines 44 and 45),
+ * /home-automation-cost-san-antonio/ (keypads, scenes, battery vs hardwired shades, retrofit),
+ * /low-voltage-prewire-builders-san-antonio/ (shade pockets), /smart-home-automation-san-antonio/
+ * and /home-theater-guide/. Prices are the KZ-named home automation tiers only (Kelly, 2026-11-22:
+ * the cost page's tiers). No home control brand is named (Kelly, 2026-11-05).
+ * FAQ questions are real Google "People also ask" questions, logged with their source in the
+ * SocialMedia repo, kz/website/faq-source-log.md (2026-11-29).
+ *
+ * No KZ job photo shows a motorized shade or a lighting keypad. The photos are real KZ theaters
+ * showing their lighting, captioned only with what they show.
+ *
+ * Not this page's job: whole-home automation (/smart-home-automation-san-antonio/) and how dark a
+ * projector room must be (/projector-room-lighting/). Both are linked, not repeated.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/sections/HeroSection.astro';
+import TrustBar from '../../components/sections/TrustBar.astro';
+import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
+import FAQAccordion from '../../components/sections/FAQAccordion.astro';
+import CTASection from '../../components/sections/CTASection.astro';
+import LowVoltageFirst from '../../components/sections/LowVoltageFirst.astro';
+import { ERIC_TURNER } from '../../data/reviews';
+
+const PAGE_URL = 'https://kzaudioandvideo.com/motorized-shades-lighting-control-san-antonio/';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Motorized Shades and Lighting Control San Antonio TX",
+  "serviceType": "Motorized shades and lighting control",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "KZ Audio & Video",
+    "url": "https://kzaudioandvideo.com",
+    "telephone": "+12109814098"
+  },
+  "areaServed": "San Antonio, TX",
+  "description": "Motorized shades that open and close on a button, schedule or scene, and lighting control with scenes and dimming for the whole house from keypads, phone or schedule, in San Antonio TX.",
+  "url": PAGE_URL
+};
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kzaudioandvideo.com" },
+    { "@type": "ListItem", "position": 2, "name": "Smart Home Automation San Antonio TX", "item": "https://kzaudioandvideo.com/smart-home-automation-san-antonio/" },
+    { "@type": "ListItem", "position": 3, "name": "Motorized Shades and Lighting Control San Antonio" }
+  ]
+};
+
+// Real questions only: Google "People also ask" for "motorized blinds san antonio" and
+// "lighting control san antonio", San Antonio, 2026-11-29 (DataForSEO live SERP).
+// Logged in kz/website/faq-source-log.md.
+const faqs = [
+  {
+    question: 'Is it worth getting motorized blinds?',
+    answer: "For the right windows, yes. On a schedule, motorized shades close against the afternoon sun, which cuts heat gain in a Texas summer and protects floors and furniture from fading. In a theater or TV room, they close when the movie starts, so daylight does not wash out the screen, which matters most on a west-facing window. Tied into lighting control and the rest of the house, one scene button can lower the shades, dim the lights and start the movie. That is where motorized shades pay off. KZ measures each window and recommends the shade type and fabric for its exposure, then programs the shades with the rest of the house.",
+  },
+  {
+    question: 'How much do motorized blinds typically cost?',
+    answer: "At KZ Audio & Video, motorized shades are priced window by window after we measure, because the window size, the fabric and whether the shade runs on batteries or is hardwired all change the price. Hardwired shades cost more than battery-powered ones, but they never need recharging and tie in most cleanly with a home control system. When shades are part of a larger system, KZ's AV, lighting and motorized shades across the whole house runs $12,000 to $30,000. A whole-home KZ system with lighting, shades, climate, security, audio and video runs $30,000 to $150,000 or more in a large custom home. Our home automation cost page has room-by-room and whole-home shade ranges, and every KZ project gets an itemized written quote.",
+  },
+  {
+    question: 'What are the disadvantages of motorized blinds?',
+    answer: "Each type has a tradeoff. Battery-powered shades need no new wiring, which suits a finished home, but their batteries need recharging. Hardwired shades never need recharging and tie in most cleanly with a home control system, but they cost more and need power run to each window, which costs less to do before drywall. That is why KZ plans shade pockets with power on tall and west-facing glass during the low voltage in a new build. Motorized shades also need programming to follow schedules and scenes, so ask who sets that up and who changes it after you move in. KZ programs the shades with the rest of the house and walks you through every scene before we leave.",
+  },
+  {
+    question: 'What are controls in lighting?',
+    answer: "Lighting controls are what turn lights on, off and to a set level: switches, dimmers, keypads, a phone app and schedules. A lighting control system goes a step further. Keypads replace rows of switches, a lighting controller ties the lights together, and programming groups them into scenes, so one button sets several lights at once for Welcome Home, Movie or Good Night. Because it works at the switch level, the wall controls everyone expects stay in place, and it can tie into shades and AV. KZ installs lighting control with scenes and dimming for the whole house from keypads, your phone or a schedule, and in a finished home the keypads can replace existing switches without rewiring.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    "name": question,
+    "acceptedAnswer": { "@type": "Answer", "text": answer },
+  })),
+};
+
+const featured = ERIC_TURNER;
+---
+
+<BaseLayout
+  title="Motorized Shades & Lighting Control San Antonio | KZ Audio"
+  description="Motorized shades and lighting control in San Antonio TX: shades on a button or schedule, lighting scenes and dimming from keypads or phone. (210) 981-4098."
+  schema={[schema, breadcrumb, faqSchema]}
+>
+
+  <HeroSection
+    overline="Shades · Lighting · Scenes · San Antonio"
+    heading={"Motorized Shades and Lighting Control in San Antonio TX"}
+    subhead="Shades that open and close on a button, a schedule or a scene, and lighting that dims the whole house from keypads, your phone or a schedule. KZ Audio & Video installs both and programs them with the rest of your home."
+    imageSrc="/images/projects/monty-theater/Canyon-Lake-Tesac-Home-Theater-Projection-Screen.jpeg.jpg"
+    imageAlt="Blue LED cove lighting, wall sconces and recessed ceiling lights on in a KZ home theater in Canyon Lake, Texas"
+    imagePosition="object-top"
+    scrim={0.25}
+    compact={true}
+  />
+
+  <TrustBar />
+
+  <!-- Self-contained answer, written to be quoted. Price: the KZ home automation tiers
+       (/home-automation-cost-san-antonio/, Kelly 2026-11-22). -->
+  <section id="motorized-shades-lighting-control" class="section bg-charcoal">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7">
+          <p class="overline mb-3">The Short Answer</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">Motorized Shades and Lighting Control in San Antonio</h2>
+          <p class="text-body-lg text-stone leading-relaxed">
+            KZ Audio &amp; Video installs motorized shades and lighting control in San Antonio and Texas Hill Country homes, and ties them to the rest of the house: the TVs, the theater, the music, the thermostats and the security alarm. Lighting control replaces rows of switches with keypads, so one button sets a scene and the whole house dims from a keypad, your phone or a schedule. Motorized shades open and close on a button, a schedule or a scene, and can close against the afternoon sun to cut heat and keep daylight off a TV or projector screen. In a new build, we plan shade pockets with power on tall and west-facing glass during the low voltage. In a finished home, keypads can replace existing switches and battery shades need no new wire. At KZ, AV, lighting and shades across the whole house runs $12,000 to $30,000. Every project starts with a free in-home consultation and an itemized written quote.
+          </p>
+        </div>
+        <div class="lg:col-span-5 card p-7">
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-4">What to decide first</h3>
+          <ul class="flex flex-col gap-3">
+            {[
+              "Which windows get shades: the west-facing glass, the theater, the bedrooms?",
+              "Battery-powered or hardwired shades?",
+              "Which rooms get keypads in place of switches?",
+              "What should one button do when you leave, start a movie or go to bed?",
+            ].map((q) => (
+              <li class="flex gap-3 text-body-sm text-stone leading-relaxed">
+                <svg class="flex-shrink-0 mt-1 text-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>{q}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/home-automation-cost-san-antonio/" class="btn-text text-sm cursor-pointer">Shade and lighting prices &rarr;</a>
+            <a href="/smart-home-automation-san-antonio/" class="btn-text text-sm cursor-pointer">Whole-home control &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">What We Install</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">Shades, Keypads and Scenes, Programmed Together</h2>
+      <p class="text-body-lg text-stone mb-12 max-w-2xl">
+        Motorized window coverings and lighting control, tied into the same system as your AV so the room works from one button.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          {
+            title: 'Motorized Shades and Blinds',
+            desc: 'Window coverings that open and close on a button, a schedule or a scene. Battery-powered or hardwired, chosen window by window.',
+          },
+          {
+            title: 'Shades for Theaters and TV Rooms',
+            desc: 'Shades that close when the movie starts, so daylight from a west-facing window does not wash out the screen.',
+          },
+          {
+            title: 'Lighting Control Keypads',
+            desc: 'Keypads in place of rows of switches, labeled clearly so everyone in the house knows what each button does.',
+          },
+          {
+            title: 'Scenes',
+            desc: 'Welcome Home, Movie and Good Night: one button sets the lights, the shades and the AV together.',
+          },
+          {
+            title: 'Schedules',
+            desc: 'Shades that close against the afternoon heat and lights that follow a schedule, set once and left to run.',
+          },
+          {
+            title: 'Phone and Voice',
+            desc: 'The same lights and shades from your phone, plus voice control where it genuinely helps.',
+          },
+        ].map(({ title, desc }) => (
+          <div class="card p-7 flex flex-col gap-3">
+            <h3 class="font-sans font-semibold text-h4 text-warm-white">{title}</h3>
+            <p class="text-body-sm text-stone leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-body text-stone leading-relaxed mt-10 max-w-2xl">
+        Shades and lighting are part of what one home control system runs. For the whole house, from thermostats to the security alarm, see <a href="/smart-home-automation-san-antonio/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">smart home automation in San Antonio</a>. Planning a projector room? <a href="/projector-room-lighting/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">How dark a projector room needs to be</a> covers the light side.
+      </p>
+    </div>
+  </section>
+
+  <!-- Real KZ job photos. KZ has no photo on file of a shade or keypad job; these show a real KZ
+       theater's lighting, captioned only with what they show. -->
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <p class="overline mb-3">From a KZ Theater</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">The Same Room With the Lights Up and Down</h2>
+      <p class="text-body-lg text-stone mb-10 max-w-2xl">
+        Dimmable lighting sets the mood and lets you see without washing out the picture. These are two photos of one theater KZ installed in Stone Oak, San Antonio, including its LED accent lighting.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <figure class="card overflow-hidden">
+          <div class="overflow-hidden" style="aspect-ratio:4/3;">
+            <img
+              src="/images/projects/asanka-theater/home-theater-led-lights-san-antonio.jpg"
+              alt="LED cove lighting and recessed ceiling lights on in a KZ home theater in Stone Oak, San Antonio, with a picture on the screen"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-5 text-body-sm text-stone leading-relaxed">
+            <span class="font-sans font-semibold text-warm-white">Lights up.</span> The LED cove lighting and the ceiling lights on.
+          </figcaption>
+        </figure>
+        <figure class="card overflow-hidden">
+          <div class="overflow-hidden" style="aspect-ratio:4/3;">
+            <img
+              src="/images/projects/asanka-theater/home-theater-lights-off-black-room.jpeg.jpg"
+              alt="The same KZ home theater in Stone Oak, San Antonio, with the room lights off and a movie on the screen"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-5 text-body-sm text-stone leading-relaxed">
+            <span class="font-sans font-semibold text-warm-white">Lights off.</span> The same room with the movie playing.
+          </figcaption>
+        </figure>
+      </div>
+      <a href="/projects/stone-oak-home-theater-epson-martin-logan/" class="inline-flex items-center gap-2 text-gold font-sans font-medium mt-8 cursor-pointer hover:text-warm-white transition-colors">
+        See the full Stone Oak theater project
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <TestimonialsSection featured={featured} />
+
+  <!-- Prices: the KZ home automation tiers on /home-automation-cost-san-antonio/ (Kelly, 2026-11-22). -->
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">Investment Guide</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">What Shades and Lighting Control Cost at KZ</h2>
+      <p class="text-body-lg text-stone mb-10 max-w-2xl">
+        At KZ Audio &amp; Video, shades and lighting are priced as part of the system they belong to.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { tier: 'Focused System', range: '$5,000 to $12,000', desc: 'At KZ, your TV, audio, streaming and a few rooms of lighting tied together, installed.' },
+          { tier: 'AV, Lighting and Shades', range: '$12,000 to $30,000', desc: 'At KZ, AV, lighting and motorized shades across the whole house.' },
+          { tier: 'Whole-Home System', range: '$30,000 to $150,000+', desc: 'At KZ, lighting, shades, climate, security, audio and video on one system in a large custom home.' },
+        ].map(({ tier, range, desc }) => (
+          <div class="card p-7">
+            <p class="overline mb-2">{tier}</p>
+            <p class="font-display text-h3 text-gold mb-4">{range}</p>
+            <p class="text-body text-stone">{desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-body-sm text-stone mt-6">
+        At KZ, shades are priced window by window after we measure, since size, fabric and battery or hardwired power all change the number.
+      </p>
+      <a href="/home-automation-cost-san-antonio/" class="inline-flex items-center gap-2 text-gold font-sans font-medium mt-6 cursor-pointer hover:text-warm-white transition-colors">
+        See the home automation cost guide
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <FAQAccordion
+    heading="Motorized Shades and Lighting Control: Frequently Asked Questions"
+    faqs={faqs}
+  />
+
+  <LowVoltageFirst
+    heading="Low Voltage First, Then the Shades and Keypads"
+    rough="Shade pockets with power on tall and west-facing glass, wire to every keypad location and the equipment rack, and the network the system runs on."
+    installs="We install the shades, the keypads and the control equipment, then program the scenes and schedules around how you use the house."
+    existing="In a finished home, keypads can replace existing switches and battery-powered shades need no new wire; we run low voltage where the house allows it."
+  />
+
+  <CTASection
+    heading="Ready to Plan Your Shades and Lighting?"
+    body="Book a free in-home consultation. We look at the windows, the switches and how you use each room, and give you an itemized written quote."
+    ctaLabel="Book a Free Consultation"
+    ctaHref="/contact-kz-audio-video-san-antonio-tx/"
+    secondaryLabel="Call (210) 981-4098"
+    secondaryHref="tel:2109814098"
+  />
+
+</BaseLayout>
