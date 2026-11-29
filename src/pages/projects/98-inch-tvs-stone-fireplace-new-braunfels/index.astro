@@ -12,7 +12,7 @@ const projectSchema = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": "Two 98-Inch TVs: Stone Fireplace and Wall Niche, New Braunfels TX",
-  "description": "Two 98-inch TCL TVs at one New Braunfels home: one on a solid stone fireplace with the wiring run inside the stone, one set into a bedroom wall niche. Installed by KZ Audio & Video.",
+  "description": "Two 98-inch TCL TVs at one New Braunfels home: one on a solid stone fireplace with the wiring run inside the stone, one set into a theater room wall niche. Installed by KZ Audio & Video.",
   "url": URL,
   "image": `https://kzaudioandvideo.com${IMG}/98-inch-tcl-tv-stone-fireplace-new-braunfels.jpg`,
   "creator": {
@@ -46,15 +46,15 @@ const steps = [
 ];
 
 const secondTv = [
-  { src: `${IMG}/second-98-inch-tv-wall-niche-new-braunfels.jpg`, alt: 'Two KZ Audio & Video installers setting a 98-inch TV into a bedroom wall niche', caption: 'Set into the niche.' },
-  { src: `${IMG}/connecting-98-inch-tv-wall-niche.jpg`, alt: 'Two installers connecting a 98-inch TV set into a bedroom wall niche', caption: 'Leveled and connected from below.' },
-  { src: `${IMG}/second-98-inch-tv-wall-niche-on-new-braunfels.jpg`, alt: '98-inch TCL TV powered on with the Google TV logo, set into a bedroom wall niche in New Braunfels TX', caption: 'Up and running.' },
+  { src: `${IMG}/second-98-inch-tv-wall-niche-new-braunfels.jpg`, alt: 'Two KZ Audio & Video installers setting a 98-inch TV into a theater room wall niche', caption: 'Set into the niche.' },
+  { src: `${IMG}/connecting-98-inch-tv-wall-niche.jpg`, alt: 'Two installers connecting a 98-inch TV set into a theater room wall niche', caption: 'Leveled and connected from below.' },
+  { src: `${IMG}/second-98-inch-tv-wall-niche-on-new-braunfels.jpg`, alt: '98-inch TCL TV powered on with the Google TV logo, set into a theater room wall niche in New Braunfels TX', caption: 'Up and running.' },
 ];
 ---
 
 <BaseLayout
   title="Two 98-Inch TVs on Stone, New Braunfels TX | KZ Audio"
-  description="Two 98-inch TCL TVs at one New Braunfels home by KZ Audio & Video: one on solid stone with the wiring run inside it, one set into a bedroom wall niche."
+  description="Two 98-inch TCL TVs at one New Braunfels home by KZ Audio & Video: one on solid stone with the wiring run inside it, one set into a theater room wall niche."
   canonical={URL}
   schema={[projectSchema, breadcrumb]}
 >
@@ -68,7 +68,7 @@ const secondTv = [
           Two 98-Inch TVs: Stone Fireplace and Wall Niche, New Braunfels TX
         </h1>
         <p class="text-body-lg text-stone" style="max-width:44ch;">
-          One TV on solid stone with the wiring run inside the stone, one set into a bedroom wall. Both went up the same day.
+          One TV on solid stone with the wiring run inside the stone, one set into the theater room wall. Both went up the same day.
         </p>
       </div>
       <div class="overflow-hidden rounded-sm mx-auto w-full" style="max-width:520px;aspect-ratio:3/4;">
@@ -94,7 +94,7 @@ const secondTv = [
           ['Location', 'New Braunfels, TX'],
           ['Service', 'TV Installation and Wiring'],
           ['Equipment', 'Two 98-inch TCL TVs'],
-          ['Walls', 'Solid stone fireplace · Bedroom wall niche'],
+          ['Walls', 'Solid stone fireplace · Theater room wall niche'],
         ].map(([dt, dd]) => (
           <div class="flex flex-col gap-0.5">
             <dt class="text-[0.65rem] font-sans uppercase tracking-widest text-stone">{dt}</dt>
@@ -113,7 +113,7 @@ const secondTv = [
           <p class="overline mb-3">About This Project</p>
           <h2 class="font-display text-h2 text-warm-white mb-6">Wiring Run Inside Solid Stone</h2>
           <div class="flex flex-col gap-4 text-body text-stone leading-relaxed">
-            <p>This New Braunfels home got two 98-inch TCL TVs from KZ Audio &amp; Video in one day. The first went over the fireplace, on a wall of solid stone. The second went into a recessed niche in a bedroom wall.</p>
+            <p>This New Braunfels home got two 98-inch TCL TVs from KZ Audio &amp; Video in one day. The first went over the fireplace, on a wall of solid stone. The second went into a recessed niche in the theater room wall.</p>
             <p>Stone does not open up like drywall, so the wiring is the real work. Our crew chiseled and cut a box into the stone where the TV would cover it, ran a scope camera inside the wall to find a clear path, fished the wire through and pulled it out behind where the TV hangs. The 98-inch TV went up on the stone with no wires showing.</p>
             <p>On a stone or brick fireplace, we find the path with a camera first, then cut only where the TV will cover the opening. The wall stays the way it was built, with the TV on it and nothing hanging below.</p>
           </div>
@@ -171,7 +171,7 @@ const secondTv = [
   <section class="section bg-charcoal">
     <div class="container-main">
       <p class="overline mb-3">The Second TV</p>
-      <h2 class="font-display text-h2 text-warm-white mb-10">A 98-Inch TV Set Into a Bedroom Wall</h2>
+      <h2 class="font-display text-h2 text-warm-white mb-10">A 98-Inch TV Set Into the Theater Room Wall</h2>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {secondTv.map(({ src, alt, caption }) => (
           <figure class="flex flex-col gap-2">
