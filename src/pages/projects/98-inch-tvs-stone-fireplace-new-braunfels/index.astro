@@ -39,7 +39,7 @@ const breadcrumb = {
 
 const steps = [
   { src: `${IMG}/chisel-stone-for-tv-wiring.jpg`, alt: 'KZ Audio & Video installer chiseling into a stone fireplace wall to run TV wiring', caption: 'Chisel into the stone where the TV will cover it.' },
-  { src: `${IMG}/cutting-box-into-stone-fireplace.jpg`, alt: 'Oscillating tool cutting a box into a stone fireplace wall for a TV outlet', caption: 'Cut a clean box into the stone.' },
+  { src: `${IMG}/cutting-box-into-stone-fireplace.jpg`, alt: 'Oscillating tool cutting a box into a stone fireplace wall for the TV wiring', caption: 'Cut a clean box into the stone.' },
   { src: `${IMG}/scope-camera-inside-wall-wire-path.jpg`, alt: 'Scope camera screen showing the inside of the wall behind a stone fireplace', caption: 'A scope camera inside the wall finds a clear path.' },
   { src: `${IMG}/fishing-wire-through-wall.jpg`, alt: 'Installer fishing wire through a hole in the wall', caption: 'Fish the wire through.' },
   { src: `${IMG}/wire-pulled-out-of-stone.jpg`, alt: 'Wire pulled out through a hole cut in a stone fireplace wall', caption: 'Pull it out the other side, behind where the TV hangs.' },
@@ -137,38 +137,6 @@ const secondTv = [
             </ul>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Before / After -->
-  <section class="section bg-charcoal">
-    <div class="container-main">
-      <p class="overline mb-3">Before &amp; After</p>
-      <h2 class="font-display text-h2 text-warm-white mb-10">The Stone Fireplace, Before and After</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl">
-        {[
-          { src: `${IMG}/stone-fireplace-before-tv-wiring-new-braunfels.jpg`, alt: 'Stone fireplace wall with the TV mount and the new outlet in the stone, before the 98-inch TV went up', tag: 'Before', color: '#A09080' },
-          { src: `${IMG}/98-inch-tcl-tv-stone-fireplace-new-braunfels.jpg`, alt: '98-inch TCL TV on the stone fireplace with no wires showing', tag: 'After', color: '#C9A84C' },
-        ].map(({ src, alt, tag, color }) => (
-          <button
-            class="proj-lb-trigger group relative overflow-hidden rounded-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold text-left"
-            data-img={src}
-            data-alt={alt}
-            aria-label={`View full size: ${tag.toLowerCase()} photo`}
-            type="button"
-          >
-            <div class="overflow-hidden" style="aspect-ratio:3/4;">
-              <img src={src} alt={alt} class="w-full h-full object-cover transition-transform duration-slow group-hover:scale-[1.03]" loading="lazy" decoding="async" />
-            </div>
-            <div class="absolute top-3 left-3">
-              <span class="text-[0.65rem] font-sans font-700 uppercase tracking-widest px-3 py-1 rounded"
-                style={`background:rgba(14,16,18,0.85);color:${color};border:1px solid ${color}66;`}>
-                {tag}
-              </span>
-            </div>
-          </button>
-        ))}
       </div>
     </div>
   </section>
