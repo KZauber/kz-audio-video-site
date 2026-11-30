@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+// Real KZ job in Canyon Lake: KZ did the audio and video in a builder's home (Kelly, 2026-11-30).
+// The story is Kelly's own telling: an Italian fireplace, one of only two available; a wall of metal
+// studs and special drywall; KZ cut the speakers in with special insulation behind them, mounted a
+// 65-inch TV and put a subwoofer in the wall under a table to the left. KZ did not build this wall,
+// so the page never says it did. Photos: professional shots of the home, used with permission
+// (Kelly, 2026-11-30). No customer name, no builder name, no address, no price.
+
+const IMG = '/images/projects/canyon-lake-fireplace-tv-wall';
+const URL = 'https://kzaudioandvideo.com/projects/canyon-lake-fireplace-tv-wall/';
+
+const projectSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Fireplace TV Wall with Hidden Speakers, Canyon Lake TX",
+  "description": "In-wall speakers cut into a metal stud wall around a fireplace imported from Italy, a 65-inch TV above the fire and a subwoofer built into the wall, in a Canyon Lake home. Audio and video by KZ Audio & Video.",
+  "url": URL,
+  "image": `https://kzaudioandvideo.com${IMG}/canyon-lake-tv-wall-surround-sound.jpg`,
+  "creator": {
+    "@type": "LocalBusiness",
+    "name": "KZ Audio & Video",
+    "telephone": "+12109814098",
+    "url": "https://kzaudioandvideo.com"
+  },
+  "locationCreated": {
+    "@type": "Place",
+    "name": "Canyon Lake, TX"
+  }
+};
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kzaudioandvideo.com" },
+    { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://kzaudioandvideo.com/home-theater-projects-san-antonio/" },
+    { "@type": "ListItem", "position": 3, "name": "Fireplace TV Wall with Hidden Speakers" }
+  ]
+};
+
+const photos = [
+  { src: `${IMG}/canyon-lake-tv-wall-fireplace-surround-sound.jpg`, alt: 'Living room in a Canyon Lake home with a linear fireplace, a 65-inch TV above it and speakers in the wall, audio and video by KZ Audio & Video', caption: 'The whole room, with the fireplace wall at the back.' },
+  { src: `${IMG}/canyon-lake-audio-zone-sonos-kitchen.jpg`, alt: 'Open kitchen in the same Canyon Lake home, with music from KZ Audio & Video', caption: 'The same home has music in the kitchen.' },
+];
+---
+
+<BaseLayout
+  title="Fireplace TV Wall and Speakers, Canyon Lake TX | KZ Audio"
+  description="A Canyon Lake fireplace TV wall by KZ Audio & Video: speakers cut into a metal stud wall around an Italian fireplace, a 65-inch TV and an in-wall subwoofer."
+  canonical={URL}
+  schema={[projectSchema, breadcrumb]}
+>
+
+  <!-- Hero: a wide photo, so it sits whole beside the headline -->
+  <section class="bg-charcoal pt-28 pb-14 px-4 sm:px-6">
+    <div class="container-main grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="overline mb-3">Surround Sound and TV · Canyon Lake, TX</p>
+        <h1 class="font-display text-warm-white mb-5" style="font-size:clamp(2rem,4vw,3.25rem);line-height:1.08;letter-spacing:-0.02em;max-width:18ch;">
+          Fireplace TV Wall with Hidden Speakers in Canyon Lake, TX
+        </h1>
+        <p class="text-body-lg text-stone" style="max-width:44ch;">
+          Speakers cut into the wall around a fireplace from Italy, a 65-inch TV above the fire, and a subwoofer built into the wall.
+        </p>
+      </div>
+      <div class="overflow-hidden rounded-sm mx-auto w-full" style="max-width:640px;aspect-ratio:3/2;">
+        <img
+          src={`${IMG}/canyon-lake-tv-wall-surround-sound.jpg`}
+          alt="Linear fireplace with a 65-inch TV above it and speakers cut into the wall, in a Canyon Lake home, audio and video by KZ Audio & Video"
+          class="w-full h-full object-cover"
+          width="1600"
+          height="1066"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Details bar -->
+  <section class="bg-charcoal border-b border-smoke px-4 sm:px-6 py-6">
+    <div class="container-main">
+      <dl class="flex flex-wrap gap-x-10 gap-y-3">
+        {[
+          ['Location', 'Canyon Lake, TX'],
+          ['Service', 'Surround Sound and TV'],
+          ['Equipment', 'In-wall speakers · In-wall subwoofer · 65-inch TV'],
+          ['Wall', 'Metal studs and special drywall'],
+        ].map(([dt, dd]) => (
+          <div class="flex flex-col gap-0.5">
+            <dt class="text-[0.65rem] font-sans uppercase tracking-widest text-stone">{dt}</dt>
+            <dd class="text-warm-white text-sm font-sans font-semibold">{dd}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Project details -->
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <div class="lg:col-span-2">
+          <p class="overline mb-3">About This Project</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">Speakers Cut Into the Wall Around an Italian Fireplace</h2>
+          <div class="flex flex-col gap-4 text-body text-stone leading-relaxed">
+            <p>The homeowner wanted one particular fireplace, and only two were available. It came from Italy. Then he had to choose who would cut speakers into the wall around it, and he chose KZ Audio &amp; Video.</p>
+            <p>The wall is built with metal studs and special drywall. Where our crew cut in the speakers, we added special insulation behind them. Then we mounted a 65-inch TV above the fire.</p>
+            <p>The subwoofer is built into the wall too, under a table to the left, so there is no box sitting on the floor.</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-4">
+          <div class="card p-6">
+            <h3 class="font-sans font-semibold text-warm-white mb-4 text-sm uppercase tracking-wider">Project Details</h3>
+            <ul class="flex flex-col gap-3">
+              {[
+                { label: 'Fireplace', value: 'Imported from Italy, one of only two available' },
+                { label: 'Wall', value: 'Metal studs and special drywall' },
+                { label: 'Speakers', value: 'Cut into the wall, with special insulation behind them' },
+                { label: 'TV', value: '65-inch, mounted above the fire' },
+                { label: 'Subwoofer', value: 'Built into the wall under a table to the left' },
+                { label: 'Location', value: 'Canyon Lake, TX' },
+              ].map(({ label, value }) => (
+                <li class="flex flex-col gap-0.5">
+                  <span class="text-[0.65rem] font-sans uppercase tracking-widest text-stone">{label}</span>
+                  <span class="text-warm-white text-sm">{value}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- More photos -->
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <p class="overline mb-3">The Rest of the Room</p>
+      <h2 class="font-display text-h2 text-warm-white mb-10">The Room Around the Fireplace Wall</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {photos.map(({ src, alt, caption }) => (
+          <figure class="flex flex-col gap-2">
+            <button
+              class="proj-lb-trigger group overflow-hidden rounded-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              data-img={src}
+              data-alt={caption}
+              aria-label={`View full size: ${alt}`}
+              type="button"
+            >
+              <div class="overflow-hidden" style="aspect-ratio:3/2;">
+                <img src={src} alt={alt} class="w-full h-full object-cover transition-transform duration-slow group-hover:scale-[1.04]" loading="lazy" decoding="async" width="1600" height="1067" />
+              </div>
+            </button>
+            <figcaption class="text-body-sm text-stone leading-snug">{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- More nearby -->
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">More in Canyon Lake</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">Planning Speakers, a TV Wall or a Theater Nearby?</h2>
+      <p class="text-body-lg text-stone mb-8" style="max-width:60ch;">
+        See what KZ Audio &amp; Video does around Canyon Lake, from surround sound and music in every room to dedicated home theaters, or call (210) 981-4098.
+      </p>
+      <div class="flex flex-col sm:flex-row flex-wrap gap-4">
+        <a href="/service-areas/canyon-lake/" class="btn-ghost cursor-pointer">Cameras, Wi-Fi and Audio in Canyon Lake</a>
+        <a href="/home-theater-installation-canyon-lake-tx/" class="btn-ghost cursor-pointer">Home Theaters in Canyon Lake</a>
+        <a href="/surround-sound-installation-san-antonio/" class="btn-ghost cursor-pointer">Surround Sound Installation</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<!-- Lightbox -->
+<div
+  id="proj-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Project photo"
+  style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(14,16,18,0.96); cursor:pointer; backdrop-filter:blur(8px);"
+>
+  <button
+    id="proj-lb-close"
+    aria-label="Close photo"
+    style="position:absolute;top:1.25rem;right:1.5rem;background:none;border:none;color:#F2EDE6;font-size:1.75rem;cursor:pointer;line-height:1;opacity:0.7;transition:opacity 150ms;"
+    onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'"
+  >&#x2715;</button>
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5rem 1.5rem 2rem;">
+    <img
+      id="proj-lb-img"
+      src=""
+      alt=""
+      style="max-width:100%;max-height:78vh;object-fit:contain;border-radius:0.375rem;box-shadow:0 32px 80px rgba(0,0,0,0.8);"
+    />
+    <p id="proj-lb-caption" style="margin-top:1.25rem;font-family:'Jost',sans-serif;color:#A09080;font-size:0.8rem;text-align:center;max-width:56ch;line-height:1.6;"></p>
+  </div>
+</div>
+
+<script>
+  const lb      = document.getElementById('proj-lightbox') as HTMLElement;
+  const lbImg   = document.getElementById('proj-lb-img') as HTMLImageElement;
+  const lbCap   = document.getElementById('proj-lb-caption') as HTMLElement;
+  const lbClose = document.getElementById('proj-lb-close') as HTMLElement;
+
+  function openLb(img: string, alt: string) {
+    lbImg.src = img;
+    lbImg.alt = alt;
+    lbCap.textContent = alt;
+    lb.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLb() {
+    lb.style.display = 'none';
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  document.querySelectorAll<HTMLElement>('.proj-lb-trigger').forEach(el => {
+    const open = () => openLb(el.dataset.img ?? '', el.dataset.alt ?? '');
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+
+  lb.addEventListener('click', (e) => { if (e.target !== lbImg) closeLb(); });
+  lbClose.addEventListener('click', closeLb);
+  document.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Escape') closeLb(); });
+</script>

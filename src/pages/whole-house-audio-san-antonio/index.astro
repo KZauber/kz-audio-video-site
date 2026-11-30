@@ -176,6 +176,31 @@ const musicRacks = [
     </div>
   </section>
 
+  <!-- Rooms with KZ music, Canyon Lake homes (photos used with permission, Kelly 2026-11-30) -->
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <p class="overline mb-3">Where You Hear It</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">Music in the Kitchen and Dining Room</h2>
+      <p class="text-body-lg text-stone max-w-3xl leading-relaxed mb-12">
+        The rack stays out of sight. What you notice is music in the rooms you use most. These are Canyon Lake homes with KZ audio in the kitchen and dining room.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {[
+          { src: '/images/projects/canyon-lake-lake-house-audio/canyon-lake-kitchen-audio-sonos.jpg', alt: 'Kitchen with a blue island in a Canyon Lake home with whole house audio by KZ Audio & Video', caption: 'Kitchen audio in a Canyon Lake home.', w: 1024, h: 686 },
+          { src: '/images/projects/canyon-lake-lake-house-audio/canyon-lake-dining-room-audio-sonos.jpg', alt: 'Dining room with stone walls and tall windows in a Canyon Lake home with whole house audio by KZ Audio & Video', caption: 'The dining room in the same home.', w: 1024, h: 683 },
+          { src: '/images/projects/canyon-lake-fireplace-tv-wall/canyon-lake-audio-zone-sonos-kitchen.jpg', alt: 'Open white kitchen in a second Canyon Lake home with music by KZ Audio & Video', caption: 'Kitchen audio in a second Canyon Lake home.', w: 1600, h: 1067 },
+        ].map(({ src, alt, caption, w, h }) => (
+          <figure>
+            <div class="aspect-[3/2] overflow-hidden rounded-lg">
+              <img src={src} alt={alt} class="w-full h-full object-cover object-center" loading="lazy" width={w} height={h} />
+            </div>
+            <figcaption class="text-body-sm text-stone leading-relaxed mt-3">{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <FAQAccordion
     schema
     heading="Whole House Audio: Frequently Asked Questions"

@@ -35,6 +35,7 @@ const NEW_BRAUNFELS = { lat: 29.703, lng: -98.124 };
 const BULVERDE = { lat: 29.744, lng: -98.453 };
 const DRIPPING_SPRINGS = { lat: 30.19, lng: -98.087 };
 const SAN_ANTONIO = { lat: 29.53, lng: -98.49 };
+const CANYON_LAKE = { lat: 29.875, lng: -98.262 };
 
 export const AREA_JOBS: AreaJob[] = [
   {
@@ -113,6 +114,20 @@ export const AREA_JOBS: AreaJob[] = [
     href: '/projects/hill-country-outdoor-av-pool/',
     linkLabel: 'View full project',
     ...SAN_ANTONIO,
+    covers: ['audio'],
+  },
+  {
+    // Kelly, 2026-11-30: KZ did the audio and video; the wall is the builder's, so never "KZ built it".
+    title: 'Speakers Cut Into a Fireplace Wall',
+    location: 'Canyon Lake, TX',
+    service: 'Surround Sound and TV',
+    description:
+      'Speakers cut into a metal stud wall around a fireplace from Italy, with special insulation behind them, a 65-inch TV above the fire and a subwoofer built into the wall.',
+    imageSrc: '/images/projects/canyon-lake-fireplace-tv-wall/canyon-lake-tv-wall-surround-sound.jpg',
+    imageAlt: 'Linear fireplace with a 65-inch TV above it and speakers in the wall, audio and video by KZ Audio & Video in Canyon Lake',
+    href: '/projects/canyon-lake-fireplace-tv-wall/',
+    linkLabel: 'View full project',
+    ...CANYON_LAKE,
     covers: ['audio'],
   },
 ];
