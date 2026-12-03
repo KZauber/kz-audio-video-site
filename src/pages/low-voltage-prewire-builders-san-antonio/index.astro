@@ -4,6 +4,29 @@ import HeroSection from '../../components/sections/HeroSection.astro';
 import TrustBar from '../../components/sections/TrustBar.astro';
 import FAQAccordion from '../../components/sections/FAQAccordion.astro';
 import CTASection from '../../components/sections/CTASection.astro';
+import { AREA_JOBS } from '../../data/area-jobs';
+
+// Real low voltage jobs for builders to see. Two come from area-jobs.ts so the wording stays in one place.
+const job = (title: string) => {
+  const j = AREA_JOBS.find((a) => a.title === title);
+  if (!j) throw new Error(`area job missing: ${title}`);
+  return j;
+};
+const barn = job('Barn Wired for Wi-Fi, Starlink and Music');
+const rack = job('Network, Cameras and Music in One Rack');
+const builderJobs = [
+  { title: barn.title, location: barn.location, description: barn.description, imageSrc: barn.imageSrc, imageAlt: barn.imageAlt, href: '', linkLabel: '', position: '50% 80%' },
+  { title: rack.title, location: rack.location, description: rack.description, imageSrc: rack.imageSrc, imageAlt: rack.imageAlt, href: rack.href, linkLabel: 'Home networks' },
+  {
+    title: 'New Construction Theater, Wired at Framing',
+    location: 'Stone Oak, San Antonio, TX',
+    description: 'KZ came in at framing. Every speaker position was planned and prewired with the walls open: front stage, ceiling and rear surrounds. At trim, KZ installed the Epson projector and the Martin Logan center and subwoofer.',
+    imageSrc: '/images/projects/young-theater/stone-oak-home-theater-hero.jpg',
+    imageAlt: 'Finished new construction home theater in Stone Oak, San Antonio, with projection screen and surround sound, prewired at framing by KZ Audio & Video',
+    href: '/projects/stone-oak-new-construction-home-theater/',
+    linkLabel: 'See the finished room',
+  },
+];
 
 const schema = {
   "@context": "https://schema.org",
@@ -48,11 +71,11 @@ const breadcrumb = {
 const faqs = [
   {
     question: 'When do you need to be on site during a build?',
-    answer: 'Low voltage rough-in happens after framing and mechanical rough-in, before insulation and drywall. That is the only window where this work is cheap. Once the walls close, every run costs multiples of what it costs at framing and some of it stops being possible without opening drywall. We ask for five business days notice at rough-in ready, and we would rather see the plans at permit stage so locations are marked before anyone is standing in the house.',
+    answer: 'Low voltage rough-in happens after framing and mechanical rough-in, before insulation and drywall. That is the window where this work costs the least. Once the walls close, every run costs multiples of what it costs at framing and some of it stops being possible without opening drywall. We ask for five business days notice at rough-in ready, and we would rather see the plans at permit stage so locations are marked before anyone is standing in the house.',
   },
   {
     question: 'Do you work from our plans?',
-    answer: 'Yes, and it produces a better result than walking the framed house cold. Give us the plan set and we mark up the head-end location, the display locations that need blocking, ceiling speaker positions checked against the lighting plan, camera locations, and conduit runs. Marking a plan takes an hour and settles the conflicts on paper. Finding them at rough-in means a framer, an electrician, and us all standing in the same room solving it live.',
+    answer: 'Yes, and it produces a better result than walking the framed house cold. Give us the plan set and we mark up the head-end location, the display locations that need blocking, ceiling speaker positions checked against the lighting plan, camera locations, and conduit runs. Marking the plan settles the conflicts on paper. Finding them at rough-in means a framer, an electrician, and us all standing in the same room solving it live.',
   },
   {
     question: 'What if the buyer has not picked their AV yet?',
@@ -88,7 +111,7 @@ const scope = [
   { title: 'Whole-Home & Outdoor Audio', desc: 'Ceiling and in-wall speaker runs by zone, checked against the lighting plan so speakers and cans are not fighting for the same ceiling. Patio, pool, and landscape runs stubbed and capped.' },
   { title: 'Dedicated Theater Rough-In', desc: 'Speaker positions set from the seating layout, riser conduit, projector power and signal path, screen wall backing, and isolation decisions made before insulation.' },
   { title: 'Cameras, Doorbell & Access', desc: 'Camera runs at eave height, doorbell and transformer path, contacts at exterior openings, and keypad locations. Platform-agnostic, so the buyer picks the system later.' },
-  { title: 'Shade Pockets & Conduit', desc: 'Framed pockets with power on tall and west-facing glass, plus conduit sleeves under every hardscape crossing. Both are nearly free before the pour and expensive to impossible after.' },
+  { title: 'Shade Pockets & Conduit', desc: 'Framed pockets with power on tall and west-facing glass, plus conduit sleeves under every hardscape crossing. Both go in before the pour. After it, they get expensive or impossible.' },
 ];
 ---
 
@@ -118,7 +141,7 @@ const scope = [
     <div class="container-main">
       <p class="overline mb-3">Scope at Rough-In</p>
       <h2 class="font-display text-h2 text-warm-white mb-6">
-        What We Handle Before the Walls Close
+        Low Voltage Wiring We Run Before the Walls Close
       </h2>
       <p class="text-body-lg text-stone mb-12 max-w-2xl">
         One trade, one rough-in visit, one point of contact. Everything below gets pulled after framing and mechanical, before insulation, and every run is labeled at both ends. After the low voltage is done and the walls are finished, the same crew comes back at trim to install the speakers, projectors, cameras, and network that wire feeds.
@@ -131,6 +154,30 @@ const scope = [
             <p class="text-body-sm text-stone leading-relaxed">{desc}</p>
           </div>
         ))}
+      </div>
+
+      <div class="mt-20">
+        <p class="overline mb-3">Job Photos</p>
+        <h2 class="font-display text-h2 text-warm-white mb-10">
+          Recent Low Voltage Prewire Jobs
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {builderJobs.map((j) => (
+            <article class="card overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src={j.imageSrc} alt={j.imageAlt} class="w-full h-full object-cover" loading="lazy" decoding="async" width="1200" height="900" style={j.position ? `object-position:${j.position};` : undefined} />
+              </div>
+              <div class="p-6 flex flex-col gap-2 flex-1">
+                <p class="text-body-sm text-gold">{j.location}</p>
+                <h3 class="font-sans font-semibold text-h4 text-warm-white">{j.title}</h3>
+                <p class="text-body-sm text-stone leading-relaxed">{j.description}</p>
+                {j.href && (
+                  <a href={j.href} class="btn-text text-sm mt-auto pt-2 cursor-pointer">{j.linkLabel} &rarr;</a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -145,7 +192,7 @@ const scope = [
             A Written Pre-Wire Spec for Your Plans
           </h2>
           <p class="text-body-lg text-stone mb-6 leading-relaxed">
-            Most builders do not have a written low-voltage standard. Each house gets whatever the sub on site that week decided to run, which is why two homes off the same plan can come out completely different behind the drywall.
+            A written low voltage standard means two homes off the same plan come out the same behind the drywall, no matter which sub is on site that week.
           </p>
           <p class="text-body-lg text-stone mb-8 leading-relaxed">
             We will write yours. Rack and head-end requirements, conduit runs and sizes, ceiling speaker layout by room type, network drop schedule, display locations with blocking and power, camera and access rough-in, and shade pockets. Built against your plan set, with your name on it.
@@ -226,13 +273,13 @@ const scope = [
         <div class="card p-7 flex flex-col gap-3">
           <h3 class="font-sans font-semibold text-h4 text-warm-white">Late Requests Become Easy Yeses</h3>
           <p class="text-body-sm text-stone leading-relaxed">
-            A buyer asking about a theater or patio audio at trim is a change order when the infrastructure is not there, and a simple add when it is.
+            A buyer asking about a theater or patio audio at trim is a change order when the infrastructure is not there, and a planned add when it is.
           </p>
         </div>
         <div class="card p-7 flex flex-col gap-3">
           <h3 class="font-sans font-semibold text-h4 text-warm-white">Conflicts Get Solved on Paper</h3>
           <p class="text-body-sm text-stone leading-relaxed">
-            Ceiling speakers versus can lights, blocking behind a display, rack location in conditioned space. All free to fix at plan review, all expensive at rough-in.
+            Ceiling speakers versus can lights, blocking behind a display, rack location in conditioned space. All settled at plan review, instead of at rough-in where they cost real money.
           </p>
         </div>
         <div class="card p-7 flex flex-col gap-3">
