@@ -21,6 +21,12 @@ interface Props {
   schema?: object | object[];
   imageSrc?: string;
   imageAlt?: string;
+  // Optional sales block after the full answer: a heading, a short pitch, and real KZ jobs as photo links
+  offer?: {
+    heading: string;
+    body: string;
+    projects: { label: string; href: string; img: string; alt: string; width: number; height: number; position?: string }[];
+  };
 }
 
 const {
@@ -36,6 +42,7 @@ const {
   schema,
   imageSrc,
   imageAlt,
+  offer,
 } = Astro.props;
 
 const faqSchema = {
@@ -129,6 +136,34 @@ const allSchema = [
       <div class="max-w-3xl prose-answer">
         <Fragment set:html={fullAnswer} />
       </div>
+      {offer && (
+        <div class="max-w-3xl mt-12 card p-6 md:p-8 border border-gold/30" style="background:rgba(201,168,76,0.06);">
+          <h2 class="font-display text-warm-white text-h3 mb-3" style="letter-spacing:-0.01em;">{offer.heading}</h2>
+          <p class="text-body text-stone leading-relaxed mb-6">{offer.body}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {offer.projects.map((p) => (
+              <a href={p.href} class="group block cursor-pointer">
+                <div class="overflow-hidden rounded-lg aspect-[16/10] sm:aspect-[4/5]">
+                  <img
+                    src={p.img}
+                    alt={p.alt}
+                    class="w-full h-full object-cover transition-transform duration-slow group-hover:scale-[1.04]"
+                    loading="lazy"
+                    decoding="async"
+                    width={p.width}
+                    height={p.height}
+                    style={p.position ? `object-position:${p.position};` : undefined}
+                  />
+                </div>
+                <p class="mt-3 text-body-sm text-stone group-hover:text-warm-white transition-colors leading-snug">
+                  {p.label}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="inline text-gold ml-1 align-[-2px]" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   </section>
 

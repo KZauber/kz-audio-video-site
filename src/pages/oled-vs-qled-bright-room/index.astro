@@ -1,5 +1,6 @@
 ---
 import AnswerLayout from "../../layouts/AnswerLayout.astro";
+import { bigScreenOffer } from "../../data/big-screen-offer";
 
 const quickAnswer = `QLED (and Mini-LED QLED) is the better choice for bright rooms. OLED is the better choice for dark or controlled-light rooms. The reason is physics: OLED panels produce light at the pixel level, which gives them perfect black levels but limits total brightness to 700–1,000 nits on most models. QLED panels use a separate LED backlight that can sustain 1,000–2,500 nits, enough to compete with ambient light. In a south-facing living room with afternoon sun, a 1,500 nit QLED panel looks sharp and watchable while a 900 nit OLED looks washed out. In a dedicated dark theater, OLED's perfect blacks and faster pixel response win clearly. The newer QD-OLED panels (Sony A95L, Samsung S90D) bridge the gap: OLED contrast with higher brightness than traditional WOLED, but they still do not match Neo QLED peak brightness in very bright rooms. If you have one TV in one room, match the panel technology to how much light is in that room.`;
 
@@ -49,11 +50,11 @@ const kzAngle = `We spec more Samsung Neo QLED than any other panel for San Anto
   fullAnswer={fullAnswer}
   proTip={proTip}
   kzAngle={kzAngle}
+  offer={bigScreenOffer}
   imageSrc="/images/projects/asanka-theater/home-theater-led-lights-san-antonio.jpg"
   imageAlt="OLED vs QLED TV comparison for bright room San Antonio"
   internalLinks={[
     { label: "Best TV for Bright Rooms Guide", href: "/best-tv-for-bright-rooms/" },
-    { label: "TV Mounting Service San Antonio", href: "/tv-mounting-san-antonio-tx/" },
     { label: "Home Theater Cost San Antonio", href: "/home-theater-cost-san-antonio/" },
   ]}
   relatedQuestions={[

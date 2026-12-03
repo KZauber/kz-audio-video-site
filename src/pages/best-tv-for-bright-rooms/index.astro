@@ -1,5 +1,6 @@
 ---
 import AnswerLayout from "../../layouts/AnswerLayout.astro";
+import { bigScreenOffer } from "../../data/big-screen-offer";
 
 const quickAnswer = `The best TVs for bright rooms are high-nit QLED and Mini-LED models that can sustain 1,000–2,500 nits of peak brightness with an anti-reflective screen coating. Top performers: Samsung QN90D Neo QLED (1,500+ nits, excellent anti-glare), LG QNED90 (1,200 nits, wide viewing angles), Sony Bravia 9 XR Mini LED (2,000+ nits, best color accuracy), and Hisense U8 series (value option, 1,500+ nits). Avoid OLED for extremely bright rooms: OLED is phenomenal for dark rooms but tops out at 800–1,000 nits on most models and shows more glare than Mini-LED panels. The two numbers that matter most: peak brightness (nits) and anti-reflective coating type. A 2,000 nit TV with a standard glossy panel can look worse than a 1,200 nit TV with a proper anti-reflective matte coating in direct sunlight. For outdoor-facing rooms in San Antonio where afternoon sun hits the screen directly, you need both: high nits and a matte/anti-glare finish.`;
 
@@ -50,10 +51,10 @@ const kzAngle = `San Antonio homes in Stone Oak, Alamo Heights, and the Hill Cou
   fullAnswer={fullAnswer}
   proTip={proTip}
   kzAngle={kzAngle}
+  offer={bigScreenOffer}
   imageSrc="/images/projects/tv-glare-bright-room/stone-tv-wall-across-from-windows.jpg"
   imageAlt="Great room with a TV on a stone wall across from a wall of windows"
   internalLinks={[
-    { label: "TV Mounting Service San Antonio", href: "/tv-mounting-san-antonio-tx/" },
     { label: "Home Theater Installation San Antonio", href: "/home-theater-installation-san-antonio-tx/" },
     { label: "OLED vs QLED for Bright Rooms", href: "/oled-vs-qled-bright-room/" },
   ]}
