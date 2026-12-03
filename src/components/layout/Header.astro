@@ -1,13 +1,65 @@
 ---
+// Top bar, desktop (2026-12-02 draft): six items instead of ten. Every page the old bar
+// linked to is still linked from the header, inside a dropdown; FAQ and About live in the
+// footer and in the phone menu's "More" list.
 const navLinks = [
-  { label: 'Cameras',           href: '/security-camera-installation-san-antonio/' },
-  { label: 'Whole House Audio', href: '/whole-house-audio-san-antonio/' },
-  { label: 'Outdoor AV',        href: '/outdoor-audio-video-san-antonio/' },
-  { label: 'Pricing',           href: '/home-theater-cost-san-antonio/' },
   { label: 'Projects',          href: '/home-theater-projects-san-antonio/' },
+  { label: 'Pricing',           href: '/home-theater-cost-san-antonio/' },
   { label: 'For Builders',      href: '/low-voltage-prewire-builders-san-antonio/' },
-  { label: 'FAQ',               href: '/faq-home-theater-av-installation-san-antonio/' },
-  { label: 'About',             href: '/about-kz-audio-video/' },
+];
+
+const serviceGroups = [
+  {
+    heading: 'Cameras, Networking & Control',
+    links: [
+      { label: 'Security Cameras',       href: '/security-camera-installation-san-antonio/' },
+      { label: 'Networking & Wi-Fi',     href: '/home-network-installation-san-antonio/' },
+      { label: 'UniFi Installation',     href: '/unifi-installer-san-antonio/' },
+      { label: 'Starlink Installation',  href: '/starlink-installation-san-antonio/' },
+      { label: 'Smart Home Automation',  href: '/smart-home-automation-san-antonio/' },
+      { label: 'Shades & Lighting',      href: '/motorized-shades-lighting-control-san-antonio/' },
+    ],
+  },
+  {
+    heading: 'Audio & Video',
+    links: [
+      { label: 'Whole House Audio',      href: '/whole-house-audio-san-antonio/' },
+      { label: 'Surround Sound',         href: '/surround-sound-installation-san-antonio/' },
+      { label: 'Outdoor Audio & Video',  href: '/outdoor-audio-video-san-antonio/' },
+      { label: 'AV System Upgrades',     href: '/av-system-upgrade-san-antonio/' },
+      { label: 'AV Repair',              href: '/av-repair-san-antonio-tx/' },
+    ],
+  },
+];
+const servicePaths = serviceGroups.flatMap(g => g.links.map(l => l.href));
+
+// Phone menu: the jobs people call about first, everything else in a smaller list below.
+const mobileMain = [
+  { label: 'Home Theater',          href: '/home-theater-installation-san-antonio-tx/' },
+  { label: 'Security Cameras',      href: '/security-camera-installation-san-antonio/' },
+  { label: 'Networking & Wi-Fi',    href: '/home-network-installation-san-antonio/' },
+  { label: 'Whole House Audio',     href: '/whole-house-audio-san-antonio/' },
+  { label: 'Outdoor Audio & Video', href: '/outdoor-audio-video-san-antonio/' },
+  { label: 'Projects',              href: '/home-theater-projects-san-antonio/' },
+  { label: 'Pricing',               href: '/home-theater-cost-san-antonio/' },
+  { label: 'For Builders',          href: '/low-voltage-prewire-builders-san-antonio/' },
+  { label: 'Service Areas',         href: '/service-areas/' },
+  { label: 'Contact',               href: '/contact-kz-audio-video-san-antonio-tx/' },
+];
+const mobileMore = [
+  { label: 'Projectors & Screens',  href: '/projector-screen-installation-san-antonio/' },
+  { label: 'Acoustics & Seating',   href: '/home-theater-acoustic-treatment-san-antonio/' },
+  { label: 'Micro LED Wall',        href: '/micro-led-wall-san-antonio/' },
+  { label: 'Room Conversion',       href: '/home-theater-room-conversion-san-antonio/' },
+  { label: 'UniFi Installation',    href: '/unifi-installer-san-antonio/' },
+  { label: 'Starlink Installation', href: '/starlink-installation-san-antonio/' },
+  { label: 'Smart Home Automation', href: '/smart-home-automation-san-antonio/' },
+  { label: 'Shades & Lighting',     href: '/motorized-shades-lighting-control-san-antonio/' },
+  { label: 'Surround Sound',        href: '/surround-sound-installation-san-antonio/' },
+  { label: 'AV System Upgrades',    href: '/av-system-upgrade-san-antonio/' },
+  { label: 'AV Repair',             href: '/av-repair-san-antonio-tx/' },
+  { label: 'FAQ',                   href: '/faq-home-theater-av-installation-san-antonio/' },
+  { label: 'About',                 href: '/about-kz-audio-video/' },
 ];
 
 const homeTheaterLinks = [
@@ -33,6 +85,12 @@ const serviceAreaCities = [
 ];
 
 const currentPath = Astro.url.pathname;
+
+const topLink = 'font-sans font-medium text-body-sm whitespace-nowrap transition-colors duration-fast cursor-pointer';
+// A dropdown panel shows on hover, on keyboard focus, and when its toggle is tapped (.is-open).
+const panel = 'absolute top-full pt-2 opacity-0 invisible transition-all duration-fast z-50 group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible [.is-open>&]:opacity-100 [.is-open>&]:visible';
+const panelLink = 'text-body-sm px-3 py-2 rounded hover:bg-graphite transition-colors duration-fast block font-sans cursor-pointer';
+const chevron = 'transition-transform duration-fast group-hover:rotate-180 [.is-open_&]:rotate-180';
 ---
 
 <header
@@ -41,12 +99,9 @@ const currentPath = Astro.url.pathname;
          transition-shadow duration-base"
   id="site-header"
 >
-  <!-- Desktop sizing: logo + nav + CTA need 1265px at full logo size, more than the
-       1280px container holds once padded, which pushed "Book a Consult" past the screen
-       edge at 1440 wide. From xl to 2xl the logo drops to h-16 so the row fits; from 2xl
-       the header gets a 1440px container and the full-size logo back. Adding Cameras to the
-       nav (2026-11-05) took the row past the edge at 1280, so nav text and gaps step down
-       from xl to 2xl as well. -->
+  <!-- Desktop sizing: the 2026-12-02 menu has six items instead of ten, so the row fits
+       at 1280 wide with the full-size logo and 14px nav text. Check 1280 and 1440 after
+       adding anything to the top bar. -->
   <div class="container-wide 2xl:max-w-[1440px] w-full flex items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-6">
 
     <!-- Logo -->
@@ -56,41 +111,69 @@ const currentPath = Astro.url.pathname;
         alt="KZ Audio & Video"
         width="160"
         height="90"
-        class="h-24 xl:h-16 2xl:h-24 w-auto"
+        class="h-24 w-auto"
         loading="eager"
       />
     </a>
 
     <!-- Desktop nav -->
-    <nav class="hidden xl:flex items-center gap-3 2xl:gap-4" aria-label="Main navigation">
-      <!-- Home Theater dropdown -->
-      <div class="relative group">
+    <nav class="hidden xl:flex items-center gap-6" aria-label="Main navigation">
+      <!-- Home Theater dropdown: the label goes to the theater page, the arrow opens the list -->
+      <div class="relative group flex items-center gap-1" data-dd>
         <a
           href="/home-theater-installation-san-antonio-tx/"
           class:list={[
-            'font-sans font-medium text-[13px] 2xl:text-body-sm transition-colors duration-fast flex items-center gap-1',
-            currentPath.startsWith('/home-theater') || currentPath === '/micro-led-wall-san-antonio/' || currentPath === '/projector-screen-installation-san-antonio/'
+            topLink,
+            currentPath.startsWith('/home-theater') || homeTheaterLinks.some(l => l.href === currentPath)
               ? 'text-gold'
               : 'text-stone hover:text-warm-white',
           ]}
         >
-          <span class="whitespace-nowrap">Home Theater</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-fast group-hover:rotate-180">
+          Home Theater
+        </a>
+        <button type="button" class="text-stone hover:text-warm-white p-1 -m-1 cursor-pointer" aria-label="Show home theater pages" aria-expanded="false" data-dd-toggle>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class={chevron}>
             <path d="M6 9l6 6 6-6"/>
           </svg>
-        </a>
-        <div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-fast z-50">
+        </button>
+        <div class:list={[panel, 'left-0']}>
           <div class="bg-slate-surface border border-smoke rounded-card p-2 min-w-[220px] flex flex-col gap-1 shadow-lg">
             {homeTheaterLinks.map(({ label, href }) => (
-              <a
-                href={href}
-                class:list={[
-                  'text-body-sm px-3 py-2 rounded hover:bg-graphite transition-colors duration-fast block font-sans',
-                  currentPath === href ? 'text-gold' : 'text-stone hover:text-warm-white',
-                ]}
-              >
+              <a href={href} class:list={[panelLink, currentPath === href ? 'text-gold' : 'text-stone hover:text-warm-white']}>
                 {label}
               </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Services dropdown: no page of its own, so the label is the toggle -->
+      <div class="relative group" data-dd>
+        <button
+          type="button"
+          class:list={[
+            topLink, 'flex items-center gap-1',
+            servicePaths.includes(currentPath) ? 'text-gold' : 'text-stone hover:text-warm-white',
+          ]}
+          aria-expanded="false"
+          data-dd-toggle
+        >
+          Services
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class={chevron}>
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <div class:list={[panel, 'left-0']}>
+          <div class="bg-slate-surface border border-smoke rounded-card p-3 grid grid-cols-2 gap-x-4 gap-y-1 min-w-[620px] shadow-lg">
+            {serviceGroups.map(({ heading, links }) => (
+              <div class="flex flex-col gap-1">
+                <p class="text-[0.7rem] font-sans font-semibold uppercase tracking-widest text-gold px-3 pt-1 pb-2 whitespace-nowrap">{heading}</p>
+                {links.map(({ label, href }) => (
+                  <a href={href} class:list={[panelLink, currentPath === href ? 'text-gold' : 'text-stone hover:text-warm-white']}>
+                    {label}
+                  </a>
+                ))}
+              </div>
             ))}
           </div>
         </div>
@@ -99,51 +182,34 @@ const currentPath = Astro.url.pathname;
       {navLinks.map(({ label, href }) => (
         <a
           href={href}
-          class:list={[
-            'font-sans font-medium text-[13px] 2xl:text-body-sm whitespace-nowrap transition-colors duration-fast',
-            currentPath === href
-              ? 'text-gold'
-              : 'text-stone hover:text-warm-white',
-          ]}
+          class:list={[topLink, currentPath === href ? 'text-gold' : 'text-stone hover:text-warm-white']}
         >
           {label}
         </a>
       ))}
 
       <!-- Service Areas dropdown -->
-      <div class="relative group">
+      <div class="relative group flex items-center gap-1" data-dd>
         <a
           href="/service-areas/"
-          class:list={[
-            'font-sans font-medium text-[13px] 2xl:text-body-sm transition-colors duration-fast flex items-center gap-1',
-            currentPath.startsWith('/service-areas/')
-              ? 'text-gold'
-              : 'text-stone hover:text-warm-white',
-          ]}
+          class:list={[topLink, currentPath.startsWith('/service-areas/') ? 'text-gold' : 'text-stone hover:text-warm-white']}
         >
-          <span class="whitespace-nowrap">Service Areas</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="transition-transform duration-fast group-hover:rotate-180">
+          Service Areas
+        </a>
+        <button type="button" class="text-stone hover:text-warm-white p-1 -m-1 cursor-pointer" aria-label="Show service area towns" aria-expanded="false" data-dd-toggle>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class={chevron}>
             <path d="M6 9l6 6 6-6"/>
           </svg>
-        </a>
-        <div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-fast z-50">
+        </button>
+        <div class:list={[panel, 'left-0']}>
           <div class="bg-slate-surface border border-smoke rounded-card p-2 min-w-[200px] flex flex-col gap-1 shadow-lg">
             {serviceAreaCities.map(({ label, href }) => (
-              <a
-                href={href}
-                class:list={[
-                  'text-body-sm px-3 py-2 rounded hover:bg-graphite transition-colors duration-fast block font-sans',
-                  currentPath === href ? 'text-gold' : 'text-stone hover:text-warm-white',
-                ]}
-              >
+              <a href={href} class:list={[panelLink, currentPath === href ? 'text-gold' : 'text-stone hover:text-warm-white']}>
                 {label}
               </a>
             ))}
             <div class="border-t border-smoke/60 mt-1 pt-1">
-              <a
-                href="/service-areas/"
-                class="text-body-sm px-3 py-2 rounded hover:bg-graphite transition-colors duration-fast block font-sans text-gold hover:text-warm-white"
-              >
+              <a href="/service-areas/" class={`${panelLink} text-gold hover:text-warm-white`}>
                 All Service Areas →
               </a>
             </div>
@@ -165,7 +231,7 @@ const currentPath = Astro.url.pathname;
     <!-- Mobile hamburger -->
     <button
       id="mobile-menu-btn"
-      class="xl:hidden flex flex-col gap-[5px] p-2.5 -mr-2.5"
+      class="xl:hidden flex flex-col gap-[5px] p-2.5 -mr-2.5 cursor-pointer"
       aria-label="Open navigation menu"
       aria-expanded="false"
       aria-controls="mobile-menu"
@@ -185,39 +251,27 @@ const currentPath = Astro.url.pathname;
   aria-label="Mobile navigation"
   aria-hidden="true"
 >
-  <nav class="flex flex-col gap-1 mt-8">
-    {homeTheaterLinks.map(({ label, href }) => (
+  <nav class="flex flex-col gap-1 mt-6">
+    {mobileMain.map(({ label, href }) => (
       <a
         href={href}
-        class="font-sans font-semibold text-2xl text-warm-white py-3 border-b border-smoke
+        class="font-sans font-semibold text-xl text-warm-white py-3 border-b border-smoke
                hover:text-gold transition-colors duration-fast"
       >
         {label}
       </a>
     ))}
-    {navLinks.map(({ label, href }) => (
-      <a
-        href={href}
-        class="font-sans font-semibold text-2xl text-warm-white py-3 border-b border-smoke
-               hover:text-gold transition-colors duration-fast"
-      >
-        {label}
-      </a>
-    ))}
-    <a
-      href="/service-areas/"
-      class="font-sans font-semibold text-2xl text-warm-white py-3 border-b border-smoke
-             hover:text-gold transition-colors duration-fast"
-    >
-      Service Areas
-    </a>
-    <a
-      href="/contact-kz-audio-video-san-antonio-tx/"
-      class="font-sans font-semibold text-2xl text-warm-white py-3 border-b border-smoke
-             hover:text-gold transition-colors duration-fast"
-    >
-      Contact
-    </a>
+    <p class="text-[0.7rem] font-sans font-semibold uppercase tracking-widest text-gold mt-6 mb-2">More</p>
+    <div class="grid grid-cols-2 gap-x-4">
+      {mobileMore.map(({ label, href }) => (
+        <a
+          href={href}
+          class="font-sans text-body-sm text-stone py-2 hover:text-warm-white transition-colors duration-fast"
+        >
+          {label}
+        </a>
+      ))}
+    </div>
   </nav>
 
   <div class="mt-8 flex flex-col gap-3">
@@ -263,6 +317,35 @@ const currentPath = Astro.url.pathname;
     menu.classList.add('translate-x-full', 'invisible');
     menu.classList.remove('translate-x-0');
     document.body.style.overflow = '';
+  });
+
+  // Desktop dropdowns: hover and keyboard focus open them in CSS; a tap or click on the
+  // toggle opens them too (touch screens have no hover). One open at a time.
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-dd]'));
+  const closeAll = (except?: HTMLElement) => {
+    dropdowns.forEach(dd => {
+      if (dd === except) return;
+      dd.classList.remove('is-open');
+      dd.querySelector('[data-dd-toggle]')?.setAttribute('aria-expanded', 'false');
+    });
+  };
+  dropdowns.forEach(dd => {
+    const toggle = dd.querySelector<HTMLElement>('[data-dd-toggle]');
+    toggle?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dd.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      // Keyboard focus also holds a panel open, so a second click has to drop focus to close it
+      if (!isOpen) toggle.blur();
+      closeAll(dd);
+    });
+  });
+  document.addEventListener('click', () => closeAll());
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    closeAll();
+    const active = document.activeElement as HTMLElement | null;
+    if (active?.closest('[data-dd]')) active.blur();
   });
 
   // Add shadow on scroll
