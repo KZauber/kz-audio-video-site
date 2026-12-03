@@ -7,7 +7,9 @@ import ProjectsGrid from '../../components/sections/ProjectsGrid.astro';
 import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
 import FAQAccordion from '../../components/sections/FAQAccordion.astro';
 import CTASection from '../../components/sections/CTASection.astro';
-import { CHRIS_NORRIS } from '../../data/reviews';
+import LowVoltageFirst from '../../components/sections/LowVoltageFirst.astro';
+import { REVIEWS_SENTENCE } from '../../data/business';
+import { CHRIS_NORRIS, MONTY_HEINS, BRANDE_SCHRIEWER } from '../../data/reviews';
 
 const schema = {
   "@context": "https://schema.org",
@@ -31,61 +33,6 @@ const breadcrumb = {
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kzaudioandvideo.com" },
     { "@type": "ListItem", "position": 2, "name": "Home Theater Installation New Braunfels TX" }
   ]
-};
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How much does home theater installation cost in New Braunfels?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "At KZ Audio & Video, a media room setup in New Braunfels typically runs $10,000 to $15,000. A dedicated theater room from KZ with acoustic treatment, tiered seating, 4K projection, and Dolby Atmos runs $15,000 to $40,000, which is where most of our Hill Country clients land. A premium KZ theater with laser projection, motorized seating, and full automation runs $40,000 to $80,000+. We start every project with a free in-home consultation: we look at your room, talk through what you want, and give you a real number before anything is committed."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you serve Canyon Lake, Gruene, Fischer, and Wimberley?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. New Braunfels is our home base, and we serve the surrounding Hill Country corridor including Canyon Lake, Gruene, Fischer, Wimberley, San Marcos, Seguin, and the entire Comal and Guadalupe County area. We've completed full home theater and outdoor AV installs at lakefront properties on Canyon Lake and estate homes throughout the Hill Country. Distance is not a factor. We come to you."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you install outdoor speakers and a TV by the pool?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, and it's one of the most common requests we get from New Braunfels homeowners. Outdoor entertainment setups typically include weather-rated in-ground or surface-mounted speakers for pool and patio coverage, a weatherproof TV on the covered patio or outdoor kitchen, and optional app control so you can manage everything from your phone. We run all wiring cleanly through the structure, no exposed conduit running across your patio. Texas summers are built for outdoor entertaining, and a properly installed outdoor AV system runs for years without issues."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can you pre-wire a new home during construction?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Pre-wire during rough-in is the right time to do it, running cable through open walls costs a fraction of what it costs post-drywall. We work directly with custom home builders and general contractors in New Braunfels and the Hill Country to install structured wiring, speaker wire, HDMI runs, and networking cable before the walls close. If you're building a home in Vintage Oaks, Solms Ranch, or anywhere in Comal County, call us before framing is complete."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What's the difference between a media room and a dedicated home theater?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A media room is a multipurpose space, usually a living room or bonus room with a large TV or projector and a good sound system. Light control is partial, the room serves other purposes, and the seating isn't tiered. A dedicated home theater is a purpose-built room: blacked-out walls, acoustic treatment, raked or tiered seating, a projection screen, and a full surround sound system calibrated for that specific room. Both are great, the right choice depends on how you use the space and your budget. We build both."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you service or repair AV systems you didn't install?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. We work on systems we didn't install all the time: home control systems from installers who are no longer around, systems that need reprogramming, home theaters where the previous owner left undocumented equipment, and general AV setups that stopped working. We fix the setup: the wiring, connections, settings and programming. We do not repair TVs or other devices, and if one has failed we'll tell you honestly and give you options. We serve the New Braunfels and Hill Country area for AV service and system rescue."
-      }
-    },
-  ],
 };
 
 const faqs = [
@@ -115,6 +62,18 @@ const faqs = [
   },
 ];
 
+// The FAQ schema is built from the same list the page shows, so the two can never drift apart.
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    "name": question,
+    "acceptedAnswer": { "@type": "Answer", "text": answer },
+  })),
+};
+
+// Real KZ jobs nearest New Braunfels, each linked to its project page (2026-12-02).
 const projects = [
   {
     title: 'Dedicated Home Theater: Canyon Lake TX',
@@ -123,18 +82,30 @@ const projects = [
     description: 'Full theater room with custom leather power recliner seating, blue LED accent lighting, projection system, and in-wall surround sound.',
     imageSrc: '/images/projects/monty-theater/Canyon-Lake-Tesac-Home-Theater-Custom-Seating.jpeg.jpg',
     imageAlt: 'Custom home theater with leather recliners and blue LED lighting in Canyon Lake Texas',
+    href: '/projects/canyon-lake-dedicated-home-theater/',
   },
   {
-    title: 'Dedicated Home Theater: San Antonio TX',
-    location: 'San Antonio, TX',
-    service: 'Home Theater',
-    description: 'Epson projector, Screen Innovations fixed-frame screen, Martin Logan on-wall speakers, LED accent lighting.',
-    imageSrc: '/images/projects/asanka-theater/theater-room-san-antonio-tx.jpg',
-    imageAlt: 'Home theater installation in San Antonio Texas with projection screen and surround sound',
+    title: '98-Inch TV in a Theater Room: New Braunfels TX',
+    location: 'New Braunfels, TX',
+    service: 'Theater Room TV',
+    description: 'Two 98-inch TVs at one New Braunfels home: one set into a theater room wall niche, one on a solid stone fireplace with the wiring run inside the stone.',
+    imageSrc: '/images/projects/tv-98-stone/second-98-inch-tv-wall-niche-on-new-braunfels.jpg',
+    imageAlt: '98-inch TV set into a theater room wall niche in New Braunfels TX, installed by KZ Audio & Video',
+    href: '/projects/98-inch-tvs-stone-fireplace-new-braunfels/',
+  },
+  {
+    title: 'Fireplace TV Wall with Hidden Speakers: Canyon Lake TX',
+    location: 'Canyon Lake, TX',
+    service: 'Surround Sound',
+    description: 'Speakers cut into the wall around a fireplace imported from Italy, a 65-inch TV above the fire, and a subwoofer built into the wall.',
+    imageSrc: '/images/projects/canyon-lake-fireplace-tv-wall/canyon-lake-tv-wall-fireplace-surround-sound.jpg',
+    imageAlt: 'Fireplace TV wall with in-wall speakers and a 65-inch TV in a Canyon Lake TX home',
+    href: '/projects/canyon-lake-fireplace-tv-wall/',
   },
 ];
 
 const featured = CHRIS_NORRIS;
+const secondary = [MONTY_HEINS, BRANDE_SCHRIEWER];
 ---
 
 <BaseLayout
@@ -152,12 +123,46 @@ const featured = CHRIS_NORRIS;
     secondaryCta="Or call: (210) 981-4098"
     secondaryHref="tel:2109814098"
     imageSrc="/images/projects/asanka-theater/theater-room-san-antonio-tx-wide.jpg"
-    imageAlt="Custom home theater installation in New Braunfels Texas Hill Country"
+    imageAlt="Dedicated home theater with a projection screen and surround sound, built by KZ Audio & Video"
     imagePosition="object-center"
     scrim={0.55}
   />
 
   <TrustBar />
+
+  <!-- Self-contained answer, written to be quoted (2026-12-02). Prices match this page's FAQ and the San Antonio theater page. -->
+  <section id="new-braunfels-home-theater-installer" class="section bg-charcoal">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7">
+          <p class="overline mb-3">The Short Answer</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">Who Installs Home Theaters in New Braunfels?</h2>
+          <p class="text-body-lg text-stone leading-relaxed">
+            KZ Audio & Video designs and installs home theaters in New Braunfels and across Comal County, and has been in the audio business since 1999, rated {REVIEWS_SENTENCE}. We build dedicated theater rooms and media rooms: 4K and laser projectors, fixed-frame screens, Dolby Atmos speaker layouts, tiered seating, lighting and control. In a new home, the low voltage goes in first, while the walls are open, and the speakers, projector and screen go in at trim. At KZ, a media room typically runs $10,000 to $15,000 and a dedicated theater $15,000 to $40,000 installed. Recent work near New Braunfels includes a dedicated theater in Canyon Lake and a 98-inch TV set into a New Braunfels theater room wall. Every project starts with a free in-home consultation: we measure the room and give you a written quote. Call or text (210) 981-4098.
+          </p>
+        </div>
+        <div class="lg:col-span-5 card p-7">
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-4">Recent work near New Braunfels</h3>
+          <ul class="flex flex-col gap-3">
+            {[
+              { label: 'Dedicated home theater, Canyon Lake', href: '/projects/canyon-lake-dedicated-home-theater/' },
+              { label: 'Two 98-inch TVs, one in a theater room, New Braunfels', href: '/projects/98-inch-tvs-stone-fireplace-new-braunfels/' },
+              { label: 'Fireplace TV wall with hidden speakers, Canyon Lake', href: '/projects/canyon-lake-fireplace-tv-wall/' },
+            ].map(({ label, href }) => (
+              <li class="flex gap-3 text-body-sm leading-relaxed">
+                <svg class="flex-shrink-0 mt-1 text-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <a href={href} class="text-stone hover:text-gold transition-colors underline underline-offset-2 cursor-pointer">{label}</a>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/home-theater-projects-san-antonio/" class="btn-text text-sm cursor-pointer">All finished theaters &rarr;</a>
+            <a href="/home-theater-guide/" class="btn-text text-sm cursor-pointer">Planning guide &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <ServicesGrid
     intro="KZ Audio & Video serves New Braunfels and the surrounding Hill Country / Comal County. We design, install, and service custom home AV systems. No third-party labor."
@@ -169,11 +174,18 @@ const featured = CHRIS_NORRIS;
     heading="Home Theater Installs Near New Braunfels"
   />
 
-  <TestimonialsSection featured={featured} />
+  <TestimonialsSection featured={featured} secondary={secondary} />
 
   <FAQAccordion
     heading="Home Theater Installation in New Braunfels: Common Questions"
     faqs={faqs}
+  />
+
+  <LowVoltageFirst
+    heading="Low Voltage First, Then the Theater"
+    rough="Speaker wire for every channel, HDMI and network runs to the screen wall and the equipment rack, and projector power and signal, pulled and labeled while the walls are open in your New Braunfels build."
+    installs="We come back at trim and install the speakers, projector and screen, set up the rack, and calibrate every speaker to the seats."
+    existing="Turning a room in a finished New Braunfels home into a theater? We run the same low voltage through the finished walls and ceiling first, then install."
   />
 
   <section class="section bg-slate-surface">
@@ -194,7 +206,7 @@ const featured = CHRIS_NORRIS;
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         {[
           {
-            title: 'in-house installation',
+            title: 'In-House Installation',
             desc: 'Every install is done by Kelly, Billy, or Julian. Not outsourced labor. The people who designed your system are the people installing it.',
           },
           {
