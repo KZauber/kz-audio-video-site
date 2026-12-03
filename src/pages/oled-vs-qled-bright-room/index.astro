@@ -2,20 +2,20 @@
 import AnswerLayout from "../../layouts/AnswerLayout.astro";
 import { bigScreenOffer } from "../../data/big-screen-offer";
 
-const quickAnswer = `QLED (and Mini-LED QLED) is the better choice for bright rooms. OLED is the better choice for dark or controlled-light rooms. The reason is physics: OLED panels produce light at the pixel level, which gives them perfect black levels but limits total brightness to 700–1,000 nits on most models. QLED panels use a separate LED backlight that can sustain 1,000–2,500 nits, enough to compete with ambient light. In a south-facing living room with afternoon sun, a 1,500 nit QLED panel looks sharp and watchable while a 900 nit OLED looks washed out. In a dedicated dark theater, OLED's perfect blacks and faster pixel response win clearly. The newer QD-OLED panels (Sony A95L, Samsung S90D) bridge the gap: OLED contrast with higher brightness than traditional WOLED, but they still do not match Neo QLED peak brightness in very bright rooms. If you have one TV in one room, match the panel technology to how much light is in that room.`;
+const quickAnswer = `QLED (and Mini-LED QLED) is the better choice for bright rooms. OLED is the better choice for dark or controlled-light rooms. The reason is physics: OLED panels produce light at the pixel level, which gives them perfect black levels but limits total brightness to 700–1,000 nits on most models. QLED panels use a separate LED backlight that can sustain 1,000–2,500 nits, enough to compete with ambient light. In a south-facing living room with afternoon sun, a 1,500 nit QLED panel looks sharp and watchable while a 900 nit OLED looks washed out. In a dedicated dark theater, OLED's perfect blacks and faster pixel response win clearly. The best 2026 OLEDs narrow the gap: lab tests at RTINGS (checked December 2026) rate the Samsung S95H and LG G6 nearly as good in a bright room as the top matte Mini LED, the Sony BRAVIA 9 II. If you have one TV in one room, match the panel technology to how much light is in that room.`;
 
 const fullAnswer = `<h2>How Each Technology Works</h2>
 <p><strong>OLED (Organic Light-Emitting Diode):</strong> Each pixel generates its own light and can turn off completely. This delivers true black, infinite contrast ratio, and no halo or blooming around bright objects. The tradeoff: total brightness is limited by panel longevity (pushing OLEDs too bright degrades them faster).</p>
 <p><strong>QLED (Quantum Light-Emitting Diode):</strong> A traditional LCD panel with a quantum dot filter layer that enhances color, paired with a powerful LED backlight. Mini-LED QLED adds hundreds or thousands of individually controlled backlight zones, dramatically improving local dimming. The tradeoff: can achieve very high brightness but cannot match OLED's absolute black levels.</p>
 
-<h2>The Brightness Reality Check</h2>
+<h2>Bright Room Fit by Panel Type (Checked December 2026)</h2>
 <table>
-  <tr><th>Panel Type</th><th>Typical Peak Nits</th><th>Sustained Nits (full screen)</th><th>Bright Room Score</th></tr>
-  <tr><td>Standard OLED (LG C-series)</td><td>800–1,000</td><td>200–400</td><td>Fair</td></tr>
-  <tr><td>QD-OLED (Sony A95L, Samsung S90D)</td><td>1,300–1,800</td><td>400–600</td><td>Good</td></tr>
-  <tr><td>QLED (Samsung Q-series)</td><td>600–1,000</td><td>400–700</td><td>Good</td></tr>
-  <tr><td>Neo QLED / Mini-LED (Samsung QN90+)</td><td>1,500–2,000+</td><td>900–1,500</td><td>Excellent</td></tr>
-  <tr><td>Hisense ULED / Mini-LED</td><td>1,500–2,000</td><td>700–1,000</td><td>Very Good</td></tr>
+  <tr><th>Panel Type</th><th>2026 Examples</th><th>Bright Room Fit</th></tr>
+  <tr><td>Standard OLED</td><td>LG C6</td><td>Fair: not built for sun on the screen</td></tr>
+  <tr><td>Flagship OLED</td><td>Samsung S95H, LG G6</td><td>Very good: nearly as good as the best Mini LED, per RTINGS</td></tr>
+  <tr><td>Mini LED, glossy screen</td><td>Sony BRAVIA 7 II</td><td>Good: bright enough for daytime sports, dim scenes harder to see</td></tr>
+  <tr><td>Mini LED, matte screen</td><td>Hisense U7SG, Hisense U6SF Pro</td><td>Very good: glare mostly gone, not as bright as the Sony</td></tr>
+  <tr><td>RGB Mini LED, matte screen</td><td>Sony BRAVIA 9 II</td><td>Best: the top bright-room TV RTINGS has tested</td></tr>
 </table>
 
 <h2>Where OLED Still Wins</h2>
@@ -29,17 +29,17 @@ const fullAnswer = `<h2>How Each Technology Works</h2>
 <h2>Where Mini-LED QLED Wins</h2>
 <ul>
   <li><strong>Bright rooms and outdoor-facing rooms:</strong> Simply more light output.</li>
-  <li><strong>HDR brightness peaks:</strong> Sony Bravia 9 and Samsung QN900D can hit 2,000+ nits on bright highlights, a more impressive HDR experience for content that contains specular highlights.</li>
-  <li><strong>Large screen sizes:</strong> 85\", 98\", and larger screens are significantly more affordable in QLED than OLED. 83\" is the largest mainstream OLED size; 98\" QLED costs one-third of what an equivalent OLED would cost if it existed.</li>
-  <li><strong>Budget sensitivity:</strong> A 65\" Samsung QN90D at $1,400–$1,800 competes with a 65\" LG C4 OLED at $1,500–$2,200. For the same money, bright-room conditions favor the Neo QLED.</li>
+  <li><strong>HDR brightness peaks:</strong> The brightest Mini LED sets, such as the Sony BRAVIA 9 II, make bright highlights in HDR movies and sports stand out more than most OLEDs can.</li>
+  <li><strong>Large screen sizes:</strong> 85\", 98\" and 100\" screens are far more common and more affordable in Mini LED than in OLED. The Sony BRAVIA 9 II goes up to 115 inches, and the Hisense U7SG to 100 inches.</li>
+  <li><strong>Budget sensitivity:</strong> Matte-screen Mini LEDs like the Hisense U7SG and U6SF Pro, which RTINGS ranks as lower mid-range and budget picks, still handle glare well. For a bright room on a budget, they are the safer buy.</li>
 </ul>
 
-<h2>QD-OLED: The Middle Ground</h2>
-<p>QD-OLED panels combine a quantum dot layer with an OLED emitter, producing better brightness than traditional WOLED and better contrast than Mini-LED. The Sony A95L and Samsung S90D are the flagship models. They are the best all-purpose panels for viewers who want OLED's visual quality but watch in moderate ambient light. They are not the right answer for a room with direct sun.</p>`;
+<h2>Flagship OLEDs: The Middle Ground</h2>
+<p>QD-OLED panels combine a quantum dot layer with an OLED emitter, producing better brightness than traditional WOLED and better contrast than Mini-LED. In 2026 the Samsung S95H and LG G6 lead the OLEDs for bright rooms: RTINGS rates both nearly as good as the Sony BRAVIA 9 II, though the S95H's blacks lift as the room gets brighter and the G6 is not as bright. They are the best choice for viewers who want OLED's picture and watch in mixed light. For a room with direct sun on the screen, a matte Mini LED still wins.</p>`;
 
 const proTip = `The test we use in client consultations: hold your hand in front of where the TV will go, palm facing the viewer. If you see a clear reflection of yourself or the windows behind you, that room needs a high-nit QLED with an anti-reflective coating. If your reflection is dim or diffuse, OLED will perform beautifully. This takes 10 seconds and tells you more than any spec sheet.`;
 
-const kzAngle = `We spec more Samsung Neo QLED than any other panel for San Antonio living rooms, specifically because the Hill Country and newer Stone Oak developments favor open floor plans with large windows, often west-facing, that create afternoon glare. For clients who want OLED and have a bright room, we discuss motorized shading as part of the AV package. The right shading system paired with an OLED delivers a better result than a QLED in harsh light, but it requires the shading investment.`;
+const kzAngle = `Hill Country homes and newer Stone Oak developments favor open floor plans with large windows, often west-facing, that create afternoon glare, so for most San Antonio living rooms we point clients toward a bright TV with a matte screen. For clients who want OLED and have a bright room, we discuss motorized shading as part of the AV package. The right shading system paired with an OLED delivers a better result than a QLED in harsh light, but it requires the shading investment.`;
 ---
 
 <AnswerLayout
