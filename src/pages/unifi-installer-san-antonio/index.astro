@@ -101,6 +101,23 @@ const faqSchema = {
   }))
 };
 
+// Kelly's job video, 2026-12-03 (the full reel, web encode 720x1280). Posted the same day to the
+// Google listing (29 s cut) and to Instagram and Facebook.
+const VIDEO_SRC = '/videos/unifi-new-homeowner-reset.mp4';
+const VIDEO_POSTER = '/images/projects/unifi-new-homeowner/unifi-reset-video-poster.jpg';
+const videoSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Bought a house with UniFi in it? Resetting it for the new owner",
+  "description": "KZ Audio & Video resets a UniFi system left by the last owner: two cameras, four access points and a doorbell. Both cameras back online, the Wi-Fi back up, a UniFi Cloud Gateway Fiber running the network, and a Ring doorbell when the UniFi doorbell would not connect.",
+  "thumbnailUrl": [`https://kzaudioandvideo.com${VIDEO_POSTER}`],
+  "uploadDate": "2026-12-03",
+  "duration": "PT1M5S",
+  "contentUrl": `https://kzaudioandvideo.com${VIDEO_SRC}`,
+  "creator": { "@type": "Person", "name": "Kelly Zauber" },
+  "publisher": { "@type": "HomeAndConstructionBusiness", "@id": "https://kzaudioandvideo.com/#business", "name": "KZ Audio & Video" }
+};
+
 const breadcrumb = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -115,7 +132,7 @@ const breadcrumb = {
 <BaseLayout
   title="UniFi Installer San Antonio | Ubiquiti Wi-Fi & Cameras | KZ"
   description="UniFi installer for San Antonio homes: Ubiquiti Wi-Fi access points, wired networks and UniFi Protect cameras, by a licensed local crew. (210) 981-4098."
-  schema={[schema, faqSchema, breadcrumb]}
+  schema={[schema, faqSchema, videoSchema, breadcrumb]}
 >
 
   <HeroSection
@@ -192,11 +209,43 @@ const breadcrumb = {
     </div>
   </section>
 
-  <!-- Field story, short version; the full one lives on the prewire guide -->
+  <!-- From the Field: two real jobs in one dark section, so the page keeps its dark/light rhythm.
+       The video is Kelly's own footage from 2026-12-03 (Dropbox KZ Job Media, cut by
+       SocialMedia/kz/content/reels/unifi_reset_cut.py). The UniFi Cloud Gateway Fiber shots in it are
+       Ubiquiti product photos, labeled on screen. preload="none": nothing downloads until play. -->
   <section class="section bg-charcoal">
     <div class="container-main">
-      <div class="max-w-3xl">
-        <p class="overline mb-3">From the Field</p>
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] gap-10 lg:gap-16 items-start">
+        <div class="max-w-3xl">
+          <p class="overline mb-3">From the Field</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">Bought a House With UniFi Already Installed?</h2>
+          <p class="text-body-lg text-stone leading-relaxed mb-5">
+            A UniFi system that comes with a house is usually still set up for the last owner. The cameras, Wi-Fi access points and doorbell stay tied to their account, so the new owner cannot see the cameras or change the Wi-Fi. The fix is to reset every piece and set it up again under the new owner's account. On the job in this video that meant two cameras, four access points and a doorbell. Both cameras came back online, the Wi-Fi came back up, and a UniFi Cloud Gateway Fiber now runs the network, with 948 Mbps down and 1.14 Gbps up on the speed test afterward. The UniFi doorbell would not connect, even after a call to tech support, and the replacement was on back order, so we put a Ring doorbell on the door instead of billing the homeowner for more time on hold.
+          </p>
+          <p class="text-body text-stone leading-relaxed">
+            <strong class="text-warm-white">Moved into a house with UniFi gear?</strong> Call or text <a href="tel:2109814098" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">(210) 981-4098</a> and we will set it up for you.
+          </p>
+        </div>
+        <figure class="w-full max-w-[360px] mx-auto lg:mx-0 lg:order-first">
+          <video
+            class="w-full aspect-[9/16] rounded-lg bg-black object-cover cursor-pointer"
+            controls
+            playsinline
+            preload="none"
+            width="720"
+            height="1280"
+            poster={VIDEO_POSTER}
+            aria-label="Video: KZ Audio & Video resets a UniFi system for a new homeowner, cameras, access points and doorbell"
+          >
+            <source src={VIDEO_SRC} type="video/mp4" />
+          </video>
+          <figcaption class="text-body-sm text-stone leading-relaxed mt-3">Kelly Zauber on the job, December 3, 2026. About a minute, sound on.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Field story, short version; the full one lives on the prewire guide -->
+      <div class="max-w-3xl border-t border-smoke/60 mt-16 pt-16">
+        <p class="overline mb-3">Another Job</p>
         <h2 class="font-display text-h2 text-warm-white mb-6">Why Every Access Point and TV Gets a Cable</h2>
         <p class="text-body-lg text-stone leading-relaxed mb-5">
           In a new build of about 2,500 square feet, the internet dropped off completely about 12 feet past the primary bedroom TV wall, even with three access points in the house. The fix only worked because we had run a network cable behind the TV at prewire: a small switch back there kept the TV wired, and a fourth access point hid behind it. From the bed, about three bars.
