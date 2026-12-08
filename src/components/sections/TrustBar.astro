@@ -1,12 +1,19 @@
 ---
 import { RATING, REVIEWS_LABEL } from '../../data/business';
 
-const stats = [
-  { value: 'Since 1999', label: 'In the Audio Business' },
-  { value: 'Free Consult', label: 'No Pressure, No Pitch' },
-  { value: 'Clean Install', label: 'We Leave It Like We Found It' },
-  { value: `${RATING} Stars`, label: REVIEWS_LABEL },
-];
+interface Props {
+  /** Four value and label pairs. Omit for the default bar; the home page passes its own. */
+  stats?: { value: string; label: string }[];
+}
+
+const {
+  stats = [
+    { value: 'Since 1999', label: 'In the Audio Business' },
+    { value: 'Free Consult', label: 'No Pressure, No Pitch' },
+    { value: 'Clean Install', label: 'We Leave It Like We Found It' },
+    { value: `${RATING} Stars`, label: REVIEWS_LABEL },
+  ],
+} = Astro.props;
 ---
 
 <section class="border-y border-smoke/60 py-11 px-4 sm:px-6" style="background:linear-gradient(90deg,#111417 0%,#161A1E 50%,#111417 100%);">

@@ -2,12 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/sections/HeroSection.astro';
 import TrustBar from '../components/sections/TrustBar.astro';
-import ServicesGrid from '../components/sections/ServicesGrid.astro';
+import HomeServiceTiles from '../components/sections/HomeServiceTiles.astro';
 import TestimonialsSection from '../components/sections/TestimonialsSection.astro';
 import ProjectsGrid from '../components/sections/ProjectsGrid.astro';
 import CTASection from '../components/sections/CTASection.astro';
-import { RATING, REVIEW_COUNT } from '../data/business';
-import { ERIC_TURNER, MONTY_HEINS, ROBERT_WELSH_INSTALL } from '../data/reviews';
+import { RATING, REVIEW_COUNT, REVIEWS_LABEL } from '../data/business';
+import { ERIC_TURNER, MONTY_HEINS, GARY_S, WINSTON } from '../data/reviews';
 
 const localBusiness = {
   "@context": "https://schema.org",
@@ -60,24 +60,44 @@ const websiteSchema = {
   "url": "https://kzaudioandvideo.com"
 };
 
+// Re-picked 2026-12-07 (homepage rating, item 5): new construction and whole-home first,
+// titles that tell the homes apart, no TV-only card. Photos that already appear in the
+// hero, the tiles or the builder section are not repeated here.
 const featuredProjects = [
+  {
+    title: 'New Construction Home Theater: Prewire to Finish',
+    location: 'Stone Oak, San Antonio, TX',
+    service: 'New Construction',
+    href: '/projects/stone-oak-new-construction-home-theater/',
+    description: 'New construction dedicated theater room. Full pre-wire, Epson projector, Martin Logan center channel and subwoofer, in-wall surround speakers, and custom seating platform.',
+    imageSrc: '/images/projects/young-theater/young-theater-san-antonio-tx.jpg',
+    imageAlt: 'Two rows of leather theater recliners in a new construction home theater by KZ Audio & Video',
+  },
+  {
+    title: 'Fireplace TV Wall and Speakers: Canyon Lake TX',
+    location: 'Canyon Lake, TX',
+    service: 'Audio & Video',
+    href: '/projects/canyon-lake-fireplace-tv-wall/',
+    description: 'In-wall speakers cut into a metal stud wall around a fireplace imported from Italy, a 65-inch TV above the fire and a subwoofer built into the wall.',
+    imageSrc: '/images/projects/canyon-lake-fireplace-tv-wall/canyon-lake-tv-wall-fireplace-surround-sound.jpg',
+    imageAlt: 'Living room in a Canyon Lake home with a linear fireplace, a 65-inch TV above it and speakers in the wall, audio and video by KZ Audio & Video',
+  },
+  {
+    title: 'Whole House Audio and Surround: Canyon Lake TX',
+    location: 'Canyon Lake, TX',
+    service: 'Whole House Audio',
+    description: 'Music in the kitchen and the dining room, and surround sound in the great room, of a Canyon Lake home.',
+    imageSrc: '/images/projects/canyon-lake-lake-house-audio/canyon-lake-surround-sound-flat-tv.jpg',
+    imageAlt: 'Great room with a beamed vaulted ceiling and a built-in TV cabinet in a Canyon Lake home with surround sound by KZ Audio & Video',
+  },
   {
     title: 'Dedicated Home Theater: Canyon Lake TX',
     location: 'Canyon Lake, TX',
     service: 'Home Theater',
     href: '/projects/canyon-lake-dedicated-home-theater/',
     description: 'Full dedicated theater room: custom leather power recliner seating on a raised platform, blue LED step lighting, projection screen, and in-wall Dolby surround sound. Built from pre-wire to programming.',
-    imageSrc: '/images/projects/monty-theater/home-theater-near-san-antonio-hero.jpg',
-    imageAlt: 'Dedicated home theater near San Antonio TX Canyon Lake with projection screen and surround sound',
-  },
-  {
-    title: 'Home Theater: Stone Oak San Antonio',
-    location: 'Stone Oak, San Antonio, TX',
-    service: 'Home Theater',
-    href: '/projects/stone-oak-home-theater-epson-martin-logan/',
-    description: 'Epson laser projector, Screen Innovations fixed-frame screen, Martin Logan on-wall speakers front and rear, custom LED lighting. Complete pre-wire through finished install.',
-    imageSrc: '/images/projects/asanka-theater/home-theater-led-lights-san-antonio.jpg',
-    imageAlt: 'Custom home theater installation Stone Oak San Antonio TX with projection screen and surround sound',
+    imageSrc: '/images/projects/monty-theater/Canyon-Lake-Tesac-Home-Theater-Seating.jpeg.jpg',
+    imageAlt: 'Leather power recliners on a raised platform with blue LED step lighting in a Canyon Lake home theater',
   },
   {
     title: 'Star Wars Home Theater: San Antonio TX',
@@ -85,41 +105,34 @@ const featuredProjects = [
     service: 'Home Theater',
     href: '/projects/star-wars-home-theater-san-antonio/',
     description: 'Custom built-in entertainment wall with fixed-frame projection screen, JVC projector, and complete Dolby Atmos surround system. Designed around the client\'s collection, not a template build.',
-    imageSrc: '/images/projects/davids-theater/san-antonio-home-theater-star-wars-theme-hero.jpg',
-    imageAlt: 'Custom Star Wars themed home theater San Antonio Texas',
+    imageSrc: '/images/projects/davids-theater/home-theater-from-rear.jpeg.jpg',
+    imageAlt: 'Star Wars themed home theater in San Antonio seen from the back row, with a fixed-frame screen and built-in shelving',
   },
   {
-    title: 'Samsung Frame TV on Marble Fireplace Wall',
-    location: 'San Antonio, TX',
-    service: 'TV Installation',
-    href: '/projects/samsung-frame-tv-marble-fireplace-san-antonio/',
-    description: 'Samsung Frame TV flush-mounted on a custom marble fireplace wall with Sonos Arc soundbar. Zero visible wiring. Displays fine art when not in use.',
-    imageSrc: '/images/projects/flat-tvs/samsung-frame-tv-marble-wall-san-antonio.jpg',
-    imageAlt: 'Samsung Frame TV installed on marble fireplace wall in San Antonio Texas custom home',
-  },
-  {
-    title: 'Outdoor Entertainment System: San Antonio TX',
-    location: 'San Antonio, TX',
-    service: 'Outdoor AV',
-    href: '/projects/hill-country-outdoor-av-pool/',
-    description: 'Projector ceiling-mounted under a limestone arch on a covered patio overlooking the pool. Rock speakers throughout the yard for whole-property audio.',
-    imageSrc: '/images/projects/outdoor-av/san-antonio-outdoor-audio-fountain.jpg',
-    imageAlt: 'Outdoor audio installation with rock speaker near water feature San Antonio TX',
-  },
-  {
-    title: 'Home Theater: Stone Oak, San Antonio TX',
+    title: 'Epson and Martin Logan Theater: Stone Oak',
     location: 'Stone Oak, San Antonio, TX',
     service: 'Home Theater',
-    href: '/projects/stone-oak-new-construction-home-theater/',
-    description: 'New construction dedicated theater room. Full pre-wire, Epson projector, Martin Logan center channel and subwoofer, in-wall surround speakers, and custom seating platform.',
-    imageSrc: '/images/projects/young-theater/stone-oak-home-theater-hero.jpg',
-    imageAlt: 'New construction home theater Stone Oak San Antonio TX with leather recliner seating',
+    href: '/projects/stone-oak-home-theater-epson-martin-logan/',
+    description: 'Epson laser projector, Screen Innovations fixed-frame screen, Martin Logan on-wall speakers front and rear, custom LED lighting. Complete pre-wire through finished install.',
+    imageSrc: '/images/projects/asanka-theater/home-theater-led-lights-san-antonio.jpg',
+    imageAlt: 'Custom home theater installation Stone Oak San Antonio TX with projection screen and surround sound',
   },
 ];
 
 const ericTurner = ERIC_TURNER;
 
-const secondaryReviews = [MONTY_HEINS, ROBERT_WELSH_INSTALL];
+// Home page stat bar (Kelly, 2026-12-07: "I want it to say very High End"). The default bar's
+// "Free Consult" and "Clean Install" stay on the other pages; the consult offer is still
+// below, in How It Works and the closing ask.
+const homeStats = [
+  { value: 'Since 1999', label: 'In the Audio Business' },
+  { value: 'Custom Homes', label: 'Framing to Finish' },
+  { value: 'Licensed', label: 'Texas DPS B-15669' },
+  { value: `${RATING} Stars`, label: REVIEWS_LABEL },
+];
+
+// The five-TVs quote gave way to a new-home low voltage quote (homepage rating, item 8).
+const secondaryReviews = [GARY_S, MONTY_HEINS];
 ---
 
 <BaseLayout
@@ -130,18 +143,113 @@ const secondaryReviews = [MONTY_HEINS, ROBERT_WELSH_INSTALL];
 
   <HeroSection
     heading="Home Theater & AV Installation San Antonio TX"
-    subhead="San Antonio's home theater and AV specialists since 1999."
-    imageSrc="/images/monty-theater-hero.jpg"
-    imageAlt="Custom home theater with projection screen and blue LED lighting installed by KZ Audio and Video in Canyon Lake Texas"
-    videoSrc="/videos/kz-hero.mp4"
+    subhead="Theaters, whole-home audio, home control and shades for new custom homes, from framing to finish."
+    imageSrc="/images/projects/young-theater/stone-oak-home-theater-hero.jpg"
+    imageAlt="Finished home theater with leather recliners, wall sconces and a projection screen, installed by KZ Audio & Video"
+    imagePosition="object-[72%_50%] md:object-center"
+    mobileSize="text-[2.125rem] sm:text-[2.5rem]"
   />
 
-  <TrustBar />
+  <TrustBar stats={homeStats} />
+
+  <HomeServiceTiles
+    heading="The Technology a High-End Home Runs On"
+    intro="From a dedicated home theater to speakers on the back patio, KZ handles the design, the installation, and everything after."
+  />
+
+  <ProjectsGrid
+    projects={featuredProjects}
+    overline="Recent Work"
+    heading="Custom Home Theater and AV Projects"
+    bg="bg-slate-surface"
+  />
+
+  <TestimonialsSection
+    featured={ericTurner}
+    secondary={secondaryReviews}
+  />
+
+  <!-- ── FOR BUILDERS: low voltage first ─────────────────────────────
+       Kelly, 2026-10-22: builders search "low voltage contractor", not a builder
+       section, so the home page says it plainly and links to the builder page. -->
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="overline mb-3">For Custom Home Builders</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">
+            Residential Low Voltage Contractor for San Antonio Custom Home Builders
+          </h2>
+          <p class="text-body-lg text-stone mb-6 leading-relaxed">
+            KZ Audio &amp; Video runs the low voltage in custom homes across San Antonio, New Braunfels, and the Hill Country: data, speaker, camera, and theater wire, pulled at framing before insulation and drywall. After the low voltage is done, the same crew comes back at trim to install the speakers, projectors, cameras, and network.
+          </p>
+          <p class="text-body text-stone mb-8 leading-relaxed">
+            One trade from rough-in to the homeowner walkthrough. Every builder gets a written pre-wire spec for their plans at no cost, and it is theirs to keep.
+          </p>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <a href="/low-voltage-prewire-builders-san-antonio/" class="btn-ghost">Low Voltage for Builders</a>
+            <a href="/new-construction-prewire-guide/" class="btn-text">Free prewire guide for your buyers &rarr;</a>
+          </div>
+        </div>
+        <!-- Same Stone Oak new build, before and after. The framing frame is a phone video
+             capture with black bars top and bottom; the 4:5 center crop stays inside the picture. -->
+        <figure class="flex flex-col gap-3">
+          <div class="grid grid-cols-2 gap-3">
+            <img
+              src="/images/projects/young-theater/stone-oak-theater-left-speaker-wire.jpg"
+              alt="Speaker wire run to an in-wall box at framing in a Stone Oak custom home theater"
+              class="w-full aspect-[4/5] object-cover rounded-card"
+              loading="lazy"
+              decoding="async"
+              width="1170"
+              height="2532"
+            />
+            <img
+              src="/images/projects/young-theater/stone-oak-theater-side-view.jpg"
+              alt="The finished Stone Oak home theater with recliners and projection screen"
+              class="w-full aspect-[4/5] object-cover rounded-card"
+              loading="lazy"
+              decoding="async"
+              width="1440"
+              height="1920"
+            />
+          </div>
+          <figcaption class="text-body-sm text-stone">
+            One Stone Oak new build: the low voltage at framing, then the finished theater.
+            <a href="/projects/stone-oak-new-construction-home-theater/" class="btn-text text-sm ml-1">See the project &rarr;</a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- ── FOR ARCHITECTS AND DESIGNERS (homepage rating, item 7; new wording, needs Kelly's OK) -->
+      <div class="mt-20 pt-16 border-t border-smoke/60 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <p class="overline mb-3">For Architects and Designers</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6" style="max-width:18ch;">
+            Low Voltage Planned on the Drawings
+          </h2>
+          <p class="text-body-lg text-stone mb-8 leading-relaxed">
+            Bring KZ Audio &amp; Video in while the plans are still on paper. We review the plans, mark where the theater, speaker, camera, network and shade wiring goes, and write the low voltage spec, then work with whichever builder the owner picks.
+          </p>
+          <a href="/contact-kz-audio-video-san-antonio-tx/" class="btn-text">Ask about a plan review &rarr;</a>
+        </div>
+        <figure class="card p-8 lg:p-10">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#C9A84C" aria-hidden="true" class="mb-5 opacity-80"><path d="M9.5 6C6.5 6 4 8.5 4 11.5V18h6v-6H7c0-1.7 1.3-3 2.5-3V6zm10 0c-3 0-5.5 2.5-5.5 5.5V18h6v-6h-3c0-1.7 1.3-3 2.5-3V6z"/></svg>
+          <blockquote class="font-display text-warm-white mb-6" style="font-size:clamp(1.25rem,1.8vw,1.6rem);line-height:1.4;">
+            {WINSTON.quote}
+          </blockquote>
+          <figcaption class="text-body-sm text-stone">
+            <span class="text-warm-white font-semibold">{WINSTON.name}</span>, {WINSTON.service}, {WINSTON.location}
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <!-- ── HOW IT WORKS ─────────────────────────────────────────────── -->
   <section class="section bg-charcoal">
     <div class="container-main">
-      <p class="overline mb-3 reveal">Simple Process</p>
+      <p class="overline mb-3 reveal">How It Works</p>
       <h2 class="font-display text-h2 text-warm-white mb-4 reveal reveal-delay-1">
         From First Call to Finished Theater
       </h2>
@@ -200,88 +308,28 @@ const secondaryReviews = [MONTY_HEINS, ROBERT_WELSH_INSTALL];
     </div>
   </section>
 
-  <ServicesGrid
-    detailed
-    intro="From a dedicated home theater to speakers on the back patio, KZ handles the design, the installation, and everything after."
-  />
-
-  <!-- ── FOR BUILDERS: low voltage first ─────────────────────────────
-       Kelly, 2026-10-22: builders search "low voltage contractor", not a builder
-       section, so the home page says it plainly and links to the builder page. -->
+  <!-- Answer block (134 to 167 words, question heading) for AI answers, then the About teaser.
+       New wording 2026-12-07; facts from KZ-Rules and the existing builder copy. -->
   <section class="section bg-slate-surface">
-    <div class="container-main">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <p class="overline mb-3">For Custom Home Builders</p>
-          <h2 class="font-display text-h2 text-warm-white mb-6">
-            Residential Low Voltage Contractor for San Antonio Custom Home Builders
-          </h2>
-          <p class="text-body-lg text-stone mb-6 leading-relaxed">
-            KZ Audio &amp; Video runs the low voltage in custom homes across San Antonio, New Braunfels, and the Hill Country: data, speaker, camera, and theater wire, pulled at framing before insulation and drywall. After the low voltage is done, the same crew comes back at trim to install the speakers, projectors, cameras, and network.
-          </p>
-          <p class="text-body text-stone mb-8 leading-relaxed">
-            One trade from rough-in to the homeowner walkthrough. Every builder gets a written pre-wire spec for their plans at no cost, and it is theirs to keep.
-          </p>
-          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-            <a href="/low-voltage-prewire-builders-san-antonio/" class="btn-ghost">Low Voltage for Builders</a>
-            <a href="/new-construction-prewire-guide/" class="btn-text">Free prewire guide for your buyers &rarr;</a>
-          </div>
-        </div>
-        <!-- Same Stone Oak new build, before and after. The framing frame is a phone video
-             capture with black bars top and bottom; the 4:5 center crop stays inside the picture. -->
-        <figure class="flex flex-col gap-3">
-          <div class="grid grid-cols-2 gap-3">
-            <img
-              src="/images/projects/young-theater/stone-oak-theater-left-speaker-wire.jpg"
-              alt="Speaker wire run to an in-wall box at framing in a Stone Oak custom home theater"
-              class="w-full aspect-[4/5] object-cover rounded-card"
-              loading="lazy"
-              decoding="async"
-              width="1170"
-              height="2532"
-            />
-            <img
-              src="/images/projects/young-theater/stone-oak-theater-side-view.jpg"
-              alt="The finished Stone Oak home theater with recliners and projection screen"
-              class="w-full aspect-[4/5] object-cover rounded-card"
-              loading="lazy"
-              decoding="async"
-              width="1440"
-              height="1920"
-            />
-          </div>
-          <figcaption class="text-body-sm text-stone">
-            One Stone Oak new build: the low voltage at framing, then the finished theater.
-            <a href="/projects/stone-oak-new-construction-home-theater/" class="btn-text text-sm ml-1">See the project &rarr;</a>
-          </figcaption>
-        </figure>
+    <div class="container-main grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-14 lg:gap-20 items-start">
+      <div>
+        <p class="overline mb-3">High-End Home Technology</p>
+        <h2 class="font-display text-h2 text-warm-white mb-6" style="max-width:20ch;">What Does a High-End AV Integrator Do in a New Custom Home?</h2>
+        <p class="text-body text-stone leading-relaxed" style="max-width:68ch;">
+          A high-end AV integrator plans, wires and programs the technology a custom home runs on. KZ Audio &amp; Video, in the audio business since 1999, does this for new homes across San Antonio and the Hill Country. The work starts at framing: KZ runs the low voltage, meaning the data, speaker, camera and theater wire, before insulation and drywall. Later, at trim, the same crew comes back to install the speakers, projectors, cameras and network, and to program the home control, which runs lighting scenes, motorized shades, music in every room, thermostats and the security alarm from keypads or a phone. A dedicated theater adds the screen, projector, seating layout and acoustic treatment; at KZ Audio &amp; Video, most theater builds run $15,000 to $50,000. KZ is licensed by the Texas Private Security Board (B-15669) and works with the builder and the owner from the plans to the final walkthrough.
+        </p>
       </div>
-    </div>
-  </section>
-
-  <TestimonialsSection
-    featured={ericTurner}
-    secondary={secondaryReviews}
-  />
-
-  <ProjectsGrid
-    projects={featuredProjects}
-    overline="Recent Work"
-    heading="Custom Home Theater and AV Projects"
-  />
-
-  <!-- About teaser -->
-  <section class="section bg-slate-surface">
-    <div class="container-main">
-      <p class="overline mb-3">About KZ Audio & Video</p>
-      <h2 class="font-display text-h2 text-warm-white mb-6">In the Audio Business Since 1999</h2>
-      <p class="text-body-lg text-stone mb-4 max-w-2xl">
-        Kelly Zauber got his start in car audio with his best friend, then founded KZ Audio & Video in 1999, moved into home AV, and never looked back.
-      </p>
-      <p class="text-body text-stone mb-8 max-w-2xl">
-        Today KZ Audio & Video is Kelly, Billy, and Julian. Every install is done by someone on this team. Every system is designed around the specific room, the specific client, and how they actually live.
-      </p>
-      <a href="/about-kz-audio-video/" class="btn-text">More about the team &rarr;</a>
+      <div class="lg:pt-10">
+        <p class="overline mb-3">About KZ Audio & Video</p>
+        <h2 class="font-display text-h3 text-warm-white mb-5">In the Audio Business Since 1999</h2>
+        <p class="text-body text-stone mb-4">
+          Kelly Zauber got his start in car audio with his best friend, then founded KZ Audio & Video in 1999, moved into home AV, and never looked back.
+        </p>
+        <p class="text-body text-stone mb-8">
+          Today KZ Audio & Video is Kelly, Billy, and Julian. Every install is done by someone on this team. Every system is designed around the specific room, the specific client, and how they actually live.
+        </p>
+        <a href="/about-kz-audio-video/" class="btn-text">More about the team &rarr;</a>
+      </div>
     </div>
   </section>
 
