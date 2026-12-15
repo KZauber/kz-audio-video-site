@@ -1,26 +1,24 @@
-﻿---
+---
 /**
  * Security camera installation, San Antonio.
  *
- * Kelly, 2026-10-25: "We do cameras and it pays well. If we can get some of this business, I'd like
- * that." Search Console that day: about 30th on average for "security camera installation san
- * antonio" (Google Ads: about 90 a month, 390 in September 2026), 0 clicks in 28 days. Page one was
- * Google Maps listings, an AI answer built from them, and thin pages (a tag page, Facebook answers,
- * directories). This rebuild adds the licensing answer, the cost answer, wired vs Wi-Fi, FAQ schema
- * and links to the cost page.
- * Prices come from src/data/camera-prices.ts (Kelly approved 2026-11-05); the sentences here match it.
- * Still needed from Kelly: real camera job photos for the hero. License B-15669: Kelly, 2026-10-26.
+ * Rebuilt 2026-12-15. Kelly: "no fluff or bullshit on our pages. Just banger advice." Between August and
+ * December this page grew from about 870 words of source to 3,500 and said the same things three times.
+ * Search Console average position for "security camera installation san antonio": 27.8 (Oct 20 to Nov 16),
+ * 42.7 (Nov 17 to Dec 14). That is timing, not proof. Before and after: SocialMedia repo,
+ * kz/logs/KZ-Camera-Page-Rebuild-2026-12-15.md.
  *
- * Wired first (Kelly, 2026-11-05): "Wired is best but if there is no way to wire them, we do WiFi cams."
- * The two lead questions are real people's words: Facebook "San Antonio - Ask A Local" titles Google showed
- * for "security camera installation san antonio", San Antonio, 2026-11-05 (kz/website/faq-source-log.md).
+ * RULES: wired first, and never set it against WiFi cameras (Kelly, 2026-11-05 and 2026-12-08). Prices come from
+ * src/data/camera-prices.ts; the sentences here match it. Every price names KZ. "No monthly fee" is said about
+ * wired systems only. License B-15669 (Kelly, 2026-10-26). Brands: Illumivue, Alibi, Ubiquiti (Kelly, 2026-10-25).
  *
- * Ring block (Kelly, 2026-10-26: "add a ring section please"). "ring doorbell installation" draws about
- * 50 San Antonio searches a month, 90 in December (Google Ads tool, 2026-10-26). KZ quotes Ring
- * Spotlight Cams with Ring solar panels (Hye Springs Ranch proposal, 2026-10-26). Ring facts from
- * ring.com support, read 2026-10-26: saved video needs a Ring plan (live view and alerts are free);
- * each wired doorbell needs a transformer rated for it, and Ring sends transformer work to an
- * electrician, so the copy says we check it, not that we replace it. No price: none is set for Ring.
+ * SOURCES for the advice, checked 2026-12-15:
+ *  - License: Texas Occupations Code 1702.002 (a camera system that records is an alarm system), 1702.105,
+ *    and 1702.328 (your own property is exempt).
+ *  - 25 feet: IEC 62676-4 identification is 250 pixels per meter; published 2.8mm 4K specs list 7.5 to 9.1 m.
+ *  - 86 GB a day: 8 megabits a second for 86,400 seconds. Four cameras fill 4 TB in 11.6 days.
+ *  - 8 to 10 feet: Reolink's mounting guide.
+ *  - Ring: ring.com support, read 2026-10-26.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HeroSection from '../../components/sections/HeroSection.astro';
@@ -28,60 +26,59 @@ import TrustBar from '../../components/sections/TrustBar.astro';
 import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
 import FAQAccordion from '../../components/sections/FAQAccordion.astro';
 import CTASection from '../../components/sections/CTASection.astro';
-import LowVoltageFirst from '../../components/sections/LowVoltageFirst.astro';
 import CameraPrices from '../../components/sections/CameraPrices.astro';
-import { ALY_BEYNON, ANDRES_PEREZ, ZACK_CROFT } from '../../data/reviews';
+import { ALY_BEYNON, STAPLETON_FAMILY, ZACK_CROFT } from '../../data/reviews';
 import { REVIEWS_SENTENCE } from '../../data/business';
 
 const PAGE_URL = 'https://kzaudioandvideo.com/security-camera-installation-san-antonio/';
 const COST_URL = '/security-camera-installation-cost-san-antonio/';
 
+const spots = [
+  { t: 'Front door', d: 'Everybody uses it, so get the face. A doorbell camera at the door does that better than a camera up under the roof.' },
+  { t: 'Driveway and garage', d: 'Cover the cars and the garage door together. Keep the lens out of the afternoon sun, or the picture washes out right when people get home.' },
+  { t: 'Side gate', d: 'It is the quiet way into the back yard. One camera here sees anyone headed for the back door.' },
+  { t: 'Back door and yard', d: 'Cover the door first and the yard second. The door is where you want the face.' },
+  { t: 'Long driveway, gate or shop', d: 'That is too far for a standard camera to show you who it is. Use a zoom camera, on a pole if there is no building to mount it on.' },
+  { t: 'The recorder', d: 'Put it in a closet or a locked rack, out of sight. Whoever walks off with the recorder walks off with the video.' },
+];
+
+const numbers = [
+  { n: '8 to 10 ft', t: 'How high to mount it', d: 'Low enough to see a face, high enough that nobody can reach up and turn it. Go higher and every clip shows the top of a hat.' },
+  { n: '25 ft', t: 'How far a face holds up', d: 'About as far as a wide-angle 4K camera shows a face well enough to say who it is. Past that, you need a zoom camera.' },
+  { n: '86 GB', t: 'One 4K camera, one day', d: 'That is nonstop recording at 8 megabits a second. Four cameras fill a 4TB drive in about 11 days, so size the drive by the days you want to keep.' },
+  { n: '$0', t: 'A month on a wired KZ system', d: 'The recorder is yours and the video stays in your house. You pay for the system once.' },
+];
+
+const jobs = [
+  { src: '/images/projects/unifi-cameras/unifi-camera-u7-pro-outdoor-gable-window.jpg', alt: 'Wired UniFi camera and outdoor WiFi access point under the gable of a house, installed by KZ Audio & Video', w: 1400, h: 1867, c: 'Wired UniFi camera tucked under the gable, with outdoor WiFi right below it.' },
+  { src: '/images/projects/unifi-cameras/unifi-dual-lens-camera-porch-ceiling.jpg', alt: 'Dual-lens UniFi camera mounted flat on a porch ceiling by KZ Audio & Video', w: 1400, h: 1867, c: 'A dual-lens camera flat on the porch ceiling. Two views from one spot.' },
+  { src: '/images/projects/ring-solar/ring-spotlight-cam-solar-panel-timber-post.jpg', alt: 'Ring Spotlight Cam with a Ring solar panel mounted on a timber porch post by KZ Audio & Video', w: 1200, h: 1600, c: 'No way to run a cable to this post, so it got a Ring camera and a solar panel.' },
+];
+
 const faqs = [
-  {
-    // Facebook, San Antonio - Ask A Local, shown by Google 2026-11-05: "Who installs hardwired security cameras in San Antonio".
-    question: 'Who installs hardwired security cameras in San Antonio?',
-    answer: 'KZ Audio & Video does. Wired is the best way to do cameras, so we run a network cable to every camera and back to a recorder in your home whenever there is a way to run it. If there is truly no way to wire a spot, we put a WiFi camera there. We hold Texas Private Security Board license B-15669, and our own crew does the work. Call or text (210) 981-4098.',
-  },
-  {
-    // Facebook, San Antonio - Ask A Local, shown by Google 2026-11-05: "Who installs self-monitored home security cameras in San" (title cut off by Google).
-    question: 'Who installs self-monitored home security cameras in San Antonio?',
-    answer: 'KZ Audio & Video installs them. A self-monitored system records to a recorder in your home with no monthly monitoring fee, and sends live video and motion alerts to your phone. We set up the app and show you how to use it before we leave. Call or text (210) 981-4098.',
-  },
   {
     // Google "People also ask" on "best security camera installer san antonio", San Antonio, 2026-11-22.
     question: 'Which company is the best for home security cameras?',
-    answer: 'Look for a company that wires every camera it can, records to a recorder in your home with no monthly fee, holds a Texas Private Security Board license, and sets up the app on your phone before it leaves. KZ Audio & Video does all four in San Antonio and the Texas Hill Country: wired 4K cameras, a recorder in your home, license B-15669, and our own crew on every job. At KZ, three to four wired 4K cameras with a recorder run $2,200 to $3,700 installed. Call or text (210) 981-4098.',
+    answer: `Ask four things before you hire anyone. Is every camera wired? Where does the video record, and is there a monthly fee? What is your Texas Private Security Board license number? Will the app work on my phone before you leave? KZ Audio & Video wires every camera it can, records to a recorder in your home with no monthly fee, holds license B-15669, and sets up your phone before we go. KZ is rated ${REVIEWS_SENTENCE}.`,
   },
   {
-    question: 'What types of security cameras do you install?',
-    // Brands per Kelly, 2026-10-25: "We do Illumavue, alibi and ubiquiti" (maker spells it Illumivue).
-    answer: 'We install wired and wireless indoor and outdoor security cameras from Illumivue, Alibi and Ubiquiti (UniFi Protect). We also install doorbell cameras, including Ring video doorbells and Ring cameras, and integrate camera systems with existing home technology setups. Wired is best: more reliable, less susceptible to interference, and not relying on Wi-Fi coverage. It is what we install whenever there is a way to run the cable. If there is no way to wire a spot, we use a WiFi camera there.',
+    // Google "People also ask" on "security camera installation san antonio", San Antonio, 2026-12-15.
+    question: 'Do I need a license to install security cameras in Texas?',
+    answer: 'Not on your own property. On someone else\'s, yes, if the system records. Texas counts a camera system that records as an alarm system (Occupations Code 1702.002), so anyone you pay to install one, a handyman included, needs a license from the Texas Private Security Board. Ask for the number before anyone climbs a ladder. Ours is B-15669.',
   },
   {
     // Google "People also ask" on "security camera installation san antonio", 2026-10-25.
     question: 'Do you need WiFi for a surveillance camera?',
-    answer: 'Not if the cameras are wired. A wired PoE (Power over Ethernet) camera gets its power and its data over one network cable run back to the recorder, so it keeps recording even when your Wi-Fi drops. You only need internet to watch from your phone when you are away from home. Wi-Fi cameras run on your Wi-Fi signal, with a battery or a nearby outlet for power, and they fit spots a cable cannot reach. KZ installs both: wired PoE wherever a cable can run, and Wi-Fi where it cannot.',
-  },
-  {
-    // Google "People also ask" on "low voltage contractor san antonio", 2026-10-25.
-    question: 'Do you need a license to do low voltage work in Texas?',
-    answer: 'It depends on the work. Texas\'s electrician licensing law exempts most low voltage wiring, such as speaker, TV and network cable (Texas Occupations Code 1305.003). Security is different: a camera system that records counts as an alarm system under Texas Occupations Code 1702.002, so installing one for someone else takes a license from the Texas Private Security Board, part of the Department of Public Safety. KZ Audio & Video holds that license, number B-15669.',
-  },
-  {
-    question: 'Can I monitor my cameras remotely from my phone?',
-    answer: 'Yes. Every system we install includes remote access: you can view live feeds, review recorded footage, and receive motion notifications from your iOS or Android device. We configure the app, walk you through it, and make sure you know how to use it before we leave.',
+    answer: 'Not if it is wired. A wired camera gets its power and sends its video over one network cable, so it keeps recording in your house even when the internet is down. You need internet to watch from your phone when you are away. WiFi cameras use your WiFi signal, with a battery, an outlet or a solar panel for power, and they are the right pick for a spot a cable cannot reach.',
   },
   {
     question: 'How many cameras do I need for my home?',
-    answer: 'Most residential installs run four to twelve cameras covering main entry points, driveways, garages, backyards, and side yards. We assess your property and coverage goals and recommend the minimum number that gives you real coverage, not an upsell to cameras you don\'t need.',
+    answer: 'Four to eight covers most homes. Start with the front door, the driveway, the side gate and the back door, then add cameras for what those four cannot see. A second story, a corner lot, a pool or a shop takes more.',
   },
   {
-    question: 'Do you integrate cameras with home automation systems?',
-    answer: 'Yes. We can integrate camera feeds with existing home automation platforms and tie into your existing network infrastructure. If you have a smart home system already, we work with it. If you\'re building new, we design the camera system alongside your AV and low voltage installation.',
-  },
-  {
-    question: 'Do you install cameras in new construction?',
-    answer: 'Yes, new construction is ideal for camera installation because we can run wiring before the walls are closed. We work with custom home builders across San Antonio and the Hill Country and coordinate camera pre-wire alongside all other low voltage work.',
+    // Facebook, San Antonio - Ask A Local, shown by Google 2026-11-05: "Who installs self-monitored home security cameras in San" (title cut off by Google).
+    question: 'Who installs self-monitored home security cameras in San Antonio?',
+    answer: 'KZ Audio & Video does. Self-monitored means you watch your own cameras. The video records in your home, and live video and motion alerts come to your phone. A wired system has no monitoring company and no monthly fee. Call or text (210) 981-4098.',
   },
 ];
 
@@ -91,7 +88,7 @@ const schema = {
   "name": "Security Camera Installation",
   "serviceType": "Security camera installation",
   "url": PAGE_URL,
-  "description": "Licensed security camera installation in San Antonio TX: wired 4K PoE cameras, local NVR recording, Ring and other doorbell cameras and phone access, designed around a home's real entry points.",
+  "description": "Licensed security camera installation in San Antonio TX: hardwired 4K cameras, a recorder in the home with no monthly fee, video doorbells including Ring, and phone access.",
   "provider": { "@type": "HomeAndConstructionBusiness", "@id": "https://kzaudioandvideo.com/#business", "name": "KZ Audio & Video" },
   "areaServed": ["San Antonio", "Stone Oak", "Alamo Heights", "Helotes", "Boerne", "Bulverde", "Fair Oaks Ranch", "Timberwood Park", "New Braunfels", "Canyon Lake"].map((name) => ({ "@type": "City", "name": `${name}, TX` })),
   "offers": {
@@ -122,20 +119,19 @@ const breadcrumb = {
   ]
 };
 
-const featured = ALY_BEYNON;
-const secondary = [ZACK_CROFT, ANDRES_PEREZ];
+const link = 'text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer';
 ---
 
 <BaseLayout
-  title="Licensed Security Camera Installation San Antonio | KZ"
-  description="Licensed security camera installation in San Antonio. Wired 4K PoE cameras, local NVR recording, Ring doorbells, phone access. From $2,200. Call (210) 981-4098."
+  title="Security Camera Installation San Antonio | KZ Audio & Video"
+  description="Security camera installation in San Antonio TX. Hardwired 4K cameras, a recorder in your home, no monthly fee, live on your phone. Licensed. (210) 981-4098."
   schema={[schema, faqSchema, breadcrumb]}
 >
 
   <HeroSection
-    overline="Security Cameras · Licensed in Texas · Since 1999"
+    overline="Texas License B-15669"
     heading="Security Camera Installation in San Antonio TX"
-    subhead="Wired camera systems designed around your home's real entry points, recorded on-site, and on your phone. KZ Audio & Video is licensed by the Texas Private Security Board (B-15669) and has run low voltage in San Antonio since 1999."
+    subhead="Hardwired 4K cameras that record inside your home and play on your phone, with no monthly fee. At KZ, three to four cameras run $2,200 to $3,700 installed."
     ctaLabel="See Camera Prices"
     ctaHref={COST_URL}
     secondaryCta="Or call: (210) 981-4098"
@@ -148,199 +144,157 @@ const secondary = [ZACK_CROFT, ANDRES_PEREZ];
 
   <TrustBar />
 
-  <!-- Self-contained answer, written to be quoted. Prices match the cost page. -->
+  <!-- Self-contained answer, written to be quoted. The question is real: Facebook, San Antonio - Ask A Local,
+       shown by Google 2026-11-05. Prices match camera-prices.ts. -->
   <section id="hardwired-security-cameras" class="section bg-charcoal">
     <div class="container-main">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7">
-          <p class="overline mb-3">The Short Answer</p>
           <h2 class="font-display text-h2 text-warm-white mb-6">Who Installs Hardwired Security Cameras in San Antonio?</h2>
           <p class="text-body-lg text-stone leading-relaxed">
-            KZ Audio & Video installs hardwired security cameras in homes across San Antonio and the Texas Hill Country. Wired is the best way to do cameras, so it is what we install whenever there is a way to run the cable. Each camera gets one network cable back to a recorder in your home. That cable carries its power and its video, so it keeps recording when the Wi-Fi drops and there are no batteries to change. Your footage stays on your own recorder with no monthly monitoring fee, and you watch it from your phone. If there is truly no way to wire a spot, we put a WiFi camera there and test the signal first. KZ Audio & Video holds Texas Private Security Board license B-15669, and our own crew runs the cable, mounts the cameras and sets up the app. At KZ, five to eight wired 4K cameras with a recorder run $3,300 to $6,200 installed. Call or text (210) 981-4098.
+            KZ Audio & Video installs hardwired security cameras in homes across San Antonio and the Texas Hill Country. One network cable runs from each camera back to a recorder in your house. It carries the power and the video, so there is no battery to charge. You watch live or play it back on your phone, and there is no monthly fee. We install Illumivue, Alibi and UniFi cameras, plus Ring doorbells. If a spot has no way to run a cable, we test the signal and put a WiFi camera there. KZ holds Texas Private Security Board license B-15669, and our own crew does all of it: the cable, the cameras, the recorder and the app. At KZ, five to eight wired 4K cameras with a recorder run $3,300 to $6,200 installed. Call or text (210) 981-4098.
           </p>
         </div>
-        <div class="lg:col-span-5 card p-7">
-          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-4">How we decide: wired or WiFi</h3>
-          <ul class="flex flex-col gap-3">
-            {[
-              'New home: the camera cable goes in before the walls close.',
-              'Finished home: we run the cable through the attic and walls first.',
-              'No way to wire a spot: a WiFi camera goes there, with the signal tested first.',
-            ].map((q) => (
-              <li class="flex gap-3 text-body-sm text-stone leading-relaxed">
-                <svg class="flex-shrink-0 mt-1 text-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>{q}</span>
-              </li>
-            ))}
-          </ul>
-          <a href={COST_URL} class="btn-text text-sm cursor-pointer inline-block mt-6">See camera prices &rarr;</a>
+        <div class="lg:col-span-5 aspect-[4/5] overflow-hidden rounded-card bg-graphite">
+          <img src="/images/projects/unifi-cameras/unifi-camera-u7-pro-outdoor-closeup.jpg" alt="Hardwired UniFi security camera under the eave of a house, installed by KZ Audio & Video" width="1400" height="1867" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Self-contained answer, written to be quoted. Real question: Google "People also ask" on
-       "best security camera installer san antonio", San Antonio, 2026-11-22. Prices match camera-prices.ts. -->
-  <section id="best-security-camera-company" class="section bg-slate-surface">
+  <section id="where-to-put-cameras" class="section bg-slate-surface">
     <div class="container-main">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-7">
-          <p class="overline mb-3">The Short Answer</p>
-          <h2 class="font-display text-h2 text-warm-white mb-6">Which Company Is the Best for Home Security Cameras in San Antonio?</h2>
-          <p class="text-body-lg text-stone leading-relaxed">
-            The best company for home security cameras runs a cable to every camera it can, records to a recorder in your home, holds a Texas security license, and sets up the app on your phone before it leaves. KZ Audio & Video installs cameras that way across San Antonio and the Texas Hill Country and has run low voltage here since 1999, rated {REVIEWS_SENTENCE}. Each wired camera gets its power and video over one network cable, so it keeps recording when the WiFi drops. Your footage stays on your own recorder with no monthly monitoring fee, and you watch live or recorded video from your phone. We hold Texas Private Security Board license B-15669, and our own crew runs the cable, mounts the cameras and does the setup. At KZ, three to four wired 4K cameras with a recorder run $2,200 to $3,700 installed. Every job starts with a walk of the property and a written quote.
-          </p>
-        </div>
-        <div class="lg:col-span-5 card p-7">
-          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-4">What to ask any camera installer</h3>
-          <ul class="flex flex-col gap-3">
-            {[
-              'Is every camera wired, or are some on WiFi and batteries?',
-              'Where does the video record, and is there a monthly fee?',
-              'What is your Texas Private Security Board license number?',
-              'Will you set up the app on my phone before you leave?',
-            ].map((q) => (
-              <li class="flex gap-3 text-body-sm text-stone leading-relaxed">
-                <svg class="flex-shrink-0 mt-1 text-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>{q}</span>
-              </li>
-            ))}
-          </ul>
-          <a href={COST_URL} class="btn-text text-sm cursor-pointer inline-block mt-6">See camera prices &rarr;</a>
-        </div>
-      </div>
+      <h2 class="font-display text-h2 text-warm-white mb-10">Where to Put Security Cameras on Your House</h2>
+      <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {spots.map(({ t, d }) => (
+          <li class="card p-7 flex flex-col gap-3">
+            <h3 class="font-sans font-semibold text-h4 text-warm-white">{t}</h3>
+            <p class="text-body-sm text-stone leading-relaxed">{d}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="text-body-lg text-warm-white max-w-3xl leading-relaxed mt-10">
+        Then check every camera after dark. A porch light in the frame, or a white soffit right next to the lens, throws glare at the hour you need the picture most.
+      </p>
     </div>
   </section>
 
-  <!-- Self-contained answer, written to be quoted. Numbers match the cost page. -->
-  <section class="section bg-charcoal">
+  <section id="camera-numbers" class="section bg-charcoal">
     <div class="container-main">
-      <p class="overline mb-3">The Short Answer</p>
+      <h2 class="font-display text-h2 text-warm-white mb-12">Four Numbers to Know Before You Buy Cameras</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        {numbers.map(({ n, t, d }) => (
+          <div class="border-t border-gold/50 pt-6">
+            <p class="font-display font-bold text-gold whitespace-nowrap mb-4" style="font-size:clamp(2.25rem,3.2vw,2.9rem);line-height:1;">{n}</p>
+            <h3 class="font-sans font-semibold text-h4 text-warm-white mb-2">{t}</h3>
+            <p class="text-body-sm text-stone leading-relaxed">{d}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-body-sm text-stone max-w-3xl leading-relaxed mt-10">
+        The 25 feet comes from the camera industry's identification standard, 250 pixels per meter. Published specs for wide-angle 4K cameras land between 25 and 30 feet.
+      </p>
+    </div>
+  </section>
+
+  <!-- Short on purpose: the ranges sit in the cards below. Numbers match camera-prices.ts and the cost page. -->
+  <section id="camera-cost" class="section bg-slate-surface">
+    <div class="container-main">
       <h2 class="font-display text-h2 text-warm-white mb-6">What Does Security Camera Installation Cost in San Antonio?</h2>
       <p class="text-body-lg text-stone max-w-3xl leading-relaxed mb-10">
-        At KZ Audio & Video, a wired security camera system in San Antonio typically costs $2,200 to $12,300 installed, depending on how many cameras you need and how the cable gets there. Three to four wired 4K cameras with a recorder run $2,200 to $3,700. Five to eight run $3,300 to $6,200, and nine to sixteen run $6,000 to $12,300. The recorder (an NVR) means there is no monthly fee. As a planning number, that is about $600 to $900 per wired camera, counting the camera, cable, mounting, setup and its share of the recorder. If there is truly no way to wire a spot, a WiFi camera runs about $335 with a solar panel. A sharper low-light camera adds $275 each, and a dual-lens zoom camera is $1,900 each plus cable and install. We walk the property, find the real entry points, and give you a written quote.
+        At KZ Audio & Video, a wired security camera system in San Antonio runs $2,200 to $12,300 installed. Two things move the price: how many cameras, and what it takes to get a cable to each one. For planning, figure $600 to $900 per wired camera at KZ. That counts the camera, the cable, the mounting, the setup and its share of the recorder. A sharper low-light camera adds $275, and a dual-lens zoom camera is $1,900 plus cable and install. We walk the property and put the whole number in writing before we drill a hole.
       </p>
       <CameraPrices />
-      <a href={COST_URL} class="text-gold text-body font-medium hover:text-warm-white transition-colors cursor-pointer">Full price breakdown and estimate calculator &rarr;</a>
+      <a href={COST_URL} class="text-gold text-body font-medium hover:text-warm-white transition-colors cursor-pointer">Price your own system with the calculator &rarr;</a>
     </div>
   </section>
 
-  <!-- Services -->
-  <section class="section bg-slate-surface">
+  <section id="camera-jobs" class="section bg-charcoal">
     <div class="container-main">
-      <p class="overline mb-3">Camera Systems</p>
-      <h2 class="font-display text-h2 text-warm-white mb-6">
-        Professional Installation. Remote Access. No Guesswork.
-      </h2>
-      <p class="text-body-lg text-stone mb-12 max-w-2xl">
-        Consumer camera systems are easy to install yourself. Professional camera systems: properly positioned, wired, and configured, are a different category. We install systems that give you real coverage and remote access that actually works.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {[
-          { title: 'Outdoor Cameras', desc: 'Weather-resistant cameras covering driveways, entries, garages, side yards, and backyards. Properly aimed, properly lit, properly wired.' },
-          { title: 'Indoor Cameras', desc: 'Interior cameras for entry points, common areas, and any space you want visibility into. Discreet mounting, clean installation.' },
-          { title: 'Wired NVR Systems', desc: 'Network video recorder systems with local storage and remote access. More reliable than cloud-only systems. Footage stored on-site.' },
-          { title: 'Doorbell Cameras', desc: 'Video doorbell installation, Ring included, wired for reliability, with remote access and motion notifications to your phone.' },
-          { title: 'New Construction Pre-Wire', desc: 'Camera wire runs at rough-in stage in new construction. Coordinate alongside AV and low voltage for a complete installation.' },
-          { title: 'Home Automation Integration', desc: 'Camera systems integrated with existing home automation and smart home platforms. One app, full visibility.' },
-        ].map(({ title, desc }) => (
-          <div class="card p-7 flex flex-col gap-3">
-            <h3 class="font-sans font-semibold text-h4 text-warm-white">{title}</h3>
-            <p class="text-body-sm text-stone leading-relaxed">{desc}</p>
-          </div>
+      <h2 class="font-display text-h2 text-warm-white mb-10">Real Cameras on Real KZ Jobs</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {jobs.map(({ src, alt, w, h, c }) => (
+          <figure class="flex flex-col gap-3">
+            <div class="aspect-[4/5] overflow-hidden rounded-card bg-graphite">
+              <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="text-body-sm text-stone">{c}</figcaption>
+          </figure>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Licensing and wired vs wireless -->
-  <section class="section bg-charcoal">
+  <!-- The low voltage step first (Kelly, 2026-10-22), then the two jobs people call about. -->
+  <section id="low-voltage" class="section bg-slate-surface">
     <div class="container-main">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-        <div>
-          <p class="overline mb-3">Licensed in Texas</p>
-          <h2 class="font-display text-h2 text-warm-white mb-6">Does a Camera Installer in Texas Need a License?</h2>
-          <p class="text-body-lg text-stone leading-relaxed mb-5">
-            Yes, for a system that records. Texas law counts a camera system that records images of a home or business as an alarm system (Texas Occupations Code 1702.002), so installing one for someone else takes a license from the Texas Private Security Board, part of the Department of Public Safety.
+      <p class="overline mb-3">Low Voltage First</p>
+      <h2 class="font-display text-h2 text-warm-white mb-10">New House, Finished House, or a System That Quit</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <article class="card p-7 flex flex-col gap-3">
+          <h3 class="font-sans font-semibold text-h4 text-warm-white">Building a house</h3>
+          <p class="text-body-sm text-stone leading-relaxed">
+            The low voltage goes in at framing: a network cable to every exterior door and the driveway, plus the doorbell wire. Run it even if the cameras come later. Our <a href="/new-construction-prewire-guide/" class={link}>prewire guide</a> lists every wire to run before drywall, and <a href="/low-voltage-prewire-builders-san-antonio/" class={link}>builders start here</a>.
           </p>
-          <p class="text-body text-stone leading-relaxed">
-            KZ Audio & Video holds that license, number B-15669, and the same crew runs the cable, mounts the cameras and sets up the recorder. Ask any installer you are considering for theirs.
+        </article>
+        <article class="card p-7 flex flex-col gap-3">
+          <h3 class="font-sans font-semibold text-h4 text-warm-white">Already moved in</h3>
+          <p class="text-body-sm text-stone leading-relaxed">
+            We run the same cable through the attic and down the walls to the recorder, then hang the cameras. Running UniFi already? The cameras can join it. See our <a href="/unifi-installer-san-antonio/" class={link}>UniFi installer page</a>.
           </p>
-        </div>
-        <div>
-          <p class="overline mb-3">Wired or Wireless</p>
-          <h2 class="font-display text-h2 text-warm-white mb-6">Wired Is Best. WiFi Only When There Is No Way to Wire.</h2>
-          <p class="text-body-lg text-stone leading-relaxed mb-5">
-            A PoE camera gets power and data over one network cable back to the recorder. It records continuously, it does not drop when the Wi-Fi does, and there are no batteries to change.
+        </article>
+        <article class="card p-7 flex flex-col gap-3">
+          <h3 class="font-sans font-semibold text-h4 text-warm-white">Cameras that stopped working</h3>
+          <p class="text-body-sm text-stone leading-relaxed">
+            We fix the setup another installer left: the cable, the recorder, the app on your phone. A KZ service call is generally $150. We also install access control, so doors and cameras can go in together.
           </p>
-          <p class="text-body text-stone leading-relaxed">
-            That is why wired is what we install whenever there is a way to run the cable, in new homes and finished homes alike. If there is truly no way to wire a spot, we put a WiFi camera there and test the signal first. Building a home? Our <a href="/new-construction-prewire-guide/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">New Construction Prewire Guide</a> shows where the camera cable goes before drywall. Running UniFi at home? See our <a href="/unifi-installer-san-antonio/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">UniFi installer page</a>.
-          </p>
-        </div>
-      </div>
-
-      <!-- Ring. Inside this section so the page keeps its slate and charcoal alternation. -->
-      <div id="ring" class="mt-16 pt-16 border-t border-smoke/60 scroll-mt-28">
-        <p class="overline mb-3">Ring Doorbells and Cameras</p>
-        <h2 class="font-display text-h2 text-warm-white mb-6">Do You Install Ring Doorbells and Cameras?</h2>
-        <p class="text-body-lg text-stone max-w-3xl leading-relaxed mb-5">
-          Yes. We install Ring video doorbells and Ring cameras in San Antonio homes, and we set up the Ring app on your phone before we leave. A wired Ring doorbell runs on the home's existing doorbell wire and transformer, so there is no battery to charge. Each wired model needs a transformer rated for it, so we check yours before we mount anything and tell you up front if it falls short. Battery Ring cameras, like the Ring Spotlight Cam, need no wiring, and a Ring solar panel keeps them charged. Most Ring devices send video over Wi-Fi, so the signal where each one mounts matters: we check it first and fix the network when it needs it. Live view and alerts are free in the Ring app. Saving and replaying video takes a paid Ring plan.
-        </p>
-        <p class="text-body text-stone max-w-3xl leading-relaxed mb-10">
-          Want everything recorded at home with no monthly fee? That is what a wired PoE system with a local recorder does, and we install both.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="card p-7 flex flex-col gap-3">
-            <h3 class="font-sans font-semibold text-h4 text-warm-white">Ring Video Doorbells</h3>
-            <p class="text-body-sm text-stone leading-relaxed">Mounted on your existing doorbell wire, with the transformer checked first and the app set up on your phone.</p>
-          </article>
-          <article class="card p-7 flex flex-col gap-3">
-            <h3 class="font-sans font-semibold text-h4 text-warm-white">Ring Spotlight Cams</h3>
-            <p class="text-body-sm text-stone leading-relaxed">Aimed at the driveway, side yard or back gate, with a Ring solar panel on battery models so nobody climbs a ladder to charge them.</p>
-          </article>
-          <article class="card p-7 flex flex-col gap-3">
-            <h3 class="font-sans font-semibold text-h4 text-warm-white">Strong Wi-Fi Where Ring Records</h3>
-            <p class="text-body-sm text-stone leading-relaxed">We test the signal at every spot before we mount, and fix weak Wi-Fi with a proper <a href="/home-network-installation-san-antonio/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">home network</a>.</p>
-          </article>
-        </div>
-
-        <!-- A real KZ job, photos from Kelly 2026-11-25: Ring Spotlight Cams with solar where no cable could reach. -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10 max-w-4xl">
-          <figure class="flex flex-col gap-3">
-            <div class="aspect-[4/5] overflow-hidden rounded-card bg-graphite">
-              <img src="/images/projects/ring-solar/ring-spotlight-cam-solar-panel-timber-post.jpg" alt="Ring Spotlight Cam with a Ring solar panel mounted on a timber porch post by KZ Audio & Video" width="1200" height="1600" loading="lazy" decoding="async" class="w-full h-full object-cover" />
-            </div>
-            <figcaption class="text-body-sm text-stone">No way to run a cable to this post, so a Ring Spotlight Cam went here with a solar panel to keep it charged.</figcaption>
-          </figure>
-          <figure class="flex flex-col gap-3">
-            <div class="aspect-[4/5] overflow-hidden rounded-card bg-graphite">
-              <img src="/images/projects/ring-solar/ring-camera-install-timber-post-ladder.jpg" alt="Kelly Zauber of KZ Audio & Video mounting a Ring camera on a timber porch post" width="1170" height="2532" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_25%]" />
-            </div>
-            <figcaption class="text-body-sm text-stone">Kelly on the ladder: mounted, aimed, then set up on the owner's phone before we left.</figcaption>
-          </figure>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <TestimonialsSection featured={featured} secondary={secondary} />
+  <section id="ring" class="section bg-charcoal scroll-mt-28">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-h2 text-warm-white mb-6">Video Doorbell and Ring Camera Installation in San Antonio</h2>
+          <p class="text-body-lg text-stone leading-relaxed mb-8">We install Ring doorbells and Ring cameras and set up the app on your phone. Four things decide how well one works.</p>
+          <dl class="flex flex-col gap-5">
+            <div>
+              <dt class="font-sans font-semibold text-h4 text-warm-white mb-1">The transformer</dt>
+              <dd class="text-body-sm text-stone leading-relaxed">A wired Ring doorbell runs on your old doorbell wire, and each model needs a transformer rated for it. We check yours before we mount anything.</dd>
+            </div>
+            <div>
+              <dt class="font-sans font-semibold text-h4 text-warm-white mb-1">The signal</dt>
+              <dd class="text-body-sm text-stone leading-relaxed">Most Ring devices send video over WiFi. We test the spot first, and fix weak coverage with a proper <a href="/home-network-installation-san-antonio/" class={link}>home network</a>.</dd>
+            </div>
+            <div>
+              <dt class="font-sans font-semibold text-h4 text-warm-white mb-1">The power</dt>
+              <dd class="text-body-sm text-stone leading-relaxed">On a post or a far corner, a battery camera with a Ring solar panel stays charged without a ladder trip.</dd>
+            </div>
+            <div>
+              <dt class="font-sans font-semibold text-h4 text-warm-white mb-1">The plan</dt>
+              <dd class="text-body-sm text-stone leading-relaxed">Live view and alerts come with the Ring app. Saving and replaying video takes a paid Ring plan.</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="lg:col-span-5 flex flex-col gap-3">
+          <div class="aspect-[4/5] overflow-hidden rounded-card bg-graphite">
+            <img src="/images/projects/ring-solar/ring-camera-install-timber-post-ladder.jpg" alt="Kelly Zauber of KZ Audio & Video mounting a Ring camera on a timber porch post" width="1170" height="2532" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_25%]" />
+          </div>
+          <figcaption class="text-body-sm text-stone">Kelly on the ladder, hanging a Ring camera.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-  <LowVoltageFirst
-    heading="Low Voltage First, Then the Cameras"
-    rough="A network cable to every camera location, home-run to the recorder, plus the doorbell wire, all in place before the walls and soffits close."
-    installs="We mount and aim the cameras, set up the recorder, and get the app working on your phone."
-    existing="On a finished home we run the same camera cable through the attic and walls first, then mount the cameras."
-  />
+  <TestimonialsSection featured={ALY_BEYNON} secondary={[ZACK_CROFT, STAPLETON_FAMILY]} />
 
-  <FAQAccordion
-    heading="Security Camera Installation: Frequently Asked Questions"
-    faqs={faqs}
-  />
+  <FAQAccordion heading="Security Camera Questions, Answered" faqs={faqs} />
 
   <CTASection
-    heading="Get Real Camera Coverage for Your Home"
-    body="Book a free consultation. We'll assess your property, talk through coverage goals, and give you a quote, no pressure."
+    heading="Tell Us What You Want to See"
+    body="We walk the property, pick the spots, and give you a written quote."
     ctaLabel="Book a Free Consultation"
     ctaHref="/contact-kz-audio-video-san-antonio-tx/"
     secondaryLabel="Call (210) 981-4098"
