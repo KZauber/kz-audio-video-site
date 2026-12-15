@@ -3,6 +3,24 @@ import AnswerLayout from "../../layouts/AnswerLayout.astro";
 
 const quickAnswer = `The cleanest way to hide TV wires is an in-wall power bridge kit ($60–$200) paired with in-wall wire routing. The power bridge adds a second outlet directly behind the TV and runs the power cable through the wall to a new outlet at floor level: fully code-compliant, no extension cords, no exposed wire. HDMI, speaker wire, and other low-voltage cables route through the same opening. This is the method professional installers use. For walls where you cannot run wire (concrete, brick, metal studs, or renter situations), a surface-mounted cable raceway ($20–$60) covers wires cleanly along the wall in a painted channel. For new construction, the correct solution is roughed-in conduit during framing, a $150 investment that lets you route any wire forever. The DIY kit approach works on standard wood-stud drywall walls. For fireplace installations, stone walls, or runs across multiple rooms, professional installation is strongly recommended to avoid code violations and fire hazards.`;
 
+// Kelly's own footage from the San Antonio Frame TV job, 2026-12-14, cut for this page.
+// Silent, 11 seconds (Kelly, 2026-12-15: "Yes, add the clip"). Leaves out the pulled outlet and the power
+// cable on purpose. preload="none" on the player: nothing downloads until play.
+const VIDEO_SRC = "/videos/hide-tv-wires-glow-rod.mp4";
+const VIDEO_POSTER = "/images/projects/frame-tv-san-antonio/hide-tv-wires-glow-rod-poster.jpg";
+const videoSchema = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Hiding TV wires when the outlet is not behind the TV",
+  "description": "KZ Audio & Video cuts the opening where the TV will hide it, drills two studs at an angle, pushes a glow rod through the wall and hangs a 65-inch TV with no wires showing. San Antonio, Texas.",
+  "thumbnailUrl": [`https://kzaudioandvideo.com${VIDEO_POSTER}`],
+  "uploadDate": "2026-12-15",
+  "duration": "PT11S",
+  "contentUrl": `https://kzaudioandvideo.com${VIDEO_SRC}`,
+  "creator": { "@type": "Person", "name": "Kelly Zauber" },
+  "publisher": { "@type": "HomeAndConstructionBusiness", "@id": "https://kzaudioandvideo.com/#business", "name": "KZ Audio & Video" },
+};
+
 const fullAnswer = `<h2>Option 1: In-Wall Power Bridge Kit (Best for Drywall Walls)</h2>
 <p>A power bridge kit is two wall plates connected by a non-metallic sheath (NM) cable run inside the wall, one plate goes directly behind the TV, the other at floor level. The kit includes everything needed and is code-compliant in most jurisdictions because it uses UL-listed components designed for in-wall use (unlike extension cords, which are not rated for permanent in-wall installation).</p>
 <ul>
@@ -12,6 +30,13 @@ const fullAnswer = `<h2>Option 1: In-Wall Power Bridge Kit (Best for Drywall Wal
   <li><strong>Time DIY:</strong> 2–4 hours for an experienced DIYer on a standard interior wall</li>
 </ul>
 <p>After the power bridge is in place, low-voltage wires (HDMI, optical audio, ethernet, speaker wire) route through a separate low-voltage brush plate opening, these do not require an electrician and have no code restrictions.</p>
+
+<figure class="my-10">
+  <video class="w-full aspect-video rounded-lg bg-black object-cover cursor-pointer" controls muted playsinline preload="none" width="1280" height="720" poster="${VIDEO_POSTER}" aria-label="Silent video: KZ Audio &amp; Video cuts the opening, drills at an angle, pushes a glow rod through the wall and hangs the TV with no wires showing">
+    <source src="${VIDEO_SRC}" type="video/mp4" />
+  </video>
+  <figcaption class="text-body-sm text-stone leading-relaxed mt-3">A real KZ job in San Antonio, December 2026. The outlet was about 20 inches from where the TV needed it, with two studs in the way. We cut the opening where the TV would hide it, drilled the studs at an angle and pushed a glow rod through.</figcaption>
+</figure>
 
 <h2>Option 2: Surface Cable Raceway (Best for Renters or Brick/Stone Walls)</h2>
 <p>A cable raceway is a plastic channel that mounts on the wall surface and encloses the wires. Painted to match the wall color, it is barely visible. Not as clean as in-wall routing but entirely reversible and requires no tools beyond a drill or double-sided tape.</p>
@@ -47,6 +72,7 @@ const kzAngle = `In San Antonio's Hill Country and Stone Oak custom homes, we fr
   fullAnswer={fullAnswer}
   proTip={proTip}
   kzAngle={kzAngle}
+  schema={videoSchema}
   imageSrc="/images/projects/flat-tvs/samsung-frame-tv-marble-wall-san-antonio.jpg"
   imageAlt="TV wire concealment on wall San Antonio TX professional installation"
   internalLinks={[
