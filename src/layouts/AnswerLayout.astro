@@ -100,12 +100,12 @@ const allSchema = [
         <div class="absolute inset-0" style="background:linear-gradient(to top,#0E1012 30%,rgba(14,16,18,0.5) 100%);"></div>
       </div>
     )}
-    <div class="relative z-10 w-full container-wide px-6 sm:px-8 lg:px-12 py-14 md:py-20">
+    <div class="relative z-10 w-full container-wide px-6 sm:px-8 lg:px-12 pt-32 pb-12 md:pt-40 md:pb-16">
       <p class="overline mb-3 flex items-center gap-3" style="letter-spacing:0.18em;">
         <span class="block w-10 h-px opacity-70" style="background:linear-gradient(90deg,#C9A84C,transparent);"></span>
-        KZ Audio & Video · San Antonio · Since 1999
+        <span>KZ Audio & Video · San Antonio<span class="hidden sm:inline"> · Since 1999</span></span>
       </p>
-      <h1 class="font-display text-warm-white leading-[1.15] text-xl md:text-h1" style="letter-spacing:-0.02em;max-width:720px;">
+      <h1 class="font-display text-warm-white leading-[1.15] text-[1.875rem] md:text-h1" style="letter-spacing:-0.02em;max-width:720px;">
         {h1}
       </h1>
     </div>
@@ -123,7 +123,7 @@ const allSchema = [
             {quickAnswer}
           </p>
         </div>
-        <p class="text-body-sm text-ash mt-3">
+        <p class="text-body-sm text-stone mt-3">
           Written by Kelly Zauber · KZ Audio & Video · San Antonio, TX · (210) 981-4098
         </p>
       </div>
@@ -187,7 +187,7 @@ const allSchema = [
         <div>
           <p class="overline mb-2">San Antonio & Hill Country Context</p>
           <p class="text-body text-stone leading-relaxed">{kzAngle}</p>
-          <p class="text-body-sm text-ash mt-3">
+          <p class="text-body-sm text-stone mt-3">
             KZ Audio & Video installs throughout San Antonio, Stone Oak, Boerne, Helotes, Canyon Lake, New Braunfels, and the Texas Hill Country.
             <a href="/contact-kz-audio-video-san-antonio-tx/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 ml-1">Book a free consultation →</a>
           </p>
@@ -315,6 +315,7 @@ const allSchema = [
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: #F5F3EE;
+    text-align: left;
     padding: 0.75rem 1rem 0.75rem 0;
     border-bottom: 1px solid rgba(255,255,255,0.1);
     font-weight: 600;

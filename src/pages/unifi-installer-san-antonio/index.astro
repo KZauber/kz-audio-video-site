@@ -27,37 +27,37 @@ const faqs = [
   {
     // Facebook post title (Low Voltage Nation group) shown on Google for "unifi installer san antonio", 2026-10-25.
     question: 'Who installs Ubiquiti for residential use?',
-    answer: 'Low voltage contractors and AV integrators do. In San Antonio and the Hill Country, KZ Audio & Video installs Ubiquiti UniFi in homes: the gateway, switches, Wi-Fi access points and UniFi Protect cameras. Look for an installer who runs a cable to every access point instead of relying on wireless links between them, and, for cameras, one licensed by the Texas Private Security Board. KZ holds that license, and our own crew does the work, from the cable to setting up the app on your phone.',
+    answer: 'Low voltage contractors and AV companies do. KZ Audio & Video installs Ubiquiti UniFi in homes around San Antonio and the Hill Country, from the gateway and switches to the Wi-Fi access points and UniFi Protect cameras. When you compare installers, ask whether every access point gets its own cable. For cameras, make sure the company is licensed by the Texas Private Security Board. We are, and our own crew does the job.',
   },
   {
     // Google "People also ask" on "ubiquiti installer near me", San Antonio, 2026-10-25.
     question: 'Who installs UniFi cameras?',
-    answer: 'In Texas, installing a camera system that records takes a license from the Texas Private Security Board, so look for a licensed installer. KZ Audio & Video installs UniFi Protect cameras in San Antonio homes: wired PoE cameras recording to a UniFi recorder in the house, viewed in the UniFi app. Ubiquiti says UniFi Protect has no licensing fees, and the video stays on the recorder in your home rather than in a cloud subscription.',
+    answer: 'In Texas, look for an installer licensed by the Private Security Board, because the state requires it for a camera system that records. KZ Audio & Video is licensed and installs UniFi Protect cameras in San Antonio homes. They are wired, they record to a box in your house, and you watch them in the UniFi app. Ubiquiti says UniFi Protect has no licensing fees, so there is no cloud subscription to keep paying for.',
   },
   {
     // Google "People also ask" on "ubiquiti installer near me", San Antonio, 2026-10-25.
     question: 'How much is UniFi installation?',
-    answer: 'Most of the home networks we install in San Antonio run $800 to $3,500. A wired UniFi system with access points, a switch, a rack and network runs to the TVs and office typically lands between $1,500 and $3,500, and larger homes can run higher. UniFi Protect cameras are priced as a camera system, about $2,200 to $12,300 at KZ Audio & Video, depending on how many cameras and how they are wired. We give you a written quote after a free walkthrough of the home.',
+    answer: 'Most of the home networks KZ Audio & Video installs in San Antonio run $800 to $3,500. A wired UniFi system from KZ, with access points, a switch, a rack and network runs to the TVs and office, usually lands between $1,500 and $3,500. A big house can go higher. Cameras are priced on their own. A UniFi Protect camera system at KZ runs about $2,200 to $12,300, depending on how many you want and how they get wired. We walk the house first, then write the quote.',
   },
   {
     // Google "People also ask" on "unifi wifi installation", 2026-10-25.
     question: 'Is UniFi good for home WiFi?',
-    answer: 'Yes, when it is installed the way it is designed: several access points, each wired back to a PoE switch, placed by the floor plan instead of one router in a closet. That is how a home with stone walls, foam insulation or a second story gets Wi-Fi in every room. Everything that stays in one place, like TVs and office computers, should still be wired. Wi-Fi is for phones and laptops.',
+    answer: 'Yes, if it is put in the way it was designed. That means several access points, each with its own cable back to a PoE switch, placed by the floor plan. One router in a closet has a hard time with stone walls, foam insulation and a second story. Wire the TVs and the office computers too, and save the Wi-Fi for phones and laptops.',
   },
   {
     // Google "People also ask" on "unifi wifi installation", 2026-10-25.
     question: 'Is UniFi a router or modem?',
-    answer: 'A UniFi gateway is a router, not a modem. You still need the modem or fiber box from your internet provider. The UniFi gateway plugs into it and runs the network, the Wi-Fi access points and the cameras from there, all managed in one UniFi app.',
+    answer: 'A UniFi gateway is a router. You still need the modem or fiber box from your internet provider, and the gateway plugs into it. From there it runs the network, the Wi-Fi and the cameras, and you manage all of it in one app.',
   },
 ];
 
 const services = [
-  { title: 'UniFi Wi-Fi', desc: 'Ceiling access points wired back to a PoE switch and placed by your floor plan, plus an outdoor access point for the patio, where Wi-Fi dies fast without one.' },
-  { title: 'Gateway, Switches and Rack', desc: 'The UniFi gateway and switches in a clean, labeled rack or enclosure, so the whole network lives in one place and shows up in one app.' },
-  { title: 'UniFi Protect Cameras', desc: 'Wired PoE cameras recording to a recorder in your home, viewed in the same UniFi app. Installed under our Texas Private Security Board license.' },
-  { title: 'Fixing a Network That Is Not Working', desc: 'Dead zones, cameras dropping off, a closet full of tangled cable. We trace the bad runs, add wired access points where the signal dies, and clean up the network closet.' },
-  { title: 'New Construction', desc: 'Network cable to every access point, camera and TV location at rough-in, before drywall, coordinated with the rest of the low voltage.' },
-  { title: 'The Backbone for Everything Else', desc: 'The theaters, whole-house music and cameras we install all ride on this network, so we build it to carry them.' },
+  { title: 'UniFi Wi-Fi', desc: 'Access points on the ceiling, each one wired and placed by your floor plan. Plan on one outside too, because the patio is where Wi-Fi usually dies.' },
+  { title: 'Gateway, Switches and Rack', desc: 'One clean, labeled rack for the whole network. If something acts up two years from now, whoever opens the door can tell what is what.' },
+  { title: 'UniFi Protect Cameras', desc: 'Wired PoE cameras that record to a box in your own home. You watch them in the UniFi app, and we install them under our Texas Private Security Board license.' },
+  { title: 'Fixing a Network That Is Not Working', desc: 'Dead zones? Cameras dropping off? We trace the bad runs, wire an access point where the signal dies, and sort out the tangle in the closet.' },
+  { title: 'New Construction', desc: 'Cable goes to every access point, camera and TV location at rough-in, before drywall, along with the rest of the low voltage.' },
+  { title: 'UniFi Access for Doors', desc: 'Open a door with a card, a code or your phone, and see who came in. We put one on a San Antonio office door in December 2026.' },
 ];
 
 const RACKS = '/images/projects/unifi-racks';
@@ -136,7 +136,7 @@ const breadcrumb = {
 >
 
   <HeroSection
-    overline="Ubiquiti UniFi · Wi-Fi · Networks · Cameras"
+    overline="Ubiquiti UniFi · San Antonio"
     heading="UniFi Installer for San Antonio Homes"
     subhead="Wi-Fi that reaches every room, a wired network behind it, and UniFi Protect cameras in the same app. KZ Audio & Video installs Ubiquiti UniFi in San Antonio and Hill Country homes, new builds and finished homes alike."
     ctaLabel="Call or Text (210) 981-4098"
@@ -147,6 +147,7 @@ const breadcrumb = {
     imageAlt="KZ-built wall-mounted network cabinet with a patch panel, a UniFi switch and gateway, a recorder, and music shelves labeled by room"
     imagePosition="object-center"
     scrim={0.55}
+    mobileSize="text-[2.125rem] sm:text-[2.5rem] mb-3"
   />
 
   <TrustBar />
@@ -157,10 +158,10 @@ const breadcrumb = {
       <p class="overline mb-3">The Short Answer</p>
       <h2 class="font-display text-h2 text-warm-white mb-6">Who Installs UniFi in San Antonio Homes?</h2>
       <p class="text-body-lg text-stone max-w-3xl leading-relaxed mb-6">
-        KZ Audio & Video installs Ubiquiti UniFi systems in San Antonio and Hill Country homes: the gateway, switches and Wi-Fi access points that run the network, and UniFi Protect cameras that record to a recorder in the home. A UniFi system is built around wired access points. Each one gets its power and data over a network cable from a PoE switch, so the Wi-Fi comes from several spots in the house instead of one router in a closet. That matters here, because stone walls, foam insulation and second stories block Wi-Fi signal. We run the cable, mount the access points and cameras, set up the network and the app, and walk you through it. In a new build the cable goes in at rough-in, before drywall. In a finished home we run it through the attic and walls. Ubiquiti says UniFi Protect has no licensing fees, and recordings stay on the recorder in your home. A solid network is also what keeps <a href="/smart-home-automation-san-antonio/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">smart home automation</a> reliable.
+        KZ Audio & Video installs Ubiquiti UniFi systems in San Antonio and Hill Country homes. That covers the gateway and switches that run the network, the Wi-Fi access points, and UniFi Protect cameras that record to a box in the house. Cable is what makes it work. Every access point gets its power and its data over one network cable from a PoE switch, so your Wi-Fi comes from several spots around the house instead of one router in a closet. You need that here, because stone walls and foam insulation are hard on a signal. In a new build we pull the cable before drywall. In a finished home it goes through the attic and down the walls. Then we mount the gear, set up the app on your phone and show you around it. Ubiquiti says UniFi Protect has no licensing fees, and your recordings stay on the recorder in your home. The same network is what keeps <a href="/smart-home-automation-san-antonio/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">smart home automation</a> reliable.
       </p>
       <p class="text-body text-stone max-w-3xl leading-relaxed">
-        <strong class="text-warm-white">The one rule:</strong> every access point and camera gets its own cable. Wi-Fi is for phones and laptops; everything that stays put should be wired.
+        <strong class="text-warm-white">We have one rule.</strong> Every access point and camera gets its own cable. Wi-Fi is for phones and laptops, and anything that stays put should be wired.
       </p>
     </div>
   </section>
@@ -181,10 +182,11 @@ const breadcrumb = {
       <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
         <a href="/security-camera-installation-san-antonio/" class="btn-text text-sm cursor-pointer">Security Camera Installation &rarr;</a>
         <a href="/home-network-installation-san-antonio/" class="btn-text text-sm cursor-pointer">Home Network and Wi-Fi &rarr;</a>
+        <a href="/access-control-san-antonio/" class="btn-text text-sm cursor-pointer">Door Access Control &rarr;</a>
         <a href="/starlink-installation-san-antonio/" class="btn-text text-sm cursor-pointer">Starlink Installation &rarr;</a>
         <a href="/new-construction-prewire-guide/" class="btn-text text-sm cursor-pointer">New Construction Prewire Guide &rarr;</a>
       </div>
-      <p class="text-body-sm text-stone mt-10">Ubiquiti, UniFi and UniFi Protect are trademarks of Ubiquiti Inc.</p>
+      <p class="text-body-sm text-stone mt-10">Ubiquiti, UniFi, UniFi Protect and UniFi Access are trademarks of Ubiquiti Inc.</p>
     </div>
   </section>
 
@@ -194,7 +196,7 @@ const breadcrumb = {
       <p class="overline mb-3">Our Work</p>
       <h2 class="font-display text-h2 text-warm-white mb-6">UniFi Racks We Have Built</h2>
       <p class="text-body-lg text-stone max-w-3xl leading-relaxed mb-12">
-        Every network we install ends in a rack like these: labeled, powered and easy to service. Real KZ installs, not stock photos.
+        We built all three of these. Everything is labeled, so the next person who opens the door knows what they are looking at.
       </p>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         {racks.map(({ src, alt, caption }) => (
@@ -220,7 +222,7 @@ const breadcrumb = {
           <p class="overline mb-3">From the Field</p>
           <h2 class="font-display text-h2 text-warm-white mb-6">Bought a House With UniFi Already Installed?</h2>
           <p class="text-body-lg text-stone leading-relaxed mb-5">
-            A UniFi system that comes with a house is usually still set up for the last owner. The cameras, Wi-Fi access points and doorbell stay tied to their account, so the new owner cannot see the cameras or change the Wi-Fi. The fix is to reset every piece and set it up again for the new owner. On the job in this video that meant two cameras, four access points and a doorbell. Both cameras came back online, the Wi-Fi came back up, and a UniFi Cloud Gateway Fiber now runs the network, with 948 Mbps down and 1.14 Gbps up on the speed test afterward. The UniFi doorbell would not connect, even after a call to tech support, and the replacement was on back order, so we put a Ring doorbell on the door instead of billing the homeowner for more time on hold.
+            A UniFi system that comes with a house is usually still set up for the last owner. The gear stays tied to their account, so you can't see the cameras or change the Wi-Fi. Every piece has to be reset and set up again in your name. On the job in this video that meant two cameras, four access points and a doorbell. Both cameras came back online, the Wi-Fi came back up, and a UniFi Cloud Gateway Fiber now runs the network, with 948 Mbps down and 1.14 Gbps up on the speed test afterward. The UniFi doorbell would not connect, even after a call to tech support, and the replacement was on back order, so we put a Ring doorbell on the door instead of billing the homeowner for more time on hold.
           </p>
           <p class="text-body text-stone leading-relaxed">
             <strong class="text-warm-white">Moved into a house with UniFi gear?</strong> Call or text <a href="tel:2109814098" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">(210) 981-4098</a> and we will set it up for you.
@@ -251,6 +253,22 @@ const breadcrumb = {
           In a new build of about 2,500 square feet, the internet dropped off completely about 12 feet past the primary bedroom TV wall, even with three access points in the house. The fix only worked because we had run a network cable behind the TV at prewire: a small switch back there kept the TV wired, and a fourth access point hid behind it. From the bed, about three bars.
         </p>
         <a href="/new-construction-prewire-guide/" class="text-gold text-body font-medium hover:text-warm-white transition-colors cursor-pointer">The full story, and what to wire before drywall &rarr;</a>
+      </div>
+
+      <!-- UniFi Access, December 2026. Full story and photos on /access-control-san-antonio/. No client
+           name or address, and nothing here says the door was opening on the new reader yet. -->
+      <div class="border-t border-smoke/60 mt-16 pt-16 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div>
+          <p class="overline mb-3">Doors, Too</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">UniFi Access Control on a San Antonio Office Door</h2>
+          <p class="text-body-lg text-stone leading-relaxed mb-5">
+            This office had an old keypad on a glass door. We took it off, ran new cable over the ceiling and put a Ubiquiti reader in its place. The magnetic lock stayed. If you already have UniFi cameras, the door can work with them, so you can look up who came in and watch the clip.
+          </p>
+          <a href="/access-control-san-antonio/" class="text-gold text-body font-medium hover:text-warm-white transition-colors cursor-pointer">Access control, with photos from that job &rarr;</a>
+        </div>
+        <div class="aspect-[3/2] overflow-hidden rounded-lg">
+          <img src="/images/projects/access-control-door/kelly-old-keypad-new-ubiquiti-reader-san-antonio.jpg" alt="Kelly Zauber holding the old door keypad, with the new white Ubiquiti reader on the door frame behind him" class="w-full h-full object-cover" loading="lazy" width="1300" height="867" />
+        </div>
       </div>
     </div>
   </section>

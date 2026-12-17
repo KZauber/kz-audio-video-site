@@ -1,0 +1,266 @@
+---
+/**
+ * Door access control, San Antonio.
+ *
+ * Kelly, 2026-12-16: "We can add access control now too. Ubiquiti anyway. I can do other brands too but
+ * we have Ubiquiti proof." Homes and businesses (Kelly, 2026-12-14). Built around the San Antonio office
+ * door job of 2026-12-15, with Kelly's own photos and video frames.
+ *
+ * RULES FOR THIS PAGE
+ *  - Never name that client, show the address, or say the door was opening on the new reader.
+ *  - No KZ price until Kelly gives one.
+ *  - No Ubiquiti partner or certified claim. Ubiquiti facts come from ui.com and help.ui.com, read
+ *    2026-12-16: license-free, what unlocks a door, magnets release on power loss, synced credentials kept
+ *    on the hub, schedules, visitor passes, and unlock clips with UniFi Protect cameras.
+ *  - Exit rules differ by city and building. Say the city decides; never quote a code section here.
+ * FAQs are real Google "People also ask" questions, San Antonio, 2026-12-16 (kz/website/faq-source-log.md).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/sections/HeroSection.astro';
+import TrustBar from '../../components/sections/TrustBar.astro';
+import FAQAccordion from '../../components/sections/FAQAccordion.astro';
+import CTASection from '../../components/sections/CTASection.astro';
+import LowVoltageFirst from '../../components/sections/LowVoltageFirst.astro';
+
+const PAGE_URL = 'https://kzaudioandvideo.com/access-control-san-antonio/';
+const IMG = '/images/projects/access-control-door';
+
+const faqs = [
+  {
+    question: 'What is a door access control system?',
+    answer: 'It is an electronic lock with a guest list. A reader by the door checks a card, a code or a phone. A controller decides whether that person is allowed in right now, and if so it releases the lock. You can add or remove people without touching the door, give each person their own hours, and look back at who came in and when.',
+  },
+  {
+    question: 'What are the three main types of access control?',
+    answer: 'Discretionary, mandatory and role-based. The names describe who decides. With discretionary access, the owner gives it out one person at a time. Mandatory means the rules are set from the top and nobody can bend them, which is how secure government sites work. Role-based access follows the job, so every cleaner gets the same doors and the same hours. For a small office, role-based is usually the one to set up, because you make a few groups and drop each new person into one.',
+  },
+  {
+    question: 'What are the disadvantages of access control?',
+    answer: 'It needs power, and somebody has to keep the list current. A magnetic lock lets go when the power fails, so plan on a battery backup if the door has to stay locked. Cards get lost, though you can shut one off in the app, which you cannot do with a key. It also costs more than a lock and key, since there is cable to run and a controller to mount. If two people use one door, a good deadbolt may be all you need.',
+  },
+  {
+    question: 'What is the best door access control system for my home?',
+    answer: 'If you already have UniFi Wi-Fi or cameras, we would put in UniFi Access. It works with the gear you own, and Ubiquiti does not charge a license fee for it. Without UniFi in the house you would also need a UniFi console and a PoE switch, so it makes more sense when there are several doors or a gate. For one front door and nothing else, look at a smart lock first.',
+  },
+];
+
+const steps = [
+  {
+    src: `${IMG}/running-door-reader-cable-over-ceiling.jpg`,
+    alt: 'Kelly Zauber running new reader cable above a drop ceiling in a San Antonio office',
+    w: 404, h: 505,
+    caption: 'New cable over the ceiling, from the front door to the back room.',
+  },
+  {
+    src: `${IMG}/cutting-door-frame-for-new-reader.jpg`,
+    alt: 'Drill with a hole saw cutting a larger opening in the metal frame of a glass office door',
+    w: 670, h: 838,
+    caption: 'The new reader needed a bigger hole than the keypad did, so we cut the metal frame.',
+  },
+  {
+    src: `${IMG}/ubiquiti-access-reader-glass-door-san-antonio.jpg`,
+    alt: 'White Ubiquiti access reader mounted on the narrow metal frame beside a glass door in San Antonio',
+    w: 459, h: 574,
+    caption: 'The Ubiquiti reader on the frame. There isn\'t much metal to work with on a glass door.',
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Access Control Installation",
+  "serviceType": "Door access control installation",
+  "url": PAGE_URL,
+  "description": "Door access control installation in San Antonio TX for offices and homes: Ubiquiti UniFi Access readers and controllers, magnetic locks and electric strikes, exit buttons and the cable behind them.",
+  "image": `https://kzaudioandvideo.com${IMG}/ubiquiti-access-reader-glass-door-san-antonio.jpg`,
+  "provider": { "@type": "HomeAndConstructionBusiness", "@id": "https://kzaudioandvideo.com/#business", "name": "KZ Audio & Video" },
+  "areaServed": ["San Antonio", "Stone Oak", "Alamo Heights", "Helotes", "Boerne", "Bulverde", "Fair Oaks Ranch", "New Braunfels", "Canyon Lake"].map((name) => ({ "@type": "City", "name": `${name}, TX` })),
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    "name": question,
+    "acceptedAnswer": { "@type": "Answer", "text": answer },
+  })),
+};
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kzaudioandvideo.com" },
+    { "@type": "ListItem", "position": 2, "name": "Access Control San Antonio" },
+  ],
+};
+---
+
+<BaseLayout
+  title="Access Control San Antonio | UniFi Door Systems | KZ"
+  description="Access control in San Antonio for offices and homes. Ubiquiti UniFi door readers, magnetic locks and cameras, installed by a licensed crew. (210) 981-4098."
+  schema={[schema, faqSchema, breadcrumb]}
+>
+
+  <HeroSection
+    overline="Door Access · Ubiquiti UniFi"
+    heading="Access Control Installation in San Antonio"
+    subhead="Open the door with a card, a code or your phone, and know who came in. When somebody leaves, shut off their access from the app and keep the same lock."
+    ctaLabel="Call or Text (210) 981-4098"
+    ctaHref="tel:2109814098"
+    secondaryCta="See a door we did"
+    secondaryHref="#office-door"
+    imageSrc={`${IMG}/magnetic-lock-glass-door-san-antonio-hero.jpg`}
+    imageAlt="Magnetic lock and motion sensor above a glass office door in San Antonio"
+    imagePosition="object-[60%_40%] md:object-center"
+    minHeight="min-h-[68vh] md:min-h-[78vh]"
+    scrim={0.35}
+    mobileSize="text-[2.125rem] sm:text-[2.5rem] mb-3"
+  />
+
+  <TrustBar />
+
+  <!-- Self-contained answer, 134 to 167 words, written to be quoted -->
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">The Short Answer</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">Who Installs Access Control in San Antonio?</h2>
+      <p class="text-body-lg text-stone max-w-3xl leading-relaxed mb-6">
+        KZ Audio & Video installs door access control in San Antonio and the Hill Country, for offices and for homes. We put in Ubiquiti UniFi Access, and we can work with other brands. Access control replaces the key with something you can turn off. Each person gets a card, a code or their own phone, and when somebody leaves you take them off the list instead of changing the locks. A small reader by the door checks who's there. A controller in the back room releases the lock. Ubiquiti calls UniFi Access license-free, so you aren't paying for software by the door. If you have UniFi Protect cameras, the two work together, and you can pull up the clip from each time the door was opened. KZ is licensed by the Texas Private Security Board (B-15669). Our own crew runs the wire, mounts the hardware and sets up the app.
+      </p>
+      <div class="flex flex-wrap gap-x-8 gap-y-3">
+        <a href="/unifi-installer-san-antonio/" class="btn-text text-sm cursor-pointer">UniFi Wi-Fi and networks &rarr;</a>
+        <a href="/security-camera-installation-san-antonio/" class="btn-text text-sm cursor-pointer">Security cameras &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The job: Kelly's photos and video frames, San Antonio, December 15, 2026 -->
+  <section id="office-door" class="section bg-charcoal scroll-mt-24">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-16 items-center">
+        <figure>
+          <div class="aspect-[3/2] overflow-hidden rounded-lg">
+            <img src={`${IMG}/kelly-old-keypad-new-ubiquiti-reader-san-antonio.jpg`} alt="Kelly Zauber of KZ Audio & Video holding the old door keypad, with the new white Ubiquiti reader on the door frame behind him" class="w-full h-full object-cover" loading="lazy" width="1300" height="867" />
+          </div>
+          <figcaption class="text-body-sm text-stone leading-relaxed mt-3">Kelly with the old keypad. The white reader behind him is the new one.</figcaption>
+        </figure>
+        <div>
+          <p class="overline mb-3">San Antonio, December 2026</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">UniFi Access on a Glass Office Door</h2>
+          <p class="text-body-lg text-stone leading-relaxed mb-5">
+            This office already had a magnet holding the front door and an old keypad on the frame. They wanted Ubiquiti.
+          </p>
+          <p class="text-body text-stone leading-relaxed">
+            The magnet stayed. So did the exit button on the wall. We took the keypad off, ran new cable up over the ceiling to the back room, and mounted a Ubiquiti reader in the keypad's place. If your lock works and only the keypad is old, ask about doing it this way before you pay for a whole new door system.
+          </p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-14">
+        {steps.map(({ src, alt, w, h, caption }) => (
+          <figure>
+            <div class="aspect-[4/5] overflow-hidden rounded-lg">
+              <img src={src} alt={alt} class="w-full h-full object-cover" loading="lazy" width={w} height={h} />
+            </div>
+            <figcaption class="text-body-sm text-stone leading-relaxed mt-3">{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Lock choice and the way out -->
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">The Lock</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">Magnetic Lock or Electric Strike?</h2>
+      <p class="text-body-lg text-stone max-w-3xl leading-relaxed mb-12">
+        Your door mostly decides this one. The question to ask is what happens when the power goes out.
+      </p>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+        <div>
+          <div class="aspect-[3/2] overflow-hidden rounded-lg mb-6">
+            <img src={`${IMG}/magnetic-lock-steel-plate-door-open.jpg`} alt="Open glass door showing the magnetic lock on the frame and the steel plate it grabs on the door" class="w-full h-full object-cover" loading="lazy" width="1400" height="934" />
+          </div>
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-3">Magnetic lock</h3>
+          <p class="text-body text-stone leading-relaxed">
+            A magnet on the frame grabs a steel plate on the door. It's the usual pick for a glass storefront door, where there's no room in the frame for much else. Ubiquiti's version for glass doors holds 600 pounds. It only holds while it has power, so in an outage the door is unlocked unless there's a battery behind it.
+          </p>
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mt-8 mb-3">Electric strike</h3>
+          <p class="text-body text-stone leading-relaxed">
+            This replaces the metal plate your latch clicks into. You can get one that stays locked when the power drops or one that opens, which is why it suits a wood or metal door with a regular handle.
+          </p>
+        </div>
+        <div>
+          <div class="aspect-[3/2] overflow-hidden rounded-lg mb-6">
+            <img src={`${IMG}/push-to-exit-button-access-control.jpg`} alt="Green push to exit button on the wall beside an access controlled door" class="w-full h-full object-cover" style="object-position:50% 62%;" loading="lazy" width="900" height="1125" />
+          </div>
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-3">Getting back out</h3>
+          <p class="text-body text-stone leading-relaxed">
+            Nobody inside should ever need a card to leave. The office door above has two ways out, a motion sensor over the door and this green button on the wall. Fire and building codes cover this, and your city has the final say, so plan the exit at the same time as the lock.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we ask before quoting -->
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <p class="overline mb-3">Before You Get a Quote</p>
+      <h2 class="font-display text-h2 text-warm-white mb-12">What Changes the Job</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-10 max-w-5xl">
+        <div>
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-3">Where the cable has to go</h3>
+          <p class="text-body text-stone leading-relaxed">
+            Every reader needs a wire back to its controller. Over a drop ceiling that's a straight run, but through a finished wall or a brick column it can be most of the job.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-3">What's already on the door</h3>
+          <p class="text-body text-stone leading-relaxed">
+            A good magnet or strike can often stay. Ubiquiti also makes a retrofit hub that reuses the old wiring and works with some existing readers. Send us a photo of the door from both sides and we can usually tell.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-3">What happens when the internet goes down</h3>
+          <p class="text-body text-stone leading-relaxed">
+            With UniFi Access the door keeps working, because the people you've already added are stored on the controller in the building.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-3">Who needs in, and when</h3>
+          <p class="text-body text-stone leading-relaxed">
+            You can set hours. The cleaners get Tuesday night and nothing else, and at a house a weekend guest can have a code for the casita that stops working on Sunday.
+          </p>
+        </div>
+      </div>
+      <p class="text-body-sm text-stone mt-12">Ubiquiti, UniFi, UniFi Access and UniFi Protect are trademarks of Ubiquiti Inc. KZ Audio & Video is an independent installer.</p>
+    </div>
+  </section>
+
+  <LowVoltageFirst
+    heading="Cable First, Then the Reader"
+    rough="A cable to each door and gate that will ever need a reader, back to the rack, while the frames and walls are still open."
+    installs="We mount the readers, locks and exit buttons, add your people in the app, and test every door from both sides."
+    existing="In a finished building we run the cable first, over the ceiling or through the attic and walls, and then mount the hardware."
+  />
+
+  <FAQAccordion
+    heading="Access Control: Questions People Ask"
+    faqs={faqs}
+  />
+
+  <CTASection
+    heading="Tell Us About Your Door"
+    body="Text a photo of it, inside and out, to (210) 981-4098. Or book a walkthrough and we'll look at it with you, then write the quote."
+    ctaLabel="Book a Free Walkthrough"
+    ctaHref="/contact-kz-audio-video-san-antonio-tx/"
+    secondaryLabel="Call (210) 981-4098"
+    secondaryHref="tel:2109814098"
+    bgImage={`${IMG}/magnetic-lock-glass-door-san-antonio-hero.jpg`}
+    bgPosition="object-center"
+  />
+
+</BaseLayout>

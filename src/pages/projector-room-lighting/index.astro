@@ -1,48 +1,50 @@
 ---
 import AnswerLayout from "../../layouts/AnswerLayout.astro";
 
-const quickAnswer = `A projector room does not need to be completely dark, but it does need controlled light. The rule: ambient light should not exceed 1/10th of the projector's brightness. A 2,000 ANSI lumen projector tolerates up to 200 lux of ambient light, a dimly lit room with no direct light on the screen. A 3,500–5,000 lumen laser projector can handle moderate room lighting. Full daylight from unshaded windows (10,000–100,000 lux outdoors) overpowers any projector on a standard screen. With a high-gain Ambient Light Rejection (ALR) screen and a 3,500+ lumen laser projector, you can watch in a room with normal daytime indoor lighting (200–500 lux) with acceptable image quality. For the best image quality: seal the room from direct sunlight, use dimmable bias lighting behind the screen (6,500K), and keep ambient light below 50 lux. A good ALR screen combined with a bright laser projector handles the rest.`;
+const quickAnswer = `No, a projector room doesn't have to be completely dark, but a darker room always gives you a better picture. A projector can't project black. The darkest part of a movie only gets as dark as the screen looks with the projector off, so any light in the room lifts it. ProjectorCentral measured this on a plain white screen. Contrast was 86 to 1 in the dark, 39 to 1 with the overhead lights on, and 20 to 1 with sun coming in from the side. With a lamp on you'll still see the picture. It just goes flat. For movies, cover the windows and put the lights on a dimmer. If it's a game room and people want some light, use a brighter projector, a screen made to reject room light, and fixtures that don't point at the screen. If the sun hits the screen itself, put a TV on that wall instead.`;
 
 const fullAnswer = `<h2>The Light Math</h2>
-<p>Projector image quality is determined by the contrast ratio between the projected image and the competing ambient light. A 2,000 lumen projector creates approximately 12–15 foot-lamberts (ft-L) of brightness on a 120\" screen with a 1.0 gain screen. Standard indoor ambient lighting adds 20–50 lux of reflected light to the screen. At 50 lux, a 15 ft-L image has a contrast ratio of approximately 60:1, watchable for casual viewing, but not cinematic. In darkness, the same projector produces 1,000:1+ contrast from its own native contrast ratio.</p>
-
-<h2>How Much Light Each Scenario Produces</h2>
+<p>Picture brightness on a screen is measured in foot-lamberts. Take the projector's lumens, divide by the square feet of screen, then multiply by the screen's gain. Around 16 is the usual target for a dark room, and closer to 30 looks better. With the lights on you want 50 to 60 or more.</p>
+<p>This is how many lumens it takes on a plain screen with a gain of 1.0.</p>
 <table>
-  <tr><th>Situation</th><th>Approximate Lux</th><th>Projector Tolerance</th></tr>
-  <tr><td>Complete darkness</td><td>0–1 lux</td><td>All projectors, maximum quality</td></tr>
-  <tr><td>Candlelight / very dim</td><td>10–30 lux</td><td>All projectors, very good quality</td></tr>
-  <tr><td>Dim ambient (low lamps)</td><td>50–100 lux</td><td>1,500+ lumen, good quality</td></tr>
-  <tr><td>Normal interior lighting</td><td>200–500 lux</td><td>3,500+ lumen + ALR screen, acceptable</td></tr>
-  <tr><td>Brightly lit room</td><td>500–2,000 lux</td><td>5,000+ lumen + high-gain ALR screen</td></tr>
-  <tr><td>Window with diffuse daylight</td><td>1,000–5,000 lux</td><td>Not recommended for any projector</td></tr>
-  <tr><td>Direct sunlight on screen</td><td>50,000+ lux</td><td>No projector, use a TV</td></tr>
+  <tr><th>Screen</th><th>Dark (16)</th><th>Dark, brighter (30)</th><th>Lights on (60)</th></tr>
+  <tr><td>100"</td><td>475</td><td>890</td><td>1,780</td></tr>
+  <tr><td>120"</td><td>680</td><td>1,280</td><td>2,560</td></tr>
+  <tr><td>150"</td><td>1,070</td><td>2,000</td><td>4,000</td></tr>
 </table>
+<p>Those are lumens that reach the screen. The number on the box comes from the projector's brightest mode, and the mode you'd want for a movie is dimmer than that, so buy with room to spare. Look at the jump from 120 inches to 150, too. That's over half again as much light.</p>
+
+<h2>How Much Light a Projector Room Can Take</h2>
+<table>
+  <tr><th>Room</th><th>Measured contrast</th><th>What you'll see</th></tr>
+  <tr><td>Dark</td><td>86 to 1</td><td>The best picture that projector can make</td></tr>
+  <tr><td>Overhead lights on</td><td>39 to 1</td><td>Fine for a ballgame. Dark scenes lose their detail</td></tr>
+  <tr><td>Sun from a side window</td><td>20 to 1</td><td>Washed out</td></tr>
+  <tr><td>Sun on the screen</td><td>Not tested</td><td>Use a TV here</td></tr>
+</table>
+<p>The contrast numbers are from ProjectorCentral's 2015 test on a plain white screen. Your projector will land somewhere else, but the drop will look familiar.</p>
 
 <h2>ALR Screens: How They Change the Equation</h2>
-<p>An Ambient Light Rejection screen uses a specialized micro-structure on the surface to preferentially reflect light coming from the projector (usually in front and above) while rejecting light coming from the sides and ceiling (ambient sources). The best ALR screens reject 85–90% of ambient light while maintaining 80% of the projected image brightness.</p>
-<p>Practical result: a 2,500 lumen projector with a 0.8 gain ALR screen performs like a 4,000+ lumen projector on a standard screen in ambient light conditions. ALR screens are the single most effective upgrade for projectors used in rooms with any ambient light.</p>
-<p><strong>Top ALR screen brands:</strong> Elite Screens, Stewart Filmscreen, Grandview, Screen Innovations. Prices range from $400 for a basic fixed ALR to $4,000+ for large-format motorized ALR.</p>
+<p>ALR means ambient light rejecting. The surface sends the projector's light back to your seat and turns away light coming from other directions, which works well when the room light is up in the ceiling or off to the side. Put a lamp next to the projector, though, and the screen can't tell the two apart.</p>
+<p>They have downsides. Some sparkle a little, some show a brighter band across the middle, and the picture can fade faster as you move off to the side. In a media room with some light in it, that's usually worth it. In a room you can black out, you don't need one.</p>
 
 <h2>Bias Lighting: The Right Way to Manage Dark Room Light</h2>
-<p>Bias lighting, strips of LED lights placed behind the screen, are not ambient light. They reduce eye strain in a dark room and improve perceived contrast by giving the eye a reference point. The correct spec is 6,500K (neutral white, matching D65 cinema standard) at low intensity (approximately 10% of screen brightness). Do not use RGB or warm-colored bias lighting, it shifts your color perception and makes calibrated image colors look wrong.</p>
+<p>Bias lighting is a soft glow behind the screen, and it can make a long movie easier on your eyes. Keep it dim. Keep it white too, close to 6,500K, because that's the white movies and TV shows are made to. Colored strips are fun for a party, but they tint how you see the picture.</p>
 
 <h2>The Ideal Dedicated Theater Lighting Setup</h2>
-<ol>
-  <li><strong>Zero windows</strong>, or blackout shades rated at 100% light block (not just "room darkening")</li>
-  <li><strong>Dimmable overhead lighting</strong>, independent circuit, dimmed to 0% during viewing</li>
-  <li><strong>Step lighting on the floor</strong> for safety when moving in darkness, motion activated or tied to the dimmer</li>
-  <li><strong>Bias lighting</strong> at 6,500K, low intensity, behind the screen</li>
-  <li><strong>Matte black ceiling and dark walls</strong>, reduces stray light reflection from the projected image onto the ceiling and back onto the screen (secondary reflections)</li>
-</ol>`;
+<p>Start with the windows, since nothing else you do will make up for them. Get true blackout shades, and cover the edges too, because that's where the light sneaks in.</p>
+<p>Next, put the overhead lights on a dimmer and keep any fixture near the screen on its own switch. Low step lights are worth adding so nobody trips on the way to the popcorn.</p>
+<p>Then look up. The picture lights the whole room, and a white ceiling throws that light right back at the screen, so use a dark, flat paint up there and on the walls closest to the screen.</p>
+<p>If your room can't go dark, read <a href="/projector-vs-tv-home-theater/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">projector vs TV for a home theater</a> before you buy anything.</p>`;
 
-const proTip = `Paint the wall behind and surrounding the screen flat black or dark charcoal before installing any projector screen. Light from the projected image bounces off the walls surrounding the screen and reflects back, washing out the image in the area near the screen edges. Black walls around the screen create a visual frame that makes the image appear to have higher contrast and cleaner edges, a genuine perceptual improvement for zero additional hardware cost.`;
+const proTip = `Paint before you spend more on the projector. White walls and a white ceiling next to the screen act like extra lights, because they catch the picture and bounce it back. A brighter projector only lights them up more. Go dark and flat on the screen wall first, then the ceiling in front of it.`;
 
-const kzAngle = `Dedicated theaters in Hill Country custom homes almost always have dark ceilings and wall treatments as part of the build spec. For finished homes being retrofitted with a theater, the most common oversight is white or off-white walls adjacent to the screen. We treat the surrounding wall as part of the optical system and include paint or acoustic panel specification in every dedicated theater project. The room is part of the display, not just the housing for it.`;
+const kzAngle = `In new theaters around Boerne and the Hill Country, the dark ceiling is usually in the plans already. Finished rooms are where it gets missed, when somebody turns a game room into a theater and buys a nice projector and the walls are still white. When we do a theater, paint and wall treatment come up before the screen gets ordered.`;
 ---
 
 <AnswerLayout
   title="Does a Projector Room Need to Be Dark? | KZ Audio & Video"
-  description="Projector rooms don't need total darkness, but they do need controlled light. Standard rooms want an ALR screen and a 3,500+ lumen projector. KZ Audio & Video."
+  description="No, but darker is always better. See how much room light a projector can take, how many lumens your screen needs, and when an ALR screen helps. KZ Audio & Video."
   h1="Does a Projector Room Need to Be Completely Dark?"
   quickAnswer={quickAnswer}
   fullAnswer={fullAnswer}
