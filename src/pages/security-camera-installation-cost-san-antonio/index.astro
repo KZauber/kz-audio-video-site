@@ -1,30 +1,96 @@
-﻿---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import HeroSection from "../../components/sections/HeroSection.astro";
-import TrustBar from "../../components/sections/TrustBar.astro";
-import CTASection from "../../components/sections/CTASection.astro";
-import CameraPrices from "../../components/sections/CameraPrices.astro";
+---
+/**
+ * Security camera installation cost, San Antonio.
+ *
+ * Rebuilt 2026-12-15, the same way as the camera page. Kelly: "no fluff or bullshit on our pages. Just banger
+ * advice." The old version said most things three times and led with a home theater photo labeled as a camera
+ * install. Before and after: SocialMedia repo, kz/logs/KZ-Camera-Page-Rebuild-2026-12-15.md.
+ *
+ * RULES: every price names KZ. Wired first, never set against WiFi cameras (Kelly, 2026-12-08). "No monthly fee" is
+ * said about wired systems only. No per-cable prices and no builder prices (Kelly, 2026-11-05). The calculator
+ * figures come from the same workings as src/data/camera-prices.ts; change them together.
+ *
+ * WHERE THE NUMBERS COME FROM
+ *  - Ranges, $275, $1,900, $335 and the $750 to $2,000 recorder: KZ's real quotes (camera-prices.ts header).
+ *  - Eight to nine cameras: $4,620 to $5,960 with cable already there, the calculator's own two figures. $1,340.
+ *  - Days of video: 8 megabits a second is 86.4 GB a day per camera. 4TB over four is 11.6 days, 10TB over nine is 12.9.
+ *  - 25 feet: IEC 62676-4, 250 pixels per meter; published 2.8mm 4K specs list 7.5 to 9.1 m.
+ *  - License: Texas Occupations Code 1702.002, 1702.105 and 1702.328, read 2026-12-15.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/sections/HeroSection.astro';
+import TrustBar from '../../components/sections/TrustBar.astro';
+import FAQAccordion from '../../components/sections/FAQAccordion.astro';
+import CTASection from '../../components/sections/CTASection.astro';
+import CameraPrices from '../../components/sections/CameraPrices.astro';
+
+const PAGE_URL = 'https://kzaudioandvideo.com/security-camera-installation-cost-san-antonio/';
+const CAMERA_URL = '/security-camera-installation-san-antonio/';
+const link = 'text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer';
+
+const ANSWER = 'At KZ Audio & Video, security camera installation in San Antonio costs $2,200 to $12,300 for a wired 4K system of three to sixteen cameras. Figure $600 to $900 per camera at KZ. That counts the camera, the cable, the mounting, the app on your phone and a share of the recorder. The low end is a house with good cable already in the walls. The high end is a finished house where every cable is new. You pay once, because a wired KZ system has no monthly fee. Where a cable cannot reach, a Ring camera with a solar panel runs about $335 at KZ, and saving its video takes a Ring plan. Prices are before sales tax on materials. We walk the property first, then put your price in writing. Call or text (210) 981-4098.';
+
+const tips = [
+  { t: 'Keep the cable you have', d: 'Cable is a big piece of the price. At KZ, five to eight cameras run $3,300 to $4,600 on good network cable that is already in the walls, and $4,300 to $6,200 when every cable is new. If old cameras are coming down, have the cable checked before anyone quotes you new runs.' },
+  { t: 'Building? Wire it before drywall', d: 'Run a network cable to every spot you might want a camera, even if the cameras come later. The same cable costs more once the walls are closed.', href: '/new-construction-prewire-guide/', l: 'Every wire to run before drywall' },
+  { t: 'Watch the ninth camera', d: 'Eight cameras fill an eight-camera recorder. The ninth needs a bigger one, so going from eight to nine adds about $1,300 at KZ, before any new cable. Going from seven to eight adds about $440. If eight covers the house, stop at eight.' },
+  { t: 'Pay for low light only where it is dark', d: 'A low-light camera adds $275 at KZ. Put it on the side of the house with no porch light and no street light. Standard 4K is plenty where a light stays on all night.' },
+  { t: 'Save the zoom camera for the gate', d: 'A dual-lens zoom camera is $1,900 at KZ, plus cable and install. Past about 25 feet, a standard 4K camera shows you that somebody is there, not who it is. That is the spot for a zoom camera. Close to the house, skip it.' },
+  { t: 'Buy days, not terabytes', d: 'A KZ recorder is $750 to $2,000, once. The price follows how many cameras it takes and how many days it keeps. Recording nonstop, 4TB holds four 4K cameras for about 11 days, and 10TB holds nine for about 12.' },
+];
+
+const checks = [
+  { t: 'How many new cables', d: 'Two quotes for the same eight cameras can sit more than $1,000 apart on this line alone. Make sure both count the same runs.' },
+  { t: 'The size of the drive', d: 'In terabytes, with the number of days it keeps. If it only keeps a week, the video you need can be gone before you are home from vacation.' },
+  { t: 'What each camera is', d: '4K or less, standard lens or zoom, and whether it sees in low light.' },
+  { t: 'What you pay in month two', d: 'If there is a monthly fee, multiply it by 60. That is five years, on top of the install.' },
+  { t: 'Who finishes the job', d: 'Old cameras down, holes sealed, app working on every phone in the house before they leave.' },
+  { t: 'The Texas license number', d: 'It should be on the quote. KZ\'s is', keep: 'B-15669.' },
+];
+
+// All three are Google "People also ask" questions, word for word, San Antonio, 2026-12-15.
+const faqs = [
+  {
+    question: 'What is the average labor cost to install security cameras?',
+    answer: 'KZ Audio & Video prices the job installed, so the labor is already inside the $600 to $900 per wired camera. The path is what adds labor: brick, a second story, a tight attic, or a run out to a gate or a shop. If one quote splits out the labor and another does not, compare the installed totals.',
+  },
+  {
+    question: 'Can I install security cameras myself?',
+    answer: 'Yes. Texas does not ask for a license to put cameras on your own property. One or two WiFi cameras near an outlet is a fair project to do yourself. A wired system is mostly cable work, through the attic and down the walls to a recorder, and that is the part to hire out.',
+  },
+  {
+    question: 'Do I hire a handyman to install my security cameras?',
+    answer: 'Only one with a license, if the cameras record. Texas counts a camera system that records as an alarm system (Occupations Code 1702.002), so anyone you pay to install one needs a license from the Texas Private Security Board. Ask for the number and look it up before the work starts.',
+  },
+];
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Security Camera Installation Cost: San Antonio TX",
-  "provider": {
-    "@type": "LocalBusiness",
-    "name": "KZ Audio & Video",
-    "url": "https://kzaudioandvideo.com",
-    "telephone": "+12109814098",
-  },
-  "areaServed": ["San Antonio", "Boerne", "Canyon Lake", "Helotes", "Bulverde", "Stone Oak", "New Braunfels", "Schertz", "Seguin"],
-  "description": "What security camera installation costs in San Antonio TX. Real price ranges by camera count, wired vs wireless guidance, an instant estimate calculator, and answers to common cost questions.",
-  "url": "https://kzaudioandvideo.com/security-camera-installation-cost-san-antonio/",
+  "serviceType": "Security camera installation",
+  "url": PAGE_URL,
+  "description": "What security camera installation costs at KZ Audio & Video in San Antonio TX: wired 4K systems by camera count, WiFi cameras, three real job totals and a price calculator.",
+  "provider": { "@type": "HomeAndConstructionBusiness", "@id": "https://kzaudioandvideo.com/#business", "name": "KZ Audio & Video" },
+  "areaServed": ["San Antonio", "Stone Oak", "Boerne", "Bulverde", "Helotes", "Canyon Lake", "New Braunfels", "Schertz", "Seguin"].map((name) => ({ "@type": "City", "name": `${name}, TX` })),
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "USD",
     "lowPrice": "700",
     "highPrice": "13100",
     "offerCount": "4",
-  },
+    "url": PAGE_URL
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{ question: 'How much does security camera installation cost in San Antonio?', answer: ANSWER }, ...faqs].map(({ question, answer }) => ({
+    "@type": "Question",
+    "name": question,
+    "acceptedAnswer": { "@type": "Answer", "text": answer }
+  }))
 };
 
 const breadcrumb = {
@@ -32,61 +98,8 @@ const breadcrumb = {
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kzaudioandvideo.com" },
-    { "@type": "ListItem", "position": 2, "name": "Security Camera Installation Cost San Antonio" },
-  ],
-};
-
-const costFaqs = [
-  {
-    question: "How much does security camera installation cost in San Antonio?",
-    answer:
-      "At KZ Audio & Video, a wired security camera system in San Antonio typically costs $2,200 to $12,300 installed, depending on how many cameras you need and how the cable gets there. Three to four wired 4K cameras with a recorder run $2,200 to $3,700. Five to eight run $3,300 to $6,200. Nine to sixteen run $6,000 to $12,300. Wired is best, and it is what we install whenever there is a way to run the cable. If there is truly no way to wire a spot, a WiFi camera runs about $335 with a solar panel. A sharper low-light camera adds $275 each, and a dual-lens zoom camera is $1,900 each plus cable and install. Prices are before sales tax on materials. KZ Audio & Video designs coverage around your property's actual entry points and gives a written quote after a free assessment. Call or text (210) 981-4098.",
-  },
-  {
-    question: "How much does security camera installation cost per camera?",
-    answer:
-      "A wired security camera installed by KZ Audio & Video in San Antonio runs about $600 to $900 per camera, counting the camera, cable, mounting, setup and its share of the recorder. Per-camera cost drops a little as you add cameras, because the recorder and setup are shared across the system. A WiFi camera runs about $335, but it depends on Wi-Fi signal and a battery or outlet, so we only use one where there is truly no way to wire. Sharper low-light cameras add $275 each, and dual-lens zoom cameras are $1,900 each plus cable and install. We size the system to cover your real vulnerable points rather than just hitting a camera count.",
-  },
-  {
-    question: "Wired vs wireless security cameras, what is the cost difference?",
-    answer:
-      "Wired is best, and it is what we install whenever there is a way to run the cable. One cable carries both power and video, so the camera records continuously and does not depend on Wi-Fi or batteries. At KZ Audio & Video, a wired system runs about $600 to $900 per camera. A WiFi camera runs about $335 with a solar panel, with no recorder or cable to pay for, but it depends on Wi-Fi signal, and saving video on Ring takes a paid plan. If there is truly no way to wire a spot, we put a WiFi camera there and test the signal first.",
-  },
-  {
-    question: "Do I need an NVR, and how much does cloud vs local recording cost?",
-    answer:
-      "You need somewhere to store footage, and there are two paths. Local recording uses an NVR (network video recorder): a one-time cost of about $750 to $2,000 at KZ Audio & Video, depending on how many cameras it handles and how many days of footage you want to keep, with no monthly fee, and your video stays on-site and private. Cloud recording has little or no upfront hardware cost but charges a monthly subscription per camera, which adds up over time. For most homeowners we recommend a local NVR: you own it, there is no ongoing bill, and 24/7 recording with weeks of history is straightforward. Cloud makes sense for a couple of cameras or where running to an NVR is impractical. Some systems do both, local recording plus optional cloud backup of key clips. We size storage to the days of history you actually want.",
-  },
-  {
-    question: "How many security cameras do I need for my home?",
-    answer:
-      "Most San Antonio homes are well covered by four to eight cameras, but the right number depends on your property, not a formula. We start with the vulnerable points: every exterior door, the driveway and garage, the back yard and any gate, and a wide view of the front approach. A typical single-story home on a standard lot is covered well by four to six cameras. A two-story home, a corner lot, or a property with a pool, casita, or shop needs more to eliminate blind spots. The goal is coverage of entry points and approaches, not cameras for the sake of a number, a well-placed six-camera system beats a poorly-placed twelve-camera one. We walk the property, identify the gaps, and recommend the placement that actually protects it, then you decide the scope.",
-  },
-  {
-    question: "Is professional security camera installation worth it versus DIY?",
-    answer:
-      "For one or two simple wireless cameras, DIY is reasonable. For a real whole-property system, professional installation is worth it, and here is why: camera placement is the entire game, the wrong height or angle gives you useless footage of the top of someone's head or a glare-washed image, while correct placement captures faces and plates. We also run wiring cleanly and protected, configure the recorder and storage properly, set up reliable remote viewing and alerts, and make sure the system actually records when something happens rather than failing silently. The difference shows up the day you need the footage. A botched DIY system that records nothing useful is worse than no system at all. We design coverage that holds up as evidence and works reliably for years.",
-  },
-  {
-    question: "How much does it cost to cover a large lot or acreage in the Hill Country?",
-    answer:
-      "Covering a large lot or Hill Country acreage is quoted per job, because the added cost comes from distance and infrastructure: long cable runs to a gate, barn, casita, or shop; weatherproof and sometimes long-range cameras; network equipment to extend reliable connectivity across the property; and sometimes a separate recorder or links between buildings. Driveway and gate cameras, often with license-plate capture, are common on these properties. Acreage also means more entry points and approaches to cover than a city lot. The system is built to handle the distances and the elements while keeping everything on one app and recorder. For scale, KZ Audio & Video's nine-camera system on a Boerne home, with three dual-lens zoom cameras, came to $13,100, and poles, trenching and long runs are priced on top of the camera system. We walk the property, map the runs and coverage, and give you a written scope, every acreage job is different, so the quote is specific to your land.",
-  },
-  {
-    question: "Can security cameras integrate with my smart home, and what does it cost?",
-    answer:
-      "Yes. Security cameras can integrate with a home control system so your feeds appear on the same touchscreens and app as your AV, lighting, and shades, and so events can trigger actions, like a camera at the gate showing on the living room TV or lights turning on with motion at night. Adding this integration typically costs about $1,000 to $4,000 on top of the camera system, depending on the platform and how deep the integration goes. If you do not have an automation system, the cameras run perfectly well on their own dedicated app, integration is an enhancement, not a requirement. For clients building or already running home control, folding the cameras in is a natural, high-value addition. We will tell you whether it is worth it for your setup.",
-  },
-];
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": costFaqs.map((f) => ({
-    "@type": "Question",
-    "name": f.question,
-    "acceptedAnswer": { "@type": "Answer", "text": f.answer },
-  })),
+    { "@type": "ListItem", "position": 2, "name": "Security Camera Installation Cost San Antonio" }
+  ]
 };
 
 const calcGroups = [
@@ -105,20 +118,20 @@ const calcGroups = [
     options: [
       { t: "Finished home, new cable", per: 200, on: true },
       { t: "New build, before the walls close", per: 125 },
-      { t: "Cable already there", per: 0 },
+      { t: "Good cable already there", per: 0 },
     ],
   },
   {
     id: "quality",
-    label: "3. Camera quality?",
+    label: "3. Which cameras?",
     options: [
-      { t: "4K", per: 0, on: true },
-      { t: "Sharper low-light 8MP", per: 275 },
+      { t: "Standard 4K", per: 0, on: true },
+      { t: "Low-light 8MP", per: 275 },
     ],
   },
   {
     id: "zoom",
-    label: "4. Dual-lens zoom cameras, in place of standard ones?",
+    label: "4. Swap any for dual-lens zoom cameras?",
     options: [
       { t: "None", min: 0, max: 0, on: true },
       { t: "One", min: 1625, max: 1625 },
@@ -128,68 +141,62 @@ const calcGroups = [
   },
   {
     id: "integration",
-    label: "5. Smart home integration?",
+    label: "5. Show the cameras on your home control screens?",
     options: [
-      { t: "Standalone app", min: 0, max: 0, on: true },
-      { t: "Integrate (home control)", min: 1000, max: 4000 },
+      { t: "No, just the app", min: 0, max: 0, on: true },
+      { t: "Yes, add it", min: 1000, max: 4000 },
     ],
   },
 ];
 ---
 
 <BaseLayout
-  title="Security Camera Cost San Antonio TX | KZ Audio & Video"
-  description="What does security camera installation cost in San Antonio? Real price ranges by camera count, wired vs wireless, and an instant estimate. Call (210) 981-4098."
+  title="Security Camera Installation Cost San Antonio | KZ"
+  description="What security camera installation costs in San Antonio at KZ: $2,200 to $12,300 wired and installed. Real job totals, a calculator and what to check on a quote."
   schema={[schema, breadcrumb, faqSchema]}
 >
   <HeroSection
+    overline="Real KZ Camera Prices"
     heading="How Much Does Security Camera Installation Cost in San Antonio?"
-    subhead="Real prices by camera count, an instant estimate calculator, and straight answers on wired vs wireless, NVR vs cloud, and how many cameras you actually need."
-    imageSrc="/images/projects/monty-theater/home-theater-near-san-antonio-hero.jpg"
-    imageAlt="Professional security camera installation at a San Antonio TX home"
+    subhead="At KZ, a wired 4K system runs $2,200 to $12,300 installed. See what real jobs came to, price your own, and spend it in the right spots."
+    ctaLabel="Price Your System"
+    ctaHref="#calculator"
+    secondaryCta="Or call: (210) 981-4098"
+    secondaryHref="tel:2109814098"
+    imageSrc="/images/projects/unifi-cameras/unifi-camera-access-point-metal-building-corner.jpg"
+    imageAlt="Wired UniFi camera and outdoor WiFi access point on the corner of a metal building, installed by KZ Audio & Video"
+    imagePosition="object-[62%_31%]"
+    scrim={0.4}
     compact={true}
   />
 
   <TrustBar />
 
-  <section class="section bg-slate-surface">
+  <!-- Self-contained answer, written to be quoted. The same text is the first answer in the FAQPage schema. -->
+  <section id="camera-prices" class="section bg-slate-surface">
     <div class="container-main">
-      <p class="overline mb-3">San Antonio Security Camera Pricing</p>
-      <h2 class="font-display text-h2 text-warm-white mb-6">
-        Priced by Cameras, Coverage, and How You Record
-      </h2>
-      <p class="text-body-lg text-stone mb-4 max-w-3xl">
-        A camera system is priced by the number of cameras, whether they are wired or wireless, how you store footage, and the size of the property to cover. The real value is in placement, cameras in the right spots that capture usable footage when it matters.
-      </p>
-      <p class="text-body text-stone max-w-3xl">
-        We design camera coverage around your property's actual entry points across San Antonio and the Hill Country. Use the calculator for an instant ballpark, then read the honest cost answers below. When you want a real number, we walk the property, map the coverage, and hand you a written quote, free, no obligation.
-      </p>
-      <div class="mt-10">
-        <CameraPrices />
-      </div>
+      <h2 class="font-display text-h2 text-warm-white mb-6">Wired and WiFi Security Camera Prices at KZ</h2>
+      <p class="text-body-lg text-stone leading-relaxed max-w-3xl mb-12">{ANSWER}</p>
+      <CameraPrices />
+      <a href={CAMERA_URL} class="text-gold text-body font-medium hover:text-warm-white transition-colors cursor-pointer">Where each camera goes on your house &rarr;</a>
     </div>
   </section>
 
-  <section class="section bg-charcoal">
+  <section id="calculator" class="section bg-charcoal scroll-mt-20">
     <div class="container-main">
-      <p class="overline mb-3">Instant Estimate</p>
-      <h2 class="font-display text-h2 text-warm-white mb-4">
-        Build Your Security Camera Estimate
-      </h2>
-      <p class="text-body-lg text-stone mb-10 max-w-2xl">
-        Pick what fits your property. Your estimated range updates as you go, a ballpark for the San Antonio market. Your written quote comes after a free assessment.
-      </p>
+      <h2 class="font-display text-h2 text-warm-white mb-10">Price Your Own System</h2>
 
-      <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-8 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10 items-start">
         <div class="flex flex-col gap-7" id="calc-form">
           {calcGroups.map((group) => (
             <div class="calc-group" data-group={group.id}>
-              <h3 class="font-sans font-semibold text-body-lg text-warm-white mb-3">{group.label}</h3>
-              <div class="flex flex-wrap gap-2.5">
+              <h3 class="font-sans font-semibold text-body-lg text-warm-white mb-3" id={`calc-${group.id}`}>{group.label}</h3>
+              <div class="flex flex-wrap gap-2.5" role="group" aria-labelledby={`calc-${group.id}`}>
                 {group.options.map((opt) => (
                   <button
                     type="button"
                     class:list={["calc-opt", opt.on ? "is-active" : ""]}
+                    aria-pressed={opt.on ? "true" : "false"}
                     data-min={opt.min ?? 0}
                     data-max={opt.max ?? 0}
                     data-per={opt.per ?? 0}
@@ -205,60 +212,73 @@ const calcGroups = [
         </div>
 
         <div class="card p-7 lg:sticky lg:top-28">
-          <p class="overline mb-2">Your Estimated Range</p>
-          <p class="font-display text-h2 text-gold mb-1" id="calc-result">$2,760 to $3,650</p>
-          <p class="text-body-sm text-stone mb-6">Estimate from KZ's real camera jobs, before sales tax on materials. No way to wire a spot? A WiFi camera runs about $335. Poles, trenching and long runs are quoted per job.</p>
-          <a href="/contact-kz-audio-video-san-antonio-tx/" class="btn-primary gold-shimmer w-full text-center mb-3 cursor-pointer">
-            Get My Exact Quote
+          <p class="overline mb-2">Your Range at KZ</p>
+          <p class="font-display text-h2 text-gold mb-3" id="calc-result" aria-live="polite">$2,760 to $3,650</p>
+          <p class="text-body-sm text-stone leading-relaxed mb-6">Worked out from KZ's real camera quotes, before sales tax on materials. Poles, trenching and long runs are priced per job.</p>
+          <a href="/contact-kz-audio-video-san-antonio-tx/" class="btn-primary gold-shimmer w-full justify-center text-center cursor-pointer">
+            Get It in Writing
           </a>
-          <a href="tel:2109814098" class="btn-ghost w-full text-center cursor-pointer">
-            Call (210) 981-4098
-          </a>
-          <p class="text-body-sm text-stone mt-5 leading-relaxed">
-            We walk the property, map the coverage, and give you a written quote, at no charge.
-          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section bg-slate-surface">
+  <section id="spend-less" class="section bg-slate-surface">
     <div class="container-main">
-      <p class="overline mb-3">Cost Questions, Answered</p>
-      <h2 class="font-display text-h2 text-warm-white mb-12">
-        San Antonio Security Camera Cost: FAQ
-      </h2>
-
-      <div class="flex flex-col gap-10 max-w-3xl">
-        {costFaqs.map((f) => (
-          <article class="reveal">
-            <h2 class="font-sans font-semibold text-h3 text-warm-white mb-4">{f.question}</h2>
-            <p class="text-body text-stone leading-relaxed">{f.answer}</p>
-          </article>
+      <h2 class="font-display text-h2 text-warm-white mb-10">Six Ways to Get More for Your Camera Money</h2>
+      <dl class="border-t border-smoke">
+        {tips.map(({ t, d, href, l }) => (
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-3 py-8 border-b border-smoke">
+            <dt class="md:col-span-5 lg:col-span-4 font-display text-h3 text-warm-white">{t}</dt>
+            <dd class="md:col-span-7 lg:col-span-8 text-body text-stone leading-relaxed max-w-3xl">
+              {d}{href && <> <a href={href} class={link}>{l}</a>.</>}
+            </dd>
+          </div>
         ))}
-      </div>
+      </dl>
+    </div>
+  </section>
 
-      <div class="mt-12 flex flex-wrap gap-4">
-        <a href="/security-camera-installation-san-antonio/" class="inline-flex items-center gap-2 text-gold font-sans font-medium cursor-pointer hover:text-warm-white transition-colors">
-          See our security camera service
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="/home-automation-cost-san-antonio/" class="inline-flex items-center gap-2 text-gold font-sans font-medium cursor-pointer hover:text-warm-white transition-colors">
-          See home automation costs
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+  <!-- People compare quotes: Yelp thread "comparing multiple security camera installation quotes", shown by Google for
+       "security camera installation cost san antonio", 2026-12-15. -->
+  <section id="compare-quotes" class="section bg-charcoal">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-h2 text-warm-white mb-10">Comparing Camera Quotes? Check These Six Lines</h2>
+          <ol class="flex flex-col gap-7">
+            {checks.map(({ t, d, keep }, i) => (
+              <li class="grid grid-cols-[2.25rem_1fr] gap-4">
+                <span class="font-display font-bold text-gold text-h3 leading-none" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 class="font-sans font-semibold text-h4 text-warm-white mb-1">{t}</h3>
+                  <p class="text-body text-stone leading-relaxed">{d}{keep && <> <span class="whitespace-nowrap">{keep}</span></>}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <figure class="lg:col-span-5 flex flex-col gap-3">
+          <div class="aspect-[4/5] overflow-hidden rounded-card bg-graphite">
+            <img src="/images/projects/ring-solar/ring-camera-porch-beam-finished.jpg" alt="Ring camera mounted on the end of a timber porch beam by KZ Audio & Video" width="1170" height="2532" loading="lazy" decoding="async" class="w-full h-full object-cover object-[50%_18%]" />
+          </div>
+          <figcaption class="text-body-sm text-stone">No way to run a cable to this beam, so it got a Ring camera.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
+  <FAQAccordion heading="Camera Cost Questions, Answered" faqs={faqs} />
+
   <CTASection
-    heading="Get a Real Number for Your Property."
-    body="The calculator gives you a ballpark. A free assessment gives you the truth. We walk the property, find the blind spots, and put a written quote in your hands. No pressure, no obligation."
-    ctaLabel="Book a Free Assessment"
+    heading="Get Your Price in Writing"
+    body="We walk the property, count the cable runs, and give you a written quote."
+    ctaLabel="Book a Free Consultation"
     ctaHref="/contact-kz-audio-video-san-antonio-tx/"
     secondaryLabel="Call (210) 981-4098"
     secondaryHref="tel:2109814098"
-    bgImage="/images/projects/monty-theater/Home-Theater-Design-Build-Near-San-Antonio-Texas.jpeg.jpg"
+    bgImage="/images/projects/unifi-cameras/unifi-camera-u7-pro-outdoor-gable-window.jpg"
+    bgPosition="object-[50%_30%]"
   />
 
   <style>
@@ -267,11 +287,12 @@ const calcGroups = [
       background: rgba(255, 255, 255, 0.03);
       color: #C9CCD1;
       border-radius: 10px;
+      min-height: 44px;
       padding: 0.6rem 0.95rem;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
       line-height: 1.2;
     }
     .calc-opt:hover { border-color: rgba(201, 168, 76, 0.5); color: #F5F3EE; }
@@ -305,10 +326,13 @@ const calcGroups = [
         var opts = groups[g].querySelectorAll(".calc-opt");
         for (var o = 0; o < opts.length; o++) {
           opts[o].addEventListener("click", function () {
-            var parent = this.closest(".calc-group");
-            var siblings = parent.querySelectorAll(".calc-opt");
-            for (var s = 0; s < siblings.length; s++) siblings[s].classList.remove("is-active");
+            var siblings = this.closest(".calc-group").querySelectorAll(".calc-opt");
+            for (var s = 0; s < siblings.length; s++) {
+              siblings[s].classList.remove("is-active");
+              siblings[s].setAttribute("aria-pressed", "false");
+            }
             this.classList.add("is-active");
+            this.setAttribute("aria-pressed", "true");
             recalc();
           });
         }
