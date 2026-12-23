@@ -286,3 +286,10 @@
     display: none;
   }
 }
+
+/* The label class shares its name with Tailwind's own `overline` utility, which draws a
+   line along the top of the letters and straight through them when a label wraps.
+   Outside @layer, and !important, so it beats the utility in every bundle. */
+.overline {
+  text-decoration-line: none !important;
+}

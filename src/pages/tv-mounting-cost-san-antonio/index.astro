@@ -220,7 +220,7 @@ const calcGroups = [
 
         <div class="card p-7 lg:sticky lg:top-28">
           <p class="overline mb-2">Your Estimated Range</p>
-          <p class="font-display text-h2 text-gold mb-1" id="calc-result">$270 – $650</p>
+          <p class="font-display text-h2 text-gold mb-1" id="calc-result">$270 to $650</p>
           <p class="text-body-sm text-ash mb-6">Estimate for the San Antonio market. Final price depends on wall type, mount, and wire concealment.</p>
           <a href="/contact-kz-audio-video-san-antonio-tx/" class="btn-primary gold-shimmer w-full text-center mb-3 cursor-pointer">
             Get My Exact Quote
@@ -308,7 +308,7 @@ const calcGroups = [
           top += parseInt(active[i].getAttribute("data-max"), 10) || 0;
         }
         var out = document.getElementById("calc-result");
-        if (out) out.textContent = format(total) + " – " + format(top);
+        if (out) out.textContent = format(total) + " to " + format(top);
       }
       var groups = document.querySelectorAll(".calc-group");
       for (var g = 0; g < groups.length; g++) {

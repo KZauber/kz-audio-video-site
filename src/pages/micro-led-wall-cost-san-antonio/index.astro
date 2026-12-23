@@ -192,10 +192,10 @@ const calcGroups = [
           </thead>
           <tbody>
             {[
-              { system: "Micro LED Wall", size: '108"', price: "$14,000 – $19,000", for: "Media rooms, living rooms, tighter spaces" },
-              { system: "Micro LED Wall", size: '135"', price: "$21,000 – $30,000", for: "Bonus rooms, open living areas, mid-size theaters" },
-              { system: "Micro LED Wall", size: '162"', price: "$32,000 – $48,000", for: "Dedicated theaters, large media rooms" },
-              { system: "Modular Micro LED", size: '190"+', price: "$55,000 – $120,000+", for: "Large dedicated theaters, custom aspect ratios" },
+              { system: "Micro LED Wall", size: '108"', price: "$14,000 to $19,000", for: "Media rooms, living rooms, tighter spaces" },
+              { system: "Micro LED Wall", size: '135"', price: "$21,000 to $30,000", for: "Bonus rooms, open living areas, mid-size theaters" },
+              { system: "Micro LED Wall", size: '162"', price: "$32,000 to $48,000", for: "Dedicated theaters, large media rooms" },
+              { system: "Modular Micro LED", size: '190"+', price: "$55,000 to $120,000+", for: "Large dedicated theaters, custom aspect ratios" },
             ].map(({ system, size, price, for: forText }) => (
               <tr class="border-b border-white/5">
                 <td class="py-4 pr-8 text-body text-warm-white">{system}</td>
@@ -247,7 +247,7 @@ const calcGroups = [
         <!-- Result panel -->
         <div class="card p-7 lg:sticky lg:top-28">
           <p class="overline mb-2">Your Estimated Range</p>
-          <p class="font-display text-h2 text-gold mb-1" id="calc-result">$12,000 – $17,000</p>
+          <p class="font-display text-h2 text-gold mb-1" id="calc-result">$12,000 to $17,000</p>
           <p class="text-body-sm text-ash mb-6">Estimate for the San Antonio market. Final price depends on equipment, room conditions, and your specific setup.</p>
           <a href="/contact-kz-audio-video-san-antonio-tx/" class="btn-primary gold-shimmer w-full text-center mb-3 cursor-pointer">
             Get My Exact Quote
@@ -329,7 +329,7 @@ const calcGroups = [
           top += parseInt(active[i].getAttribute("data-max"), 10) || 0;
         }
         var out = document.getElementById("calc-result");
-        if (out) out.textContent = format(total) + " – " + format(top);
+        if (out) out.textContent = format(total) + " to " + format(top);
       }
       var groups = document.querySelectorAll(".calc-group");
       for (var g = 0; g < groups.length; g++) {

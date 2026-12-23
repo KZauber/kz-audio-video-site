@@ -323,7 +323,7 @@ const calcGroups = [
           top += parseInt(active[i].getAttribute("data-max"), 10) || 0;
         }
         var out = document.getElementById("calc-result");
-        if (out) out.textContent = format(total) + " – " + format(top);
+        if (out) out.textContent = format(total) + " to " + format(top);
       }
       var groups = document.querySelectorAll(".calc-group");
       for (var g = 0; g < groups.length; g++) {

@@ -23,7 +23,7 @@ interface Props {
   minHeight?: string;
   /** Even dark scrim (0 to 1), for bright photos the left vignette cannot carry. Stacks on the phone scrim */
   scrim?: number;
-  /** Phone-size class for the H1. Defaults to 'text-xl' (20px); the home page passes a display size */
+  /** Phone-size class for the H1. Defaults to a display size, one step smaller for long headings */
   mobileSize?: string;
   /** Desktop measure class for the H1, in ch of its own font. Defaults to 18ch */
   h1Measure?: string;
@@ -47,7 +47,9 @@ const {
   imagePushDown = 0,
   minHeight = 'min-h-[72vh] md:min-h-screen',
   scrim = 0,
-  mobileSize = 'text-xl',
+  mobileSize = Astro.props.heading.length > 52
+    ? 'text-[1.875rem] sm:text-[2.125rem]'
+    : 'text-[2.125rem] sm:text-[2.5rem]',
   h1Measure = 'md:max-w-[18ch]',
 } = Astro.props;
 ---
@@ -167,8 +169,8 @@ const {
     ]}>
 
       {overline && (
-        <p class="overline mb-4 md:mb-6 md:max-w-xl hero-enter-1 flex items-center gap-3" style="letter-spacing:0.18em; text-shadow:0 1px 12px rgba(0,0,0,0.8);">
-          <span class="block w-10 h-px opacity-70" style="background:linear-gradient(90deg,#C9A84C,transparent);"></span>
+        <p class="overline mb-4 md:mb-6 md:max-w-xl hero-enter-1 flex items-center gap-3" style="letter-spacing:0.18em; line-height:1.6; text-shadow:0 1px 12px rgba(0,0,0,0.8);">
+          <span class="block w-10 h-px opacity-70 shrink-0" style="background:linear-gradient(90deg,#C9A84C,transparent);"></span>
           {overline}
         </p>
       )}
@@ -178,7 +180,7 @@ const {
            on all but the very longest headings. -->
       <h1
         class:list={[
-          'font-display text-warm-white hero-enter-2 leading-[1.15] md:leading-[1.04] text-balance md:mb-6',
+          'font-display text-warm-white hero-enter-2 leading-[1.15] md:leading-[1.04] text-balance mb-3 md:mb-6',
           h1Measure,
           mobileSize,
           compact ? 'md:text-h1' : 'md:text-hero',
