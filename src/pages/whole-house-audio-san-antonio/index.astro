@@ -115,7 +115,7 @@ const musicRacks = [
               'In-ceiling and in-wall speakers (Klipsch, Polk, Niles, Dayton)',
               'Outdoor weatherproof speakers',
               'Wall keypads and volume controls',
-              'Amplifiers and distribution systems',
+              'Amplifiers and distribution systems, including Russound',
               'New construction pre-wire and trim-out',
               'Existing home retrofits',
             ].map((item) => (
@@ -150,6 +150,33 @@ const musicRacks = [
 
       <p class="text-body text-stone leading-relaxed mt-10 max-w-2xl">
         Music outside too? See <a href="/outdoor-audio-video-san-antonio/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">outdoor audio and video</a>. For the TV room or a theater, see <a href="/surround-sound-installation-san-antonio/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">surround sound installation</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Real question: AVS Forum, "Upgrade Niles system or replace?" (Google, San Antonio, 2026-12-23). Answer: Kelly, same day,
+       "Depends if the speakers are good and if the client wants to upgrade". -->
+  <section id="old-system" class="section bg-charcoal scroll-mt-24">
+    <div class="container-main">
+      <p class="overline mb-3">Already Have a System?</p>
+      <h2 class="font-display text-h2 text-warm-white mb-6">Old Niles or Russound System: Upgrade or Replace?</h2>
+      <p class="text-body-lg text-stone max-w-3xl leading-relaxed mb-12">
+        It depends on two things: whether your speakers are still good, and whether you want something newer or just want the music back.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { title: 'Good speakers, and you just want it working', desc: 'We find out why it stopped. If the cause is the wiring, a connection or a setting, we fix that. We do not repair amplifiers, so one that has failed gets replaced. A KZ Audio & Video service call is generally $150.' },
+          { title: 'Good speakers, and you want to upgrade', desc: 'Your speakers and the wire in your walls stay. The old amplifier and wall keypads come out, blank plates cover the openings, and a new amplifier runs each room from an app on your phone.' },
+          { title: 'The speakers are worn out', desc: 'We swap the old in-ceiling or in-wall speakers for new ones. The wire behind them is almost always worth keeping, so new speakers do not mean rewiring the house.' },
+        ].map(({ title, desc }) => (
+          <div class="card p-7 flex flex-col gap-3">
+            <h3 class="font-sans font-semibold text-h4 text-warm-white">{title}</h3>
+            <p class="text-body-sm text-stone leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-body text-stone leading-relaxed mt-10 max-w-3xl">
+        KZ Audio & Video has installed Russound systems for years. When you call <a href="tel:2109814098" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">(210) 981-4098</a>, tell us the brand on the amplifier, which rooms still play, and whether you want it fixed or updated. If it quit after someone worked on it, start with <a href="/av-repair-san-antonio-tx/" class="text-gold hover:text-warm-white transition-colors underline underline-offset-2 cursor-pointer">AV repair</a>.
       </p>
     </div>
   </section>
