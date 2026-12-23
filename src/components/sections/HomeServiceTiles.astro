@@ -143,7 +143,7 @@ const more = [
   .kz-tiles {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: repeat(2, clamp(200px, 18vw, 300px)) clamp(170px, 12vw, 210px);
+    grid-template-rows: repeat(2, clamp(200px, 18vw, 300px)) minmax(clamp(170px, 12vw, 210px), auto);
     gap: 8px;
   }
   .kz-tile {
@@ -176,8 +176,11 @@ const more = [
   .kz-tile:hover img, .kz-tile:focus-visible img { transform: scale(1.05); }
   .kz-tile:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
 
-  /* Title tiles: services with no real KZ photo yet. */
+  /* Title tiles: services with no real KZ photo yet. Icon and text sit in normal flow and the
+     tile grows with them. A fixed height let longer text climb over the icon (Kelly, 2026-12-23). */
   .kz-tile--type {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    padding: clamp(20px, 2.5vw, 32px) clamp(20px, 2.5vw, 36px);
     background:
       radial-gradient(120% 160% at 100% 0%, rgba(201,168,76,0.10) 0%, rgba(201,168,76,0) 55%),
       linear-gradient(160deg, #1B2025 0%, #121519 100%);
@@ -186,9 +189,8 @@ const more = [
   }
   .kz-tile--type::after { content: none; }
   .kz-tile--type:hover, .kz-tile--type:focus-visible { box-shadow: inset 0 0 0 1px rgba(201,168,76,0.55); }
-  .kz-tile__icon {
-    position: absolute; top: clamp(20px, 2.5vw, 32px); left: clamp(20px, 2.5vw, 36px); color: #C9A84C;
-  }
+  .kz-tile--type .kz-tile__text { position: static; }
+  .kz-tile__icon { flex: none; color: #C9A84C; }
 
   .kz-tile--feature { grid-column: span 4; grid-row: span 2; }
   .kz-tile--side    { grid-column: span 2; }
@@ -216,7 +218,7 @@ const more = [
     .kz-tiles { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; grid-auto-rows: auto; }
     .kz-tiles .kz-tile { grid-column: span 1; grid-row: auto; height: clamp(200px, 32vw, 280px); }
     .kz-tiles .kz-tile--feature { grid-column: span 2; height: clamp(320px, 56vw, 480px); }
-    .kz-tiles .kz-tile--type { height: 190px; }
+    .kz-tiles .kz-tile--type { height: auto; min-height: 190px; }
     .kz-tiles .kz-tile--tw { grid-column: span 2; }
     .kz-more { grid-template-columns: repeat(2, 1fr); }
   }
@@ -224,7 +226,7 @@ const more = [
     .kz-tiles { grid-template-columns: 1fr; }
     .kz-tiles .kz-tile, .kz-tiles .kz-tile--feature, .kz-tiles .kz-tile--tw { grid-column: 1 / -1; height: 240px; }
     .kz-tiles .kz-tile--feature { height: 420px; }
-    .kz-tiles .kz-tile--type { height: 180px; }
+    .kz-tiles .kz-tile--type { height: auto; min-height: 180px; }
     .kz-more { grid-template-columns: 1fr; }
   }
 </style>

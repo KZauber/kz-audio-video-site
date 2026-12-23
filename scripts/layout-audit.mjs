@@ -158,10 +158,49 @@ const PROBE = `(() => {
     }
   }
 
+  // Small icon sitting on top of text. A fixed-height card with the icon pinned to the top
+  // and the text pinned to the bottom looks fine until the text runs long, then the heading
+  // climbs over the icon. It shipped on the KZ home page (Kelly, 2026-12-23). Nothing leaves
+  // its container, so the checks above cannot see it. Runs last: it freezes scroll reveals.
+  const still = document.createElement('style');
+  still.textContent = '*{transition:none!important;animation:none!important}.reveal{opacity:1!important;transform:none!important}';
+  document.head.append(still);
+  const shown = el => {
+    for (let p = el; p && p !== document.documentElement; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return false;
+      if (cs.position === 'fixed' || cs.position === 'sticky') return false;
+      if (/hidden|clip/.test(cs.overflowY) && p.getBoundingClientRect().height < 2) return false;
+    }
+    return true;
+  };
+  const icons = [...document.querySelectorAll('svg,img')].filter(el => {
+    const b = el.getBoundingClientRect();
+    return b.width >= 8 && b.height >= 8 && b.width <= 90 && b.height <= 90 && shown(el);
+  }).map(el => el.getBoundingClientRect());
+  const iconOnText = new Set();
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (icons.length && walk.nextNode()) {
+    const n = walk.currentNode, el = n.parentElement;
+    if (!n.data.trim() || !el || el.closest('svg,script,style,noscript') || !shown(el)) continue;
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    for (const q of range.getClientRects()) {
+      // A line box is taller than its letters. Trim to roughly the letters themselves.
+      const pad = Math.max(0, (q.height - fs * 0.75) / 2);
+      if (icons.some(i => Math.min(i.right, q.right) - Math.max(i.left, q.left) > 3
+        && Math.min(i.bottom, q.bottom - pad) - Math.max(i.top, q.top + pad) > 3)) {
+        iconOnText.add(n.data.trim().slice(0, 50));
+      }
+    }
+  }
+
   return JSON.stringify({
     vw,
     href: location.href,
     cramped,
+    iconOnText: [...iconOnText].slice(0, 10),
     scrollW: document.documentElement.scrollWidth,
     horizontalScroll: document.documentElement.scrollWidth > vw + 2,
     overflowing: bad.slice(0, 10)
@@ -219,6 +258,9 @@ try {
       }
       for (const c of r.cramped || []) {
         problems.push({ sev: 'FAIL', where, msg: `${c.el} is ${c.fontPx}px type in a ${c.boxPx}px box (under 4 characters per line). Check for a ch max-width on a wrapper instead of on the heading.` });
+      }
+      for (const t of r.iconOnText || []) {
+        problems.push({ sev: 'FAIL', where, msg: `an icon sits on top of the text "${t}". Let the card grow with its text instead of fixing its height.` });
       }
       for (const o of r.overflowing) {
         problems.push({ sev: r.horizontalScroll ? 'WARN' : 'FAIL', where, msg: `${o.el} overflows its container (left ${o.left}, right ${o.right}, viewport ${r.vw})` });
