@@ -174,6 +174,25 @@ for (const f of htmls) {
   }
 
   const jsonLd = (noComments.match(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi) || []).join(' ');
+
+  // Video schema: Search Console emailed KZ about these three on 2026-12-29. A bare date
+  // ("2026-12-15") passes a glance and still gets flagged: uploadDate needs a time and zone.
+  for (const block of noComments.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let data;
+    try { data = JSON.parse(block[1]); } catch { add('FAIL', url, 'JSON-LD block is not valid JSON'); continue; }
+    const walk = node => {
+      if (!node || typeof node !== 'object') return;
+      if ([].concat(node['@type'] || []).includes('VideoObject')) {
+        const when = String(node.uploadDate || '');
+        if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?(Z|[+-]\d\d:\d\d)$/.test(when) || isNaN(Date.parse(when))) {
+          add('FAIL', url, `video uploadDate "${when}" needs a date, time and time zone (2026-12-15T07:43:02-06:00)`);
+        }
+        if (node.creator && ![].concat(node.creator).every(c => c.url)) add('FAIL', url, 'video creator has no url');
+      }
+      Object.values(node).forEach(walk);
+    };
+    walk(data);
+  }
   const metaAndA11y = decode(
     (noComments.match(/<title>[^<]*<\/title>/gi) || [])
       .concat(noComments.match(/<meta[^>]+(?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")[^>]*>/gi) || [])
