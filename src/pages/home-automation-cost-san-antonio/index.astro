@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import HeroSection from "../../components/sections/HeroSection.astro";
 import TrustBar from "../../components/sections/TrustBar.astro";
 import CTASection from "../../components/sections/CTASection.astro";
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 
 const schema = {
   "@context": "https://schema.org",
@@ -14,7 +15,7 @@ const schema = {
     "url": "https://kzaudioandvideo.com",
     "telephone": "+12109814098",
   },
-  "areaServed": ["San Antonio", "Boerne", "Canyon Lake", "Helotes", "Bulverde", "Stone Oak", "New Braunfels", "Schertz", "Seguin"],
+  "areaServed": ["San Antonio", "Boerne", "Canyon Lake", "Helotes", "Bulverde", "Stone Oak", "New Braunfels", "Schertz", "Seguin", "Spicewood", "Bee Cave", "Lakeway", "Dripping Springs", "Horseshoe Bay", "Marble Falls"],
   "description": "What home automation and home control systems cost in San Antonio TX. Real price ranges for smart lighting, shades, AV, and full integration, an instant estimate calculator, and answers to common cost questions.",
   "url": "https://kzaudioandvideo.com/home-automation-cost-san-antonio/",
   "offers": {
@@ -262,6 +263,12 @@ const calcGroups = [
       </div>
     </div>
   </section>
+
+  <LakeStrip
+    heading={'Pricing a House in Spicewood?'}
+    body={'KZ uses the same ranges out there. A lake house often adds shades on the west glass and control you can use from town, so start with those two when you plan.'}
+    links={[{ label: 'Smart homes in Spicewood', href: '/smart-home-installation-spicewood-tx/' }, { label: 'Everything we do in Spicewood', href: '/service-areas/spicewood/' }]}
+  />
 
   <CTASection
     heading="Get a Real Number for Your Home."

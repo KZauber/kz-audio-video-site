@@ -19,6 +19,7 @@ import HeroSection from '../../components/sections/HeroSection.astro';
 import TrustBar from '../../components/sections/TrustBar.astro';
 import FAQAccordion from '../../components/sections/FAQAccordion.astro';
 import CTASection from '../../components/sections/CTASection.astro';
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 import LowVoltageFirst from '../../components/sections/LowVoltageFirst.astro';
 
 const PAGE_URL = 'https://kzaudioandvideo.com/starlink-installation-san-antonio/';
@@ -197,6 +198,12 @@ const breadcrumb = {
   <FAQAccordion
     heading="Starlink Installation: Questions People Ask"
     faqs={faqs}
+  />
+
+  <LakeStrip
+    heading={'Starlink in Spicewood'}
+    body={'We have installed it out there. The Spicewood page covers finding open sky between the oaks and getting the signal down to a dock.'}
+    links={[{ label: 'Starlink in Spicewood', href: '/starlink-installation-spicewood-tx/' }, { label: 'Everything we do in Spicewood', href: '/service-areas/spicewood/' }]}
   />
 
   <CTASection

@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import HeroSection from "../../components/sections/HeroSection.astro";
 import TrustBar from "../../components/sections/TrustBar.astro";
 import CTASection from "../../components/sections/CTASection.astro";
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 
 const schema = {
   "@context": "https://schema.org",
@@ -14,7 +15,7 @@ const schema = {
     "url": "https://kzaudioandvideo.com",
     "telephone": "+12109814098",
   },
-  "areaServed": ["San Antonio", "Boerne", "Canyon Lake", "Helotes", "Bulverde", "Stone Oak", "New Braunfels", "Schertz", "Seguin"],
+  "areaServed": ["San Antonio", "Boerne", "Canyon Lake", "Helotes", "Bulverde", "Stone Oak", "New Braunfels", "Schertz", "Seguin", "Spicewood", "Bee Cave", "Lakeway", "Dripping Springs", "Horseshoe Bay", "Marble Falls"],
   "description": "What outdoor TV and speaker installation costs in San Antonio TX. Real price ranges for patio TVs, outdoor speakers, and outdoor projectors, an instant estimate calculator, and answers to common cost questions.",
   "url": "https://kzaudioandvideo.com/outdoor-tv-audio-cost-san-antonio/",
   "offers": {
@@ -260,6 +261,12 @@ const calcGroups = [
       </div>
     </div>
   </section>
+
+  <LakeStrip
+    heading={'Outdoor TV and Sound in Spicewood'}
+    body={'KZ\'s ranges are the same around the lakes. Distance is what moves them: a pool or a dock far from the house takes more cable and more digging.'}
+    links={[{ label: 'Outdoor audio in Spicewood', href: '/whole-house-audio-spicewood-tx/' }, { label: 'Everything we do in Spicewood', href: '/service-areas/spicewood/' }]}
+  />
 
   <CTASection
     heading="Get a Real Number for Your Backyard."

@@ -37,7 +37,22 @@ const DRIPPING_SPRINGS = { lat: 30.19, lng: -98.087 };
 const SAN_ANTONIO = { lat: 29.53, lng: -98.49 };
 const CANYON_LAKE = { lat: 29.875, lng: -98.262 };
 
+const WESTLAKE = { lat: 30.3, lng: -97.8 };
+
 export const AREA_JOBS: AreaJob[] = [
+  {
+    title: 'Wired Cameras on a New House',
+    location: 'Westlake, Austin, TX',
+    service: 'Security Cameras',
+    description:
+      'The builder had already run the camera wire. We drilled the stucco, put ends on each cable, then hung and aimed the cameras: garage, front, corner, back and pool.',
+    imageSrc: '/images/projects/westlake-cameras/aiming-turret-camera-stucco-westlake-austin.jpg',
+    imageAlt: 'KZ Audio & Video technician aiming a white turret security camera on a stucco wall in Westlake, Austin',
+    href: '/security-camera-installation-spicewood-tx/',
+    linkLabel: 'Cameras in Spicewood',
+    ...WESTLAKE,
+    covers: ['cameras'],
+  },
   {
     title: 'Ring Cameras on Solar Where No Cable Could Go',
     location: 'New Braunfels, TX',

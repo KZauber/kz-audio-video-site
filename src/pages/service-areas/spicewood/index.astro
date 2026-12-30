@@ -1,0 +1,146 @@
+---
+/**
+ * Spicewood hub (Kelly, 2026-12-29: "build the shit out of spicewood and surrounding areas").
+ * Aimed at the audio video and low voltage company search. Each service has its own Spicewood page;
+ * this one links them and carries the advice for people building out here.
+ * Real jobs named: Starlink installs in Spicewood (Kelly, 2026-11-05), internet to a Lake Travis boat dock
+ * (Kelly's 2026-11-19 reel), wired cameras in Westlake (filmed 2026-11-06). No finished Spicewood theater,
+ * camera or smart home job is on file, so none is claimed. Never say KZ has an office or address here.
+ * FAQ questions are Google "People also ask" wording from "low voltage contractor near me", searched from
+ * Spicewood on 2026-12-29. License answer: Texas Occupations Code 1305.003(a)(12) and 1702.002.
+ */
+import TownServicePage from '../../../components/sections/TownServicePage.astro';
+import AdviceList from '../../../components/sections/AdviceList.astro';
+import ProjectsGrid from '../../../components/sections/ProjectsGrid.astro';
+import TestimonialsSection from '../../../components/sections/TestimonialsSection.astro';
+import { jobsNear } from '../../../data/area-jobs';
+import { CAMERA_TIERS } from '../../../data/camera-prices';
+import { REVIEWS_SENTENCE } from '../../../data/business';
+import { GARY_S, ERIC_TURNER_SHORT, ZACK_CROFT } from '../../../data/reviews';
+import { SPICEWOOD_PAGES } from '../../../data/lake-pages';
+
+const services = [
+  { title: 'Home Theaters', desc: 'A dark room with a projector and recliners, or a big TV and surround sound in the room with the view. How to decide which room gets which.', href: '/home-theater-installation-spicewood-tx/' },
+  { title: 'Security Cameras', desc: 'Wired cameras for the gate, the house, the shop and the path up from the water. Why the camera on the house cannot do the gate\'s job.', href: '/security-camera-installation-spicewood-tx/' },
+  { title: 'Starlink and Wi-Fi', desc: 'Finding open sky between the oaks, then getting the signal to every room, the casita and the dock.', href: '/starlink-installation-spicewood-tx/' },
+  { title: 'Smart Home Control', desc: 'Lights, shades, thermostats, the alarm and the TVs on one system, and what to ask for so you are never locked out of it.', href: '/smart-home-installation-spicewood-tx/' },
+  { title: 'Music Inside and Out', desc: 'Speakers in the rooms you use, on the patio, by the pool and down at the water, without sharing it with the whole cove.', href: '/whole-house-audio-spicewood-tx/' },
+  { title: 'Shades and Lighting', desc: 'Motorized shades for tall west-facing glass, with power planned at framing so there are no batteries to reach.', href: '/motorized-shades-lighting-control-san-antonio/' },
+];
+
+const trench = [
+  { t: 'The gate', d: 'Two pipes: one for power, one for low voltage. The gate motor, the keypad, the camera and the call box all need a way back to the house.' },
+  { t: 'The dock', d: 'One low voltage pipe as far toward the water as the builder will go. Internet, music and a camera can all share it.' },
+  { t: 'The casita, shop or boat garage', d: 'A pipe between buildings beats a wireless link, and it lets you add things later without another trench.' },
+  { t: 'Open sky', d: 'If trees crowd the house, pick the spot for a Starlink pole now and run a pipe to it.' },
+  { t: 'The pool and patio', d: 'Sleeves under the hardscape for speakers and a TV, set before anybody pours.' },
+];
+
+const faqs = [
+  {
+    question: 'What does a low voltage contractor do?',
+    answer: "Everything in the walls that is not power. That means the cable for the internet, Wi-Fi, TVs, speakers, cameras, doorbells, shades, alarm and access control. An electrician wires the outlets and lights, and the low voltage contractor wires what plugs into them or talks to them. KZ Audio & Video is a residential low voltage contractor that also installs the equipment, so the crew that ran the wire at framing is the crew that hangs the TV and sets up the app at the end.",
+  },
+  {
+    question: 'Do you need a license to do low voltage work in Texas?',
+    answer: "It depends on what the wire is for. The Texas electrician law leaves out signaling, power-limited, fiber and communications cable (Occupations Code 1305.003), so internet, TV and speaker wire does not take an electrician's license from the state. Security is different. Installing cameras that record, or an alarm, takes a license from the Texas Private Security Board. KZ Audio & Video holds license B-15669. Cities can have their own permit rules, so check with yours.",
+  },
+  {
+    question: 'What are low voltage electricians called?',
+    answer: "You will hear low voltage contractor, low voltage technician, AV integrator, structured wiring installer or data cabling installer. They overlap. If you are building a house, the name matters less than two questions. Do they install the equipment, or only pull the wire? And who do you call a year after you move in? With KZ Audio & Video, it is one company for both.",
+  },
+];
+---
+
+<TownServicePage
+  title="Audio Video & Low Voltage Spicewood TX | KZ Audio & Video"
+  description="Audio video and low voltage company for Spicewood TX homes: theaters, wired cameras, Starlink, Wi-Fi, music and home control from one crew. (210) 981-4098."
+  path="/service-areas/spicewood/"
+  crumb="Spicewood, TX"
+  serviceName="Audio Video and Low Voltage Installation Spicewood"
+  serviceType="Low voltage and audio video installation"
+  serviceDescription="Low voltage wiring, home theater, security cameras, Starlink, Wi-Fi, whole-house and outdoor audio, motorized shades and home control for homes in Spicewood TX and along Lake Travis."
+  areas={['Spicewood', 'Bee Cave', 'Lakeway']}
+  hero={{
+    overline: 'Spicewood · Lake Travis',
+    heading: 'Audio Video and Low Voltage in Spicewood, TX',
+    subhead: 'KZ Audio & Video wires the house and installs what the wire is for: theaters, cameras, Starlink and Wi-Fi, music, shades and home control.',
+    src: '/images/projects/monty-theater/Canyob-Lake-Texas-Home-Theater-Project.jpeg.jpg',
+    alt: 'Stone Hill Country house on a hillside in Canyon Lake where KZ Audio & Video built a home theater',
+    position: 'object-[50%_44%]',
+    scrim: 0.5,
+  }}
+  answer={{
+    id: 'spicewood-av-company',
+    heading: 'Who Does Audio Video and Low Voltage Work in Spicewood?',
+    text: `KZ Audio & Video wires and installs home theaters, security cameras, Starlink, Wi-Fi, music, motorized shades and home control in Spicewood. We have been in the audio business since 1999 and are rated ${REVIEWS_SENTENCE}. We have put in Starlink at Spicewood homes, run internet down to a boat dock on Lake Travis, and hung wired cameras on a new house in Westlake. One crew pulls the wire and comes back to install the equipment, so you have one company to call. At KZ, a media room runs $10,000 to $15,000, a dedicated theater runs $15,000 to $50,000, and three to four wired cameras with a recorder run ${CAMERA_TIERS[0].p}. Camera work is done under our Texas license, B-15669. The first step is a free in-home consultation, then an itemized quote in writing. Call or text (210) 981-4098.`,
+  }}
+  card={{
+    heading: 'Our Spicewood pages',
+    links: SPICEWOOD_PAGES,
+    more: { label: 'Building a home? Prewire checklist', href: '/new-construction-prewire-guide/' },
+  }}
+  faqHeading="Low Voltage Questions From Spicewood"
+  faqs={faqs}
+  linksHeading="Other Towns Around the Lakes"
+  links={[
+    { label: 'Bee Cave theaters', href: '/home-theater-installation-bee-cave-tx/' },
+    { label: 'Lakeway theaters', href: '/home-theater-installation-lakeway-tx/' },
+    { label: 'Horseshoe Bay & Marble Falls', href: '/service-areas/horseshoe-bay-marble-falls/' },
+    { label: 'Dripping Springs theaters', href: '/home-theater-installation-dripping-springs-tx/' },
+    { label: 'Johnson City & Blanco', href: '/service-areas/johnson-city-blanco/' },
+  ]}
+  cta={{
+    heading: 'Book a Free Consultation in Spicewood',
+    body: 'Tell us about the house and the land, and who the builder is if there is one. We walk it with you and send an itemized written quote.',
+  }}
+>
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">What We Install</p>
+      <h2 class="font-display text-h2 text-warm-white mb-10">Pick the Part You Are Working On</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {services.map(({ title, desc, href }) => (
+          <a href={href} class="card card-hover flex flex-col gap-3 p-6 cursor-pointer">
+            <h3 class="font-sans font-semibold text-h4 text-warm-white">{title}</h3>
+            <p class="text-body-sm text-stone leading-relaxed">{desc}</p>
+            <span class="text-gold text-body-sm font-sans font-medium mt-auto flex items-center gap-1">
+              Learn more
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <AdviceList
+    bg="bg-charcoal"
+    overline="Building Out Here"
+    heading="Get These Pipes in the Ground Before the Driveway Is Poured"
+    lead="On a big lot, the expensive mistakes are outside. Put empty conduit in while the trenches are open, because the next chance means cutting concrete."
+    items={trench}
+    after="Leave a pull string in every pipe and cap both ends. Then take your own photo of each open trench with a tape measure in the shot, because nobody remembers where it went two years later."
+    links={[
+      { label: 'Low voltage for builders', href: '/low-voltage-prewire-builders-san-antonio/' },
+      { label: 'What to wire inside', href: '/new-construction-prewire-guide/' },
+    ]}
+    photo={{
+      src: '/images/projects/barn-prewire/barn-low-voltage-prewire-dripping-springs.jpg',
+      alt: 'Low voltage cable runs across the floor of an insulated barn before drywall, prewired by KZ Audio & Video in Dripping Springs',
+      w: 900, h: 1200,
+      caption: 'A Dripping Springs barn, wired before the walls closed. It now has Wi-Fi, Starlink and two zones of music.',
+    }}
+  />
+
+  <ProjectsGrid
+    projects={jobsNear(30.42, -98.05)}
+    overline="Recent Work"
+    heading="Real KZ Jobs Around Spicewood"
+    bg="bg-slate-surface"
+    showLink={false}
+    intro="The closest jobs we have photos of, with the town each one is in."
+  />
+
+  <TestimonialsSection title="What Homeowners Say About KZ" featured={GARY_S} secondary={[ZACK_CROFT, ERIC_TURNER_SHORT]} />
+</TownServicePage>

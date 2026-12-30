@@ -4,6 +4,7 @@ import HeroSection from '../../components/sections/HeroSection.astro';
 import TrustBar from '../../components/sections/TrustBar.astro';
 import FAQAccordion from '../../components/sections/FAQAccordion.astro';
 import CTASection from '../../components/sections/CTASection.astro';
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 import { AREA_JOBS } from '../../data/area-jobs';
 
 // Real low voltage jobs for builders to see. Two come from area-jobs.ts so the wording stays in one place.
@@ -49,6 +50,12 @@ const schema = {
     { "@type": "City", "name": "Fair Oaks Ranch" },
     { "@type": "City", "name": "Schertz" },
     { "@type": "City", "name": "Cibolo" },
+    { "@type": "City", "name": "Spicewood" },
+    { "@type": "City", "name": "Bee Cave" },
+    { "@type": "City", "name": "Lakeway" },
+    { "@type": "City", "name": "Dripping Springs" },
+    { "@type": "City", "name": "Horseshoe Bay" },
+    { "@type": "City", "name": "Marble Falls" },
     { "@type": "City", "name": "Austin" }
   ],
   "audience": {
@@ -91,7 +98,7 @@ const faqs = [
   },
   {
     question: 'What areas do you cover for builder work?',
-    answer: 'San Antonio and the surrounding Hill Country: New Braunfels, Boerne, Bulverde, Canyon Lake, Spring Branch, Helotes, Stone Oak, Fair Oaks Ranch, Timberwood Park, Schertz, and Cibolo. We also run jobs in the Austin area regularly, so if you build up that way, ask. If you build somewhere else entirely, still ask. We would rather tell you honestly that a job site is too far than take it and be late to your rough-in.',
+    answer: 'San Antonio and the surrounding Hill Country: New Braunfels, Boerne, Bulverde, Canyon Lake, Spring Branch, Helotes, Stone Oak, Fair Oaks Ranch, Timberwood Park, Schertz, and Cibolo. On the lake side, Spicewood, Bee Cave, Lakeway, Dripping Springs, Marble Falls and Horseshoe Bay. We also run jobs in the Austin area regularly, so if you build up that way, ask. If you build somewhere else entirely, still ask. We would rather tell you honestly that a job site is too far than take it and be late to your rough-in.',
   },
 ];
 
@@ -245,7 +252,7 @@ const scope = [
         Who Is a Residential Low Voltage Contractor for Custom Home Builders in San Antonio?
       </h2>
       <p class="text-body-lg text-stone max-w-3xl leading-relaxed">
-        KZ Audio &amp; Video is a residential low voltage contractor for custom home builders across San Antonio, New Braunfels, Boerne, and the Texas Hill Country. Work happens at rough-in, after framing and mechanical, before insulation and drywall. A standard scope covers structured cabling and network backbone, ceiling and in-wall speaker runs, display locations with blocking and conduit, camera and doorbell rough-in, shade pockets, and the head-end rack location. Every builder gets a written AV pre-wire specification at no cost, built against their own plan set, which they keep and can issue to any low-voltage contractor they choose. The company has run low voltage in San Antonio homes since 1999 and installs the theaters, whole-home audio, networks, and camera systems those rough-ins feed, so the wire in the wall matches what actually gets installed at trim. Call (210) 981-4098 to schedule a plan review.
+        KZ Audio &amp; Video is a residential low voltage contractor for custom home builders across San Antonio, New Braunfels, Boerne, Spicewood, and the Texas Hill Country. Work happens at rough-in, after framing and mechanical, before insulation and drywall. A standard scope covers structured cabling and network backbone, ceiling and in-wall speaker runs, display locations with blocking and conduit, camera and doorbell rough-in, shade pockets, and the head-end rack location. Every builder gets a written AV pre-wire specification at no cost, built against their own plan set, which they keep and can issue to any low-voltage contractor they choose. The company has run low voltage in San Antonio homes since 1999 and installs the theaters, whole-home audio, networks, and camera systems those rough-ins feed, so the wire in the wall matches what actually gets installed at trim. Call (210) 981-4098 to schedule a plan review.
       </p>
 
       <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
@@ -295,6 +302,12 @@ const scope = [
   <FAQAccordion
     heading="AV Pre-Wire for Builders: Frequently Asked Questions"
     faqs={faqs}
+  />
+
+  <LakeStrip
+    heading={'Building in Spicewood or Around the Lakes?'}
+    body={'Gates, docks, casitas and long driveways need pipe in the ground before the concrete. We made a list of what to trench for on a Spicewood lot, and you can hand it to the site super.'}
+    links={[{ label: 'Low voltage in Spicewood', href: '/service-areas/spicewood/' }, { label: 'Horseshoe Bay and Marble Falls', href: '/service-areas/horseshoe-bay-marble-falls/' }]}
   />
 
   <CTASection

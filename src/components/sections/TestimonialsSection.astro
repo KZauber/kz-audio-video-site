@@ -10,12 +10,15 @@ interface Testimonial {
 
 interface Props {
   heading?: string;
+  /** The big heading. Pass one on pages for towns outside San Antonio. */
+  title?: string;
   featured: Testimonial;
   secondary?: Testimonial[];
 }
 
 const {
   heading = 'What Clients Say',
+  title = 'Trusted by San Antonio Homeowners',
   featured,
   secondary = [],
 } = Astro.props;
@@ -30,7 +33,7 @@ const stars = Array(5).fill(null);
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 reveal">
       <div>
         <p class="overline mb-3">{heading}</p>
-        <h2 class="font-display text-h2 text-warm-white">Trusted by San Antonio Homeowners</h2>
+        <h2 class="font-display text-h2 text-warm-white">{title}</h2>
       </div>
       <!-- Google rating badge -->
       <div class="flex items-center gap-3 flex-shrink-0 glass-card px-4 py-3">

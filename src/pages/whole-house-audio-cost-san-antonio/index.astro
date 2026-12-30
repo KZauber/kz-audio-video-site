@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import HeroSection from "../../components/sections/HeroSection.astro";
 import TrustBar from "../../components/sections/TrustBar.astro";
 import CTASection from "../../components/sections/CTASection.astro";
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 
 const schema = {
   "@context": "https://schema.org",
@@ -14,7 +15,7 @@ const schema = {
     "url": "https://kzaudioandvideo.com",
     "telephone": "+12109814098",
   },
-  "areaServed": ["San Antonio", "Boerne", "Canyon Lake", "Helotes", "Bulverde", "Stone Oak", "New Braunfels", "Schertz", "Seguin"],
+  "areaServed": ["San Antonio", "Boerne", "Canyon Lake", "Helotes", "Bulverde", "Stone Oak", "New Braunfels", "Schertz", "Seguin", "Spicewood", "Bee Cave", "Lakeway", "Dripping Springs", "Horseshoe Bay", "Marble Falls"],
   "description": "What whole-house audio and multi-room music systems cost in San Antonio TX. Real price ranges by zone count, an instant estimate calculator, and answers to common cost questions.",
   "url": "https://kzaudioandvideo.com/whole-house-audio-cost-san-antonio/",
   "offers": {
@@ -261,6 +262,12 @@ const calcGroups = [
       </div>
     </div>
   </section>
+
+  <LakeStrip
+    heading={'Pricing Music for a House in Spicewood?'}
+    body={'The price per zone at KZ is the same. Count the patio, the pool and the dock as zones when you add it up, because that is where the music gets used.'}
+    links={[{ label: 'Whole house audio in Spicewood', href: '/whole-house-audio-spicewood-tx/' }, { label: 'Everything we do in Spicewood', href: '/service-areas/spicewood/' }]}
+  />
 
   <CTASection
     heading="Get a Real Number for Your Home."

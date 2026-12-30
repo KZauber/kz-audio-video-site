@@ -1,0 +1,125 @@
+---
+/**
+ * Horseshoe Bay and Kingsland home theater (Kelly, 2026-12-29: "there are very expensive homes in Horseshoe
+ * Bay and Kingsland on the lake"). The only page aimed at home theater around Lake LBJ and Marble Falls;
+ * /service-areas/horseshoe-bay-marble-falls/ leads with cameras, Wi-Fi and audio and links here for theater.
+ * Why: on 2026-12-29 KZ was #2 on the map for "home theater installation near me" from Horseshoe Bay,
+ * Kingsland and Marble Falls, with no KZ page on page one.
+ * Its own angle: a house full of guests. No past job out here is claimed; photos are the Canyon Lake theater.
+ * FAQ questions: Google "People also ask": room size (Marble Falls, 2026-12-29), theater room cost (Horseshoe
+ * Bay, 2026-11-22, moved here from the area page), and "how to soundproof a media room" (a real US search,
+ * about 10 a month, DataForSEO, December 2026).
+ */
+import TownServicePage from '../../components/sections/TownServicePage.astro';
+import AdviceList from '../../components/sections/AdviceList.astro';
+import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
+import { REVIEWS_SENTENCE } from '../../data/business';
+import { MONTY_HEINS, DENNIS_GARRETT, STAPLETON_FAMILY } from '../../data/reviews';
+import { LAKE_THEATER_PAGES, others } from '../../data/lake-pages';
+
+const PATH = '/home-theater-installation-horseshoe-bay-tx/';
+
+const guests = [
+  { t: 'One button starts the movie.', d: 'The screen, the sound and the lights, all from the same remote. If it takes a lesson, your brother-in-law will be texting you at midnight.' },
+  { t: 'Put it far from the bedrooms.', d: 'Bass goes through walls. Over the garage or on the lower level beats sharing a wall with the bunk room.' },
+  { t: 'Count heads on the Fourth of July.', d: 'Two rows on a riser seat more people than one long sofa, and the back row can still see.' },
+  { t: 'Save the settings.', d: 'Many receivers can store the whole setup. Ask for that, so when somebody changes it over the weekend, it goes back.' },
+];
+
+const away = [
+  { t: 'Leave the air on.', d: 'Projectors and amplifiers do not like a closed-up house in August. Set the thermostat back, not off.' },
+  { t: 'Give the equipment a place to breathe.', d: 'A closet with a fan or a vent, never a sealed cabinet.' },
+  { t: 'Protect it from the power.', d: 'Lightning and power blips are hard on electronics. A surge protector and a battery backup go in the rack.' },
+  { t: 'Let us see it from here.', d: 'When the gear is on a good network, some problems can be sorted out before anybody drives to the lake.' },
+];
+
+const faqs = [
+  {
+    question: 'What is the minimum room size needed for a 5.1 home theater?',
+    answer: "About 10 by 12 feet is the practical floor. That fits a loveseat or two chairs, a 100-inch screen and five speakers with a little space around you. If you want two rows of seats and speakers in the ceiling, look for 12 by 16 feet or more. Leave a few feet behind the last row if you can, because surround speakers right against your head never sound right. KZ Audio & Video measures the room before we draw anything.",
+  },
+  {
+    question: 'How much does it cost to install a home theater room?',
+    answer: "At KZ Audio & Video, a media room in a space you already have, with a large 4K TV, surround sound and hidden wiring, runs $10,000 to $15,000. A dedicated KZ theater room with a 4K projector, Dolby Atmos, tiered seating and acoustic treatment runs $15,000 to $50,000, and large custom rooms go to $100,000 or more. What moves the number is the size of the room, projector or TV, how many speakers, and whether the walls are still open.",
+  },
+  {
+    question: 'How to soundproof a media room?',
+    answer: "Start with the door, because that is where most of the sound gets out. Use a solid-core door with seals around it. Then insulate the walls and the ceiling and add a second layer of drywall. All of that is far less trouble before the first drywall goes up, so tell your builder early. Foam panels do not stop sound from leaving. They only cut the echo inside. The building work belongs to your builder, and KZ Audio & Video plans the speakers and wiring around it.",
+  },
+];
+---
+
+<TownServicePage
+  title="Home Theater Installation Horseshoe Bay & Kingsland TX | KZ"
+  description="Home theater installation in Horseshoe Bay, Kingsland and Marble Falls TX. Theater rooms and media rooms for lake homes full of guests. (210) 981-4098."
+  path={PATH}
+  crumb="Home Theater Installation Horseshoe Bay TX"
+  serviceName="Home Theater Installation Horseshoe Bay and Kingsland"
+  serviceType="Home theater installation"
+  serviceDescription="Home theater, media room and surround sound installation for homes in Horseshoe Bay, Kingsland and Marble Falls TX and around Lake LBJ."
+  areas={['Horseshoe Bay', 'Kingsland', 'Marble Falls', 'Granite Shoals']}
+  hero={{
+    overline: 'Horseshoe Bay · Kingsland · Lake LBJ',
+    heading: 'Home Theater Installation in Horseshoe Bay and Kingsland, TX',
+    subhead: 'KZ Audio & Video builds theaters and media rooms for homes on Lake LBJ and around Marble Falls, where the house is full on Saturday and empty by Monday.',
+    src: '/images/projects/monty-theater/Home-TheaterInstall-Near-Bulverde-Texas.jpeg.jpg',
+    alt: 'Home theater with two rows of leather recliners on a riser, blue LED step lights, a projector and a snack bar, by KZ Audio & Video in Canyon Lake',
+    position: 'object-[50%_58%]',
+    scrim: 0.35,
+    h1Measure: 'md:max-w-[22ch]',
+  }}
+  answer={{
+    id: 'horseshoe-bay-home-theater-installer',
+    heading: 'Who Installs Home Theaters in Horseshoe Bay and Kingsland?',
+    text: `KZ Audio & Video installs home theaters in Horseshoe Bay, Kingsland, Marble Falls and around Lake LBJ. We have been in the audio business since 1999 and are rated ${REVIEWS_SENTENCE}. We build dedicated theaters with a projector, a fixed screen, Dolby Atmos and seats on a riser, which run $15,000 to $50,000 at KZ. We also build media rooms around a large 4K TV, which run $10,000 to $15,000 at KZ. If you are building, our crew runs the speaker wire and the projector line at framing, then comes back at trim to install the equipment and set up the sound for your seats. On a finished house we go through the attic and walls. Either way you end up with one remote that a guest can use. Every project starts with a free in-home consultation and an itemized quote in writing. Call or text (210) 981-4098.`,
+  }}
+  card={{
+    heading: 'For the rest of the lake house',
+    links: [
+      { label: 'Cameras, Wi-Fi and audio around Marble Falls', href: '/service-areas/horseshoe-bay-marble-falls/' },
+      { label: 'Music on the patio and by the pool', href: '/outdoor-audio-video-san-antonio/' },
+      { label: 'Shades for tall west-facing glass', href: '/motorized-shades-lighting-control-san-antonio/' },
+      { label: 'Low voltage for a new build', href: '/low-voltage-prewire-builders-san-antonio/' },
+    ],
+    more: { label: 'Home theater prices', href: '/home-theater-cost-san-antonio/' },
+  }}
+  faqHeading="Lake LBJ Home Theater Questions"
+  faqs={faqs}
+  linksHeading="Theaters in Other Lake Towns"
+  links={[...others(LAKE_THEATER_PAGES, PATH), { label: 'Horseshoe Bay & Marble Falls services', href: '/service-areas/horseshoe-bay-marble-falls/' }]}
+  cta={{
+    heading: 'Book a Free Consultation on Lake LBJ',
+    body: 'Tell us how many people the house sleeps and which room you have in mind. We measure it and send an itemized written quote.',
+  }}
+>
+  <AdviceList
+    overline="When the House Is Full"
+    heading="Build a Theater Your Guests Can Run"
+    lead="At a lake house, the person holding the remote is often not the owner. Plan for them."
+    items={guests}
+    links={[{ label: 'See this Canyon Lake theater', href: '/projects/canyon-lake-dedicated-home-theater/' }]}
+    photo={{
+      src: '/images/projects/monty-theater/Home-Theater-Near-San-Antonio-Texas.jpeg.jpg',
+      alt: 'The screen end of a Canyon Lake home theater, with leather recliners and blue LED lighting, by KZ Audio & Video',
+      w: 1400, h: 1866,
+      caption: 'The other end of the same Canyon Lake theater. The seats at the top of this page face this screen.',
+    }}
+  />
+
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <p class="overline mb-3">When the House Is Empty</p>
+      <h2 class="font-display text-h2 text-warm-white mb-10">Keep the Gear Alive Between Visits</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {away.map(({ t, d }) => (
+          <div class="card p-6">
+            <h3 class="font-sans font-semibold text-h4 text-warm-white mb-2">{t}</h3>
+            <p class="text-body text-stone leading-relaxed">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <TestimonialsSection title="From a Canyon Lake Theater Owner" featured={MONTY_HEINS} secondary={[DENNIS_GARRETT, STAPLETON_FAMILY]} />
+</TownServicePage>

@@ -25,6 +25,7 @@ import TrustBar from '../../components/sections/TrustBar.astro';
 import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
 import FAQAccordion from '../../components/sections/FAQAccordion.astro';
 import CTASection from '../../components/sections/CTASection.astro';
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 import LowVoltageFirst from '../../components/sections/LowVoltageFirst.astro';
 import { ERIC_TURNER } from '../../data/reviews';
 
@@ -41,7 +42,7 @@ const schema = {
     "url": "https://kzaudioandvideo.com",
     "telephone": "+12109814098"
   },
-  "areaServed": "San Antonio, TX",
+  "areaServed": ["San Antonio, TX", "New Braunfels, TX", "Canyon Lake, TX", "Boerne, TX", "Spicewood, TX", "Bee Cave, TX", "Lakeway, TX", "Dripping Springs, TX", "Horseshoe Bay, TX", "Marble Falls, TX"],
   "description": "Motorized shades that open and close on a button, schedule or scene, and lighting control with scenes and dimming for the whole house from keypads, phone or schedule, in San Antonio TX.",
   "url": PAGE_URL
 };
@@ -119,7 +120,7 @@ const featured = ERIC_TURNER;
           <p class="overline mb-3">The Short Answer</p>
           <h2 class="font-display text-h2 text-warm-white mb-6">Motorized Shades and Lighting Control in San Antonio</h2>
           <p class="text-body-lg text-stone leading-relaxed">
-            KZ Audio &amp; Video installs motorized shades and lighting control in San Antonio and Texas Hill Country homes, and ties them to the rest of the house: the TVs, the theater, the music, the thermostats and the security alarm. Lighting control replaces rows of switches with keypads, so one button sets a scene and the whole house dims from a keypad, your phone or a schedule. Motorized shades open and close on a button, a schedule or a scene, and can close against the afternoon sun to cut heat and keep daylight off a TV or projector screen. In a new build, we plan shade pockets with power on tall and west-facing glass during the low voltage. In a finished home, keypads can replace existing switches and battery shades need no new wire. At KZ, AV, lighting and shades across the whole house runs $12,000 to $30,000. Every project starts with a free in-home consultation and an itemized written quote.
+            KZ Audio &amp; Video installs motorized shades and lighting control in San Antonio, Spicewood and Texas Hill Country homes, and ties them to the rest of the house: the TVs, the theater, the music, the thermostats and the security alarm. Lighting control replaces rows of switches with keypads, so one button sets a scene and the whole house dims from a keypad, your phone or a schedule. Motorized shades open and close on a button, a schedule or a scene, and can close against the afternoon sun to cut heat and keep daylight off a TV or projector screen. In a new build, we plan shade pockets with power on tall and west-facing glass during the low voltage. In a finished home, keypads can replace existing switches and battery shades need no new wire. At KZ, AV, lighting and shades across the whole house runs $12,000 to $30,000. Every project starts with a free in-home consultation and an itemized written quote.
           </p>
         </div>
         <div class="lg:col-span-5 card p-7">
@@ -287,6 +288,12 @@ const featured = ERIC_TURNER;
     rough="Shade pockets with power on tall and west-facing glass, wire to every keypad location and the equipment rack, and the network the system runs on."
     installs="We install the shades, the keypads and the control equipment, then program the scenes and schedules around how you use the house."
     existing="In a finished home, keypads can replace existing switches and battery-powered shades need no new wire; we run low voltage where the house allows it."
+  />
+
+  <LakeStrip
+    heading={'Shades for Lake Houses in Spicewood'}
+    body={'Tall glass facing the water usually means late sun and a TV you cannot see at five o\'clock. We install shades and lighting out there too, and plan the power for them at framing.'}
+    links={[{ label: 'Smart homes in Spicewood', href: '/smart-home-installation-spicewood-tx/' }, { label: 'Everything we do in Spicewood', href: '/service-areas/spicewood/' }]}
   />
 
   <CTASection

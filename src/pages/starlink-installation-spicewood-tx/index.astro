@@ -1,0 +1,129 @@
+---
+/**
+ * Spicewood Starlink and Wi-Fi (Kelly, 2026-12-29). The only page aimed at Starlink in Spicewood.
+ * KZ has installed Starlink in Spicewood, Driftwood and Dripping Springs (Kelly, 2026-11-05), with wall
+ * mounts that do not screw into the roof, and sets poles. Independent installer: never certified or authorized.
+ * The boat dock job is on Lake Travis (Kelly's 2026-11-19 reel: closet, under the house, rocks, fence, dock).
+ * No photo of it is on file, and no client name goes here.
+ * FAQ questions: Google "People also ask" from Spicewood, 2026-12-29: "starlink installation near me" (first)
+ * and "wifi installation near me" (the other two). "How much does it cost to have someone install your
+ * Starlink?" is already answered on /service-areas/johnson-city-blanco/.
+ */
+import TownServicePage from '../../components/sections/TownServicePage.astro';
+import AdviceList from '../../components/sections/AdviceList.astro';
+import { REVIEWS_SENTENCE } from '../../data/business';
+import { SPICEWOOD_HUB, SPICEWOOD_PAGES, others } from '../../data/lake-pages';
+
+const PATH = '/starlink-installation-spicewood-tx/';
+
+const sky = [
+  { t: 'Scan the sky where the dish would go.', d: 'The Starlink app checks for obstructions with your phone camera. Stand at the spot itself. A clean scan from the porch tells you nothing about the back wall.' },
+  { t: 'Do not count on winter.', d: 'Cedars and live oaks stay green, so the view will not open up when it gets cold.' },
+  { t: 'Leave room for the trees to grow.', d: 'A branch that just clears the picture this year will be in it later.' },
+  { t: 'Think about a pole.', d: 'If the house sits under the oaks, the clear spot is often out in the yard. We set the pole there and run the cable back.' },
+];
+
+const dock = [
+  { t: 'Bring a cable, not a booster.', d: 'A Wi-Fi extender in the kitchen repeats a weak signal. A cable to an outdoor access point puts a strong one at the water.' },
+  { t: 'Leave slack at the end.', d: 'A floating dock moves with the lake. The last stretch of cable has to move with it.' },
+  { t: 'Use cable made for outside.', d: 'Indoor cable goes bad in the sun and in wet ground. Where it is buried, it goes in conduit.' },
+  { t: 'Keep the power separate.', d: 'Electricity around water is a licensed electrician\'s job. We run the low voltage.' },
+];
+
+const faqs = [
+  {
+    question: 'Can I get someone to install my Starlink?',
+    answer: "Yes. You order the kit and the plan from Starlink, and KZ Audio & Video installs it. We have put in Starlink at homes in Spicewood, Dripping Springs and Driftwood. We find where the dish can see the sky, mount it on a wall or set a pole, run the cable inside, and set up Wi-Fi for the house and any other buildings. Our wall mounts do not screw into your roof. KZ is an independent installer, so we work for you and not for Starlink.",
+  },
+  {
+    question: 'How much does it cost to install Wi-Fi in the house?',
+    answer: "At KZ Audio & Video, most home networks run $800 to $3,500. The low end is a mesh system, placed where it works and set up for you. The high end is wired access points, a network rack and cable to the TVs and the office. Big stone houses and extra buildings push it up. One KZ quote in Dripping Springs came to $2,980 with tax: it moved a Starlink dish, added four Wi-Fi units and carried the internet to a barn and a shop.",
+  },
+  {
+    question: 'What is the cheapest way to get Wi-Fi in your house?',
+    answer: "Use the router that came with your internet and put it out in the open, near the middle of the house. In a smaller home that may be all you need, and you do not need us. Call KZ Audio & Video when it drops in the bedrooms, when the walls are stone, or when you want it out at the shop or the dock. That is when wired access points earn their keep.",
+  },
+];
+---
+
+<TownServicePage
+  title="Starlink Installation Spicewood TX | KZ Audio & Video"
+  description="Starlink installation in Spicewood TX: wall mounts with no roof screws, poles where trees block the sky, and Wi-Fi out to the shop and dock. (210) 981-4098."
+  path={PATH}
+  crumb="Starlink Installation Spicewood TX"
+  serviceName="Starlink Installation Spicewood"
+  serviceType="Starlink and home Wi-Fi installation"
+  serviceDescription="Independent Starlink installation in Spicewood TX, with wall and pole mounts, cable runs, and Wi-Fi for the whole house, outbuildings and boat docks."
+  areas={['Spicewood', 'Bee Cave', 'Lakeway']}
+  hero={{
+    overline: 'Spicewood · Starlink · Wi-Fi',
+    heading: 'Starlink Installation in Spicewood, TX',
+    subhead: 'KZ Audio & Video finds the open sky, mounts the dish and builds the Wi-Fi behind it, from the far bedroom to the boat dock.',
+    src: '/images/projects/unifi-cameras/unifi-u7-pro-outdoor-access-point-camera-gable.jpg',
+    alt: 'Outdoor Wi-Fi access point mounted high on the gable of a Hill Country home by KZ Audio & Video',
+    position: 'object-[50%_24%]',
+    scrim: 0.45,
+  }}
+  answer={{
+    id: 'spicewood-starlink-installer',
+    heading: 'Who Installs Starlink in Spicewood?',
+    text: `KZ Audio & Video installs Starlink in Spicewood and has put it in at homes here, in Dripping Springs and in Driftwood. We are an independent installer. You buy the kit from Starlink, and we do the rest: find where the dish can see the sky, mount it, run the cable and set up the Wi-Fi. Our wall mounts do not screw into your roof. When trees block the view, we set a pole in the yard. The router that comes in the box covers one area, so on a bigger place we add wired access points for the house, the casita, the shop or the dock. At KZ, most home networks run $800 to $3,500, and the dish mount is quoted with it. KZ has been in business since 1999 and is rated ${REVIEWS_SENTENCE}. We look at the property first, then send a written quote. Call or text (210) 981-4098.`,
+  }}
+  card={{
+    heading: 'Before you order',
+    links: [
+      { label: 'What Starlink\'s own install leaves out', href: '/starlink-installation-san-antonio/' },
+      { label: 'What a home network costs at KZ', href: '/home-network-installation-san-antonio/' },
+      { label: 'Wi-Fi and cameras on one UniFi system', href: '/unifi-installer-san-antonio/' },
+    ],
+    more: { label: 'Building? What to wire first', href: '/new-construction-prewire-guide/' },
+  }}
+  faqHeading="Spicewood Starlink and Wi-Fi Questions"
+  faqs={faqs}
+  linksOverline="More in Spicewood"
+  linksHeading="What Else KZ Does Out Here"
+  links={[...others(SPICEWOOD_PAGES, PATH), SPICEWOOD_HUB, { label: 'Starlink near Johnson City', href: '/service-areas/johnson-city-blanco/' }]}
+  cta={{
+    heading: 'Get the Internet Working Everywhere',
+    body: 'We find the open sky, check the signal in every building, and send you an itemized written quote.',
+  }}
+>
+  <AdviceList
+    overline="Before You Buy the Kit"
+    heading="Find the Sky First"
+    lead="The dish needs a wide, clear view up. On a lot full of oak and cedar, that decides where everything else goes."
+    items={sky}
+    photo={{
+      src: '/images/projects/unifi-racks/unifi-network-rack-wall-cabinet-san-antonio.jpg',
+      alt: 'Wall-mounted network cabinet with a patch panel, a UniFi switch and gateway, installed by KZ Audio & Video',
+      w: 900, h: 1200,
+      caption: 'Where the dish cable ends: a KZ network cabinet that feeds the whole house.',
+    }}
+  />
+
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5">
+          <p class="overline mb-3">A Real Job on Lake Travis</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">We Ran Internet to a Boat Dock</h2>
+          <p class="text-body-lg text-stone leading-relaxed mb-4">
+            The network lived in a closet. The dock was at the bottom of the lot. We took the cable out of the closet, under the house, past the rocks and a fence, and all the way down to the water.
+          </p>
+          <p class="text-body text-stone leading-relaxed">
+            Once a cable reaches the dock, it can carry Wi-Fi, a camera and music. If you want the same at your place, these are the four things to get right.
+          </p>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {dock.map(({ t, d }) => (
+            <div class="card p-6">
+              <h3 class="font-sans font-semibold text-h4 text-warm-white mb-2">{t}</h3>
+              <p class="text-body text-stone leading-relaxed">{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="text-body-sm text-stone mt-10">Starlink is a trademark of SpaceX. KZ Audio & Video is an independent installer, not affiliated with Starlink. You buy your kit and plan from Starlink.</p>
+    </div>
+  </section>
+</TownServicePage>

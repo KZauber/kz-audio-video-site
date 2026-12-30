@@ -4,6 +4,7 @@ import HeroSection from '../../components/sections/HeroSection.astro';
 import TrustBar from '../../components/sections/TrustBar.astro';
 import FAQAccordion from '../../components/sections/FAQAccordion.astro';
 import CTASection from '../../components/sections/CTASection.astro';
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 
 const schema = {
   "@context": "https://schema.org",
@@ -16,7 +17,7 @@ const schema = {
     "url": "https://kzaudioandvideo.com",
     "telephone": "+12109814098"
   },
-  "areaServed": "San Antonio, TX",
+  "areaServed": ["San Antonio, TX", "New Braunfels, TX", "Canyon Lake, TX", "Boerne, TX", "Spicewood, TX", "Bee Cave, TX", "Lakeway, TX", "Dripping Springs, TX", "Horseshoe Bay, TX", "Marble Falls, TX"],
   "serviceType": "AV System Upgrade",
   "description": "AV system upgrades in San Antonio TX. We assess what you have, tell you what's worth keeping, and build a clear upgrade path: 4K projectors, Dolby Atmos receivers, streaming, whole-house audio, and phone control. KZ Audio & Video, in business since 1999.",
   "url": "https://kzaudioandvideo.com/av-system-upgrade-san-antonio/"
@@ -244,6 +245,12 @@ const faqs = [
     schema
     heading="AV System Upgrades: Frequently Asked Questions"
     faqs={faqs}
+  />
+
+  <LakeStrip
+    heading={'Updating a Theater in Lakeway or Spicewood'}
+    body={'The wire and the speakers in an older theater often stay. The Lakeway page lists what to keep, what to replace, and four things you can check before you call.'}
+    links={[{ label: 'Theater upgrades in Lakeway', href: '/home-theater-installation-lakeway-tx/' }, { label: 'Home theaters in Spicewood', href: '/home-theater-installation-spicewood-tx/' }]}
   />
 
   <CTASection

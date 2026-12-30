@@ -1,0 +1,135 @@
+---
+/**
+ * Lakeway home theater (Kelly, 2026-12-29). The only page aimed at home theater in Lakeway.
+ * Its own angle: updating a theater that is already there. Upgrade prices match /av-system-upgrade-san-antonio/.
+ * No past Lakeway job is on file, so none is claimed. The hero is the San Antonio Epson and Martin Logan theater.
+ * FAQ questions are real searches (DataForSEO, US, December 2026): "how to connect tv sound to home theater
+ * without hdmi" about 140 a month, "what to do with old home theater speakers" and "can a soundbar replace a
+ * home theater system" about 10 a month each.
+ */
+import TownServicePage from '../../components/sections/TownServicePage.astro';
+import AdviceList from '../../components/sections/AdviceList.astro';
+import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
+import { REVIEWS_SENTENCE } from '../../data/business';
+import { ERIC_TURNER, RON_MADURA, ROBERT_WELSH_REPAIR } from '../../data/reviews';
+import { LAKE_THEATER_PAGES, SPICEWOOD_HUB, others } from '../../data/lake-pages';
+
+const PATH = '/home-theater-installation-lakeway-tx/';
+
+const keep = [
+  { t: 'Speaker wire', d: 'Copper does not go out of date. It almost always stays.' },
+  { t: 'In-wall and ceiling speakers', d: 'If they play clean at a loud volume, they are worth keeping.' },
+  { t: 'The screen', d: 'A flat, clean white screen works with a new projector. Yellowed or wavy, it goes.' },
+  { t: 'The seats and the riser', d: 'If they are comfortable, plan the new picture around where they sit.' },
+];
+const replace = [
+  { t: 'The projector', d: 'An older 1080p lamp projector is the change you will see the most. New laser projectors have no lamp to replace.' },
+  { t: 'The receiver', d: 'If it cannot pass a 4K picture or play Dolby Atmos, everything else in the room is held back by it.' },
+  { t: 'The HDMI cable', d: 'Long runs from that era often will not carry 4K. If there is conduit, a new one pulls right in.' },
+  { t: 'The pile of remotes', d: 'One remote, one button to start a movie.' },
+];
+
+const checks = [
+  { t: 'Read the model number on the receiver.', d: 'Text it to us and we can tell you what it will and will not do.' },
+  { t: 'Run the test tone.', d: 'Most receivers have one in the speaker menu. It plays each speaker in turn, so you will know which ones are dead.' },
+  { t: 'Look up the lamp hours.', d: 'The projector\'s info menu shows them. A dim picture is often an old lamp and nothing worse.' },
+  { t: 'Find the HDMI cable.', d: 'See whether it runs through a pipe or is stapled in the wall. That decides how hard it is to change.' },
+];
+
+const faqs = [
+  {
+    question: 'What to do with old home theater speakers?',
+    answer: "Test them first. Good speakers last a long time, and a set from 2008 can sound great on a new receiver. If they are in the walls and they work, KZ Audio & Video leaves them there and builds around them. If you are replacing them, a working pair of bookshelf or tower speakers makes a nice stereo for an office or the garage. Foam that has crumbled around the cone means that speaker is done.",
+  },
+  {
+    question: 'Can a soundbar replace a home theater system?',
+    answer: "For a bedroom or a small den, a good soundbar with a subwoofer may be all you want. It will not replace a theater room. A bar sits under the screen, so the sound comes from the front, and real surround comes from speakers beside you, behind you and overhead. If you already have speakers in the walls, taking them out of service for a soundbar is a step down. KZ Audio & Video would sooner replace the receiver.",
+  },
+  {
+    question: 'How to connect TV sound to home theater without HDMI?',
+    answer: "Run an optical cable from the TV's optical output to an optical input on the receiver. Then go into the TV's sound settings, pick optical or external speakers, and switch the receiver to that input. You get up to 5.1 surround that way, but not Dolby Atmos. If the receiver is too old for optical, the red and white audio jacks still carry stereo. When you are ready for one cable and one remote, KZ Audio & Video swaps the receiver for one with HDMI eARC.",
+  },
+];
+---
+
+<TownServicePage
+  title="Home Theater Installation Lakeway TX | KZ Audio & Video"
+  description="Home theater installation and upgrades in Lakeway TX. See what to keep, what to replace and what a new projector or receiver costs at KZ. (210) 981-4098."
+  path={PATH}
+  crumb="Home Theater Installation Lakeway TX"
+  serviceName="Home Theater Installation Lakeway"
+  serviceType="Home theater installation and upgrades"
+  serviceDescription="Home theater installation in Lakeway TX, including updating an older theater with a new projector, receiver and control while keeping the wire and speakers that still work."
+  areas={['Lakeway']}
+  hero={{
+    overline: 'Lakeway · New Theaters and Upgrades',
+    heading: 'Home Theater Installation in Lakeway, TX',
+    subhead: 'KZ Audio & Video builds new theaters and brings older ones back. If yours went in fifteen years ago, a lot of it may be worth keeping.',
+    src: '/images/projects/asanka-theater/home-theater-led-lights-san-antonio.jpg',
+    alt: 'Home theater with a wide projection screen, on-wall speakers and LED ceiling light, installed by KZ Audio & Video in San Antonio',
+    scrim: 0.5,
+  }}
+  answer={{
+    id: 'lakeway-home-theater-installer',
+    heading: 'Who Installs and Updates Home Theaters in Lakeway?',
+    text: `KZ Audio & Video installs new home theaters in Lakeway and updates the ones already there. We have been in the audio business since 1999 and are rated ${REVIEWS_SENTENCE}. On an older theater we test every piece first, keep what still works and replace what holds the room back. At KZ, a new Dolby Atmos receiver with streaming runs $2,500 to $5,000 installed, a 4K laser projector adds $3,000 to $8,000, and a fuller update runs $6,000 to $15,000. A brand new dedicated theater runs $15,000 to $50,000. Our own crew does the wiring, the equipment and the sound setup, and leaves you with one remote. If the only problem is a bad connection or a setting, we tell you that too. It starts with a free in-home consultation, then an itemized quote in writing. Call or text (210) 981-4098.`,
+  }}
+  card={{
+    heading: 'If yours is acting up',
+    links: [
+      { label: 'It quit working: AV repair', href: '/av-repair-san-antonio-tx/' },
+      { label: 'How an AV upgrade works', href: '/av-system-upgrade-san-antonio/' },
+      { label: 'Lights and paint for a projector room', href: '/projector-room-lighting/' },
+      { label: 'Where surround speakers go', href: '/surround-sound-speaker-placement/' },
+    ],
+    more: { label: 'Home theater prices', href: '/home-theater-cost-san-antonio/' },
+  }}
+  faqHeading="Lakeway Home Theater Questions"
+  faqs={faqs}
+  linksHeading="Theaters in Other Lake Towns"
+  links={[...others(LAKE_THEATER_PAGES, PATH), SPICEWOOD_HUB]}
+  cta={{
+    heading: 'Have Us Look at the Theater You Have',
+    body: 'We test each piece, tell you what to keep, and send an itemized written quote for the rest.',
+  }}
+>
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">Old Theater, New Picture</p>
+      <h2 class="font-display text-h2 text-warm-white mb-4">What Stays and What Goes</h2>
+      <p class="text-body-lg text-stone mb-10" style="max-width:62ch;">The parts inside the walls age well. The electronics do not. That is good news, because the parts in the walls are the hard ones to change.</p>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {[{ h: 'Usually worth keeping', list: keep }, { h: 'Usually worth replacing', list: replace }].map(({ h, list }) => (
+          <div class="card p-7">
+            <h3 class="font-display text-h3 text-warm-white mb-4">{h}</h3>
+            <ul class="flex flex-col">
+              {list.map(({ t, d }) => (
+                <li class="py-4 border-b border-smoke/60 last:border-b-0">
+                  <h4 class="font-sans font-semibold text-body text-warm-white mb-1">{t}</h4>
+                  <p class="text-body text-stone leading-relaxed">{d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <AdviceList
+    bg="bg-charcoal"
+    flip={true}
+    overline="Before You Call"
+    heading="Four Things to Check Yourself"
+    lead="These tell us most of what we need to know, and one of them might be the whole problem."
+    items={checks}
+    photo={{
+      src: '/images/projects/asanka-theater/home-theater-projector-front-epson.jpeg.jpg',
+      alt: 'Epson projector hung from the ceiling of a dark home theater by KZ Audio & Video in San Antonio',
+      w: 1400, h: 1866,
+      caption: 'An Epson projector we hung in a San Antonio theater.',
+    }}
+  />
+
+  <TestimonialsSection title="They Called KZ Back" featured={ERIC_TURNER} secondary={[ROBERT_WELSH_REPAIR, RON_MADURA]} />
+</TownServicePage>

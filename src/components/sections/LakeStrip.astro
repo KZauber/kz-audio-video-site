@@ -1,0 +1,25 @@
+---
+/**
+ * LakeStrip: one short band on a San Antonio service page that points Spicewood and lake-area homeowners
+ * to the page written for them (Kelly, 2026-12-29: "build out all our pages to say spicewood... Keep san
+ * antonio though too"). The page's title, H1 and search stay San Antonio. The body must say something about
+ * this service at a lake house, never just a list of towns.
+ */
+import type { PageLink } from '../../data/lake-pages';
+interface Props { heading: string; body: string; links: PageLink[]; bg?: string }
+const { heading, body, links, bg = 'bg-slate-surface' } = Astro.props;
+---
+
+<section class:list={['section-sm', bg]}>
+  <div class="container-main">
+    <div class="card p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-8">
+        <h2 class="font-display text-h3 text-warm-white mb-3">{heading}</h2>
+        <p class="text-body text-stone leading-relaxed">{body}</p>
+      </div>
+      <div class="lg:col-span-4 flex flex-col gap-3 lg:items-end">
+        {links.map(({ label, href }) => <a href={href} class="btn-text cursor-pointer">{label} &rarr;</a>)}
+      </div>
+    </div>
+  </div>
+</section>

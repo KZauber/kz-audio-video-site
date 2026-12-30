@@ -5,6 +5,7 @@ import TrustBar from '../../components/sections/TrustBar.astro';
 import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
 import FAQAccordion from '../../components/sections/FAQAccordion.astro';
 import CTASection from '../../components/sections/CTASection.astro';
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 import { BRANDE_SCHRIEWER } from '../../data/reviews';
 
 const schema = {
@@ -322,6 +323,12 @@ const featured = BRANDE_SCHRIEWER;
   <FAQAccordion
     heading="Home Theater Room Conversions: Frequently Asked Questions"
     faqs={faqs}
+  />
+
+  <LakeStrip
+    heading={'Got a Media Room in Bee Cave or Spicewood?'}
+    body={'Many houses out there came with a room the builder wired and never finished. The Bee Cave page shows how to tell what is already in the walls.'}
+    links={[{ label: 'Media rooms in Bee Cave', href: '/home-theater-installation-bee-cave-tx/' }, { label: 'Home theaters in Spicewood', href: '/home-theater-installation-spicewood-tx/' }]}
   />
 
   <CTASection

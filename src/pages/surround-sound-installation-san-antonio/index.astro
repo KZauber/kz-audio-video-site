@@ -5,6 +5,7 @@ import TrustBar from '../../components/sections/TrustBar.astro';
 import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
 import FAQAccordion from '../../components/sections/FAQAccordion.astro';
 import CTASection from '../../components/sections/CTASection.astro';
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 import LowVoltageFirst from '../../components/sections/LowVoltageFirst.astro';
 import { CHARLIE_CHAFFIN } from '../../data/reviews';
 
@@ -18,7 +19,7 @@ const schema = {
     "url": "https://kzaudioandvideo.com",
     "telephone": "+12109814098"
   },
-  "areaServed": "San Antonio, TX",
+  "areaServed": ["San Antonio, TX", "New Braunfels, TX", "Canyon Lake, TX", "Boerne, TX", "Spicewood, TX", "Bee Cave, TX", "Lakeway, TX", "Dripping Springs, TX", "Horseshoe Bay, TX", "Marble Falls, TX"],
   "description": "Surround sound installation in San Antonio TX. 5.1, 7.1, and Dolby Atmos systems properly placed and calibrated. In-wall, in-ceiling, and on-wall speaker installations.",
   "url": "https://kzaudioandvideo.com/surround-sound-installation-san-antonio/"
 };
@@ -113,7 +114,7 @@ const faqSchema = {
       "name": "Do you service surround sound systems you didn't install?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, when the problem is the setup. We fix surround sound systems regardless of who installed them. Common issues include audio cutting in and out, dead channels from wiring mistakes, HDMI handshake failures, calibration that's drifted out of spec, and systems that were set up incorrectly to begin with. If you moved into a home with a surround sound system that nobody explained to you, we do full AV audits: we map what's installed, get everything working, and show you how to use it. We do not repair receivers, speakers or other devices. We serve San Antonio and the Hill Country for AV service."
+        "text": "Yes, when the problem is the setup. We fix surround sound systems regardless of who installed them. Common issues include audio cutting in and out, dead channels from wiring mistakes, HDMI handshake failures, calibration that's drifted out of spec, and systems that were set up incorrectly to begin with. If you moved into a home with a surround sound system that nobody explained to you, we do full AV audits: we map what's installed, get everything working, and show you how to use it. We do not repair receivers, speakers or other devices. We serve San Antonio, Spicewood and the Hill Country for AV service."
       }
     },
   ],
@@ -389,6 +390,12 @@ const featured = CHARLIE_CHAFFIN;
       </a>
     </div>
   </section>
+
+  <LakeStrip
+    heading={'Surround Sound for a Great Room in Spicewood'}
+    body={'Lots of glass, a tall ceiling and a view nobody wants to block. That room takes different speakers than a theater does, and we cover both on the Spicewood page.'}
+    links={[{ label: 'Home theaters in Spicewood', href: '/home-theater-installation-spicewood-tx/' }, { label: 'Home theaters in Bee Cave', href: '/home-theater-installation-bee-cave-tx/' }]}
+  />
 
   <CTASection
     heading="Ready for Real Surround Sound?"

@@ -1,0 +1,151 @@
+---
+/**
+ * TownServicePage: the frame for one service in one town (Spicewood and the lake towns, 2026-12-29).
+ * The frame carries the head, schema, hero, short answer, FAQ, links and closing call to action.
+ * What makes a page worth having goes in the slot: the advice and the real job that no other page has.
+ * Do not add a page that only changes the town name.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from './HeroSection.astro';
+import TrustBar from './TrustBar.astro';
+import FAQAccordion from './FAQAccordion.astro';
+import CTASection from './CTASection.astro';
+import type { PageLink } from '../../data/lake-pages';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  crumb: string;
+  /** schema.org Service */
+  serviceName: string;
+  serviceType: string;
+  serviceDescription: string;
+  areas: string[];
+  hero: { overline: string; heading: string; subhead: string; src: string; alt: string; position?: string; scrim?: number; h1Measure?: string };
+  /** Self-contained answer, written to be quoted. */
+  answer: { id: string; heading: string; text: string };
+  card: { heading: string; links: PageLink[]; more?: PageLink };
+  faqHeading: string;
+  faqs: { question: string; answer: string }[];
+  linksOverline?: string;
+  linksHeading: string;
+  links: PageLink[];
+  cta: { heading: string; body: string };
+}
+
+const {
+  title, description, path, crumb, serviceName, serviceType, serviceDescription, areas,
+  hero, answer, card, faqHeading, faqs, linksOverline = 'Nearby', linksHeading, links, cta,
+} = Astro.props;
+
+const SITE = 'https://kzaudioandvideo.com';
+const url = `${SITE}${path}`;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": serviceName,
+  "serviceType": serviceType,
+  "provider": { "@type": "LocalBusiness", "name": "KZ Audio & Video", "url": SITE, "telephone": "+12109814098" },
+  "areaServed": areas.map((name) => ({
+    "@type": "City",
+    "name": name,
+    "containedInPlace": { "@type": "State", "name": "Texas" }
+  })),
+  "description": serviceDescription,
+  "url": url
+};
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE },
+    { "@type": "ListItem", "position": 2, "name": "Service Areas", "item": `${SITE}/service-areas/` },
+    { "@type": "ListItem", "position": 3, "name": crumb, "item": url }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    "name": question,
+    "acceptedAnswer": { "@type": "Answer", "text": answer },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} schema={[schema, breadcrumb, faqSchema]}>
+
+  <HeroSection
+    overline={hero.overline}
+    heading={hero.heading}
+    subhead={hero.subhead}
+    imageSrc={hero.src}
+    imageAlt={hero.alt}
+    imagePosition={hero.position ?? 'object-center'}
+    scrim={hero.scrim ?? 0.5}
+    h1Measure={hero.h1Measure}
+    compact={true}
+  />
+
+  <TrustBar />
+
+  <section id={answer.id} class="section bg-charcoal">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7">
+          <p class="overline mb-3">The Short Answer</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">{answer.heading}</h2>
+          <p class="text-body-lg text-stone leading-relaxed">{answer.text}</p>
+        </div>
+        <div class="lg:col-span-5 card p-7">
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-4">{card.heading}</h3>
+          <ul class="flex flex-col gap-3">
+            {card.links.map(({ label, href }) => (
+              <li class="flex gap-3 text-body-sm leading-relaxed">
+                <svg class="flex-shrink-0 mt-1 text-gold" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <a href={href} class="text-stone hover:text-gold transition-colors underline underline-offset-2 cursor-pointer">{label}</a>
+              </li>
+            ))}
+          </ul>
+          {card.more && (
+            <div class="mt-6">
+              <a href={card.more.href} class="btn-text text-sm cursor-pointer">{card.more.label} &rarr;</a>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <slot />
+
+  <FAQAccordion heading={faqHeading} faqs={faqs} />
+
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">{linksOverline}</p>
+      <h2 class="font-display text-h2 text-warm-white mb-8">{linksHeading}</h2>
+      <div class="flex flex-wrap gap-4">
+        {links.map(({ label, href }) => (
+          <a href={href} class="card card-hover px-6 py-4 text-body text-warm-white cursor-pointer">{label}</a>
+        ))}
+        <a href="/service-areas/" class="btn-text self-center cursor-pointer">All service areas &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    heading={cta.heading}
+    body={cta.body}
+    ctaLabel="Book a Free Consultation"
+    ctaHref="/contact-kz-audio-video-san-antonio-tx/"
+    secondaryLabel="Call (210) 981-4098"
+    secondaryHref="tel:2109814098"
+  />
+
+</BaseLayout>

@@ -1,0 +1,121 @@
+---
+/**
+ * Spicewood whole-house and outdoor audio (Kelly, 2026-12-29). The only page aimed at music in Spicewood.
+ * Why: on 2026-12-29 KZ was #3 on the map and #5 in the regular results for "whole house audio installation
+ * near me" from Spicewood, and in neither for "outdoor speaker installation near me".
+ * Prices match /whole-house-audio-cost-san-antonio/ and /outdoor-tv-audio-cost-san-antonio/.
+ * Photos are Canyon Lake homes and a KZ pool job, and are labeled that way.
+ * FAQ questions: Google "People also ask" on "whole house audio installation near me", Spicewood, 2026-12-29.
+ */
+import TownServicePage from '../../components/sections/TownServicePage.astro';
+import AdviceList from '../../components/sections/AdviceList.astro';
+import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
+import { REVIEWS_SENTENCE } from '../../data/business';
+import { BRANDE_SCHRIEWER, ROBERT_WELSH_INSTALL, ZACK_CROFT } from '../../data/reviews';
+import { SPICEWOOD_HUB, SPICEWOOD_PAGES, others } from '../../data/lake-pages';
+
+const PATH = '/whole-house-audio-spicewood-tx/';
+
+const water = [
+  { t: 'Use more speakers and turn them down.', d: 'Four around the patio at a talking level beat two in the corners that have to shout.' },
+  { t: 'Point them back at the house.', d: 'Put the speakers at the edge of the yard and face them in. The people on the patio hear the music, and a lot less of it heads across the cove.' },
+  { t: 'Give the dock its own zone.', d: 'Then it is only on when somebody is down there.' },
+  { t: 'Set a top volume.', d: 'Most systems let you cap how loud a zone can go. Do it before the grandkids find the app.' },
+];
+
+const rooms = [
+  { src: '/images/projects/canyon-lake-fireplace-tv-wall/canyon-lake-audio-zone-sonos-kitchen.jpg', alt: 'Open white kitchen in a Canyon Lake home with music by KZ Audio & Video', w: 1400, h: 934, c: 'Kitchen. It is the room people leave the music on in.' },
+  { src: '/images/projects/canyon-lake-lake-house-audio/canyon-lake-dining-room-audio-sonos.jpg', alt: 'Dining room with stone walls and tall windows in a Canyon Lake home with whole house audio by KZ Audio & Video', w: 1024, h: 683, c: 'Dining room. Stone and glass bounce sound, so keep it low and spread out.' },
+  { src: '/images/projects/outdoor-av/rock-speaker-behind-pool-san-antonio.jpg', alt: 'Rock speaker in a planting bed behind a pool, part of a KZ Audio & Video outdoor audio job', w: 1170, h: 2532, c: 'Behind the pool. The speaker is the rock.' },
+];
+
+const faqs = [
+  {
+    question: 'How much does it cost to have a full audio system installed?',
+    answer: "At KZ Audio & Video, plan on about $1,900 per zone, and a zone is one room or area with its own volume. Three zones come to about $5,700, five to about $9,500 and eight to about $15,200. Outdoor zones vary more. A single patio runs $1,500 to $4,000 at KZ, and a patio plus a pool runs $4,000 to $10,000, because of the distance and the digging.",
+  },
+  {
+    question: 'How much does it cost to install a sound system in a house?',
+    answer: "First decide which kind you want. Surround sound for one TV room runs $3,000 to $5,000 at KZ Audio & Video. Music in several rooms is a different system, at about $1,900 per zone from KZ. Plenty of homes do both, and the TV room can be one of the music zones, so you are not paying for two sets of speakers in there.",
+  },
+  {
+    question: 'What is the best whole house sound system?',
+    answer: "The one everybody in the house will use. For most homes that means speakers in the ceiling, amplifiers in a closet and one app on the phone, and Sonos does that well. If you already have good ceiling speakers from an older Niles or Russound system, keep them and change what drives them. KZ Audio & Video installs several brands and picks by the room, the ceiling and who will be running it.",
+  },
+];
+---
+
+<TownServicePage
+  title="Whole House & Outdoor Audio Spicewood TX | KZ Audio & Video"
+  description="Whole house and outdoor audio in Spicewood TX: music in the rooms you use, on the patio, by the pool and at the dock, run from your phone. (210) 981-4098."
+  path={PATH}
+  crumb="Whole House Audio Spicewood TX"
+  serviceName="Whole House and Outdoor Audio Spicewood"
+  serviceType="Whole house and outdoor audio installation"
+  serviceDescription="Whole-house music and outdoor speaker installation in Spicewood TX, Bee Cave and Lakeway, for new homes at framing and finished homes."
+  areas={['Spicewood', 'Bee Cave', 'Lakeway']}
+  hero={{
+    overline: 'Spicewood · Inside, Outside, Dockside',
+    heading: 'Whole House and Outdoor Audio in Spicewood, TX',
+    subhead: 'KZ Audio & Video puts music in the kitchen, on the patio, by the pool and down at the water, all run from the phone in your pocket.',
+    src: '/images/projects/outdoor-av/speaker-hot-tub-san-antonio.jpg',
+    alt: 'Pool and spa with a stone wall and planting beds at a home with outdoor speakers by KZ Audio & Video',
+    scrim: 0.55,
+  }}
+  answer={{
+    id: 'spicewood-audio-installer',
+    heading: 'Who Installs Whole House Audio in Spicewood?',
+    text: `KZ Audio & Video installs whole-house and outdoor audio in Spicewood, Bee Cave and Lakeway, and audio is where we started in 1999. We put speakers in the ceilings and walls, outdoor speakers around the patio, pool and yard, and the amplifiers out of sight in a closet or a rack. You pick the music and the volume for each area from your phone. We install Sonos and Russound along with other brands. If you have older ceiling speakers that still sound good, we can often keep them and replace what runs them. At KZ, a zone costs about $1,900, so five zones come to about $9,500. In a new house the speaker wire goes in at framing, and we come back at trim to install the rest. KZ is rated ${REVIEWS_SENTENCE}. Every job starts with a free in-home consultation and a written quote. Call or text (210) 981-4098.`,
+  }}
+  card={{
+    heading: 'Good to know first',
+    links: [
+      { label: 'Music prices, zone by zone', href: '/whole-house-audio-cost-san-antonio/' },
+      { label: 'Outdoor TV and speaker prices', href: '/outdoor-tv-audio-cost-san-antonio/' },
+      { label: 'Old Niles or Russound: upgrade or replace?', href: '/whole-house-audio-san-antonio/#old-system' },
+      { label: 'Outdoor TVs and pool projectors', href: '/outdoor-audio-video-san-antonio/' },
+    ],
+    more: { label: 'Building? Speaker wire before drywall', href: '/new-construction-prewire-guide/' },
+  }}
+  faqHeading="Spicewood Audio Questions"
+  faqs={faqs}
+  linksOverline="More in Spicewood"
+  linksHeading="What Else KZ Does Out Here"
+  links={[...others(SPICEWOOD_PAGES, PATH), SPICEWOOD_HUB]}
+  cta={{
+    heading: 'Tell Us Where You Want the Music',
+    body: 'We walk the house and the yard, mark the zones with you, and send an itemized written quote.',
+  }}
+>
+  <AdviceList
+    overline="Outside, by the Lake"
+    heading="Sound Carries Over Water"
+    lead="Your neighbor across the cove can hear your patio. Good outdoor sound is about where the speakers point, not how much power they have."
+    items={water}
+    links={[{ label: 'More on outdoor audio and video', href: '/outdoor-audio-video-san-antonio/' }]}
+    photo={{
+      src: '/images/projects/outdoor-av/san-antonio-projector-pool.jpg',
+      alt: 'Outdoor projector screen over a lit pool at a home KZ Audio & Video wired near San Antonio',
+      w: 1600, h: 1200,
+      caption: 'A KZ pool projector and outdoor speakers near San Antonio.',
+    }}
+  />
+
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <p class="overline mb-3">Where It Goes</p>
+      <h2 class="font-display text-h2 text-warm-white mb-4">Start With the Rooms You Stand In</h2>
+      <p class="text-body-lg text-stone mb-10" style="max-width:62ch;">Put the money where people gather: the kitchen, the dining room and the patio. Guest rooms can wait, as long as the wire is in the wall.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {rooms.map(({ src, alt, w, h, c }) => (
+          <figure class="card overflow-hidden">
+            <img src={src} alt={alt} width={w} height={h} loading="lazy" class="w-full h-64 object-cover" />
+            <figcaption class="p-5 text-body-sm text-stone">{c}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <TestimonialsSection title="From KZ Audio Customers" featured={BRANDE_SCHRIEWER} secondary={[ROBERT_WELSH_INSTALL, ZACK_CROFT]} />
+</TownServicePage>

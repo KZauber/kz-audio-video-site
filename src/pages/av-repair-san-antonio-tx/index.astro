@@ -5,6 +5,7 @@ import TrustBar from '../../components/sections/TrustBar.astro';
 import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
 import FAQAccordion from '../../components/sections/FAQAccordion.astro';
 import CTASection from '../../components/sections/CTASection.astro';
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 import { ROBERT_WELSH_REPAIR } from '../../data/reviews';
 
 // KZ fixes setups, not equipment (Kelly, 2026-10-27). Never promise to repair a TV or other device here.
@@ -18,7 +19,7 @@ const schema = {
     "url": "https://kzaudioandvideo.com",
     "telephone": "+12109814098"
   },
-  "areaServed": "San Antonio, TX",
+  "areaServed": ["San Antonio, TX", "New Braunfels, TX", "Canyon Lake, TX", "Boerne, TX", "Spicewood, TX", "Bee Cave, TX", "Lakeway, TX", "Dripping Springs, TX", "Horseshoe Bay, TX", "Marble Falls, TX"],
   "description": "AV service in San Antonio TX for systems that stopped working because of the setup: wiring, connections and settings a cable or internet company or another installer left not working, including systems KZ did not install. KZ fixes setups and does not repair TVs, receivers, projectors or other devices.",
   "url": "https://kzaudioandvideo.com/av-repair-san-antonio-tx/"
 };
@@ -127,6 +128,12 @@ const featured = ROBERT_WELSH_REPAIR;
   <FAQAccordion
     heading="AV Repair: Frequently Asked Questions"
     faqs={faqs}
+  />
+
+  <LakeStrip
+    heading={'We Fix Systems in Spicewood and Lakeway Too'}
+    body={'Moved into a lake house with a rack full of equipment and no instructions? We sort those out. If it is an older theater, the Lakeway page shows what is usually worth keeping.'}
+    links={[{ label: 'Older theaters in Lakeway', href: '/home-theater-installation-lakeway-tx/' }, { label: 'Everything we do in Spicewood', href: '/service-areas/spicewood/' }]}
   />
 
   <CTASection

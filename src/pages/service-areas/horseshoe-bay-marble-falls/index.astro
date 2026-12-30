@@ -7,6 +7,9 @@
  * FAQ questions are Google "People also ask" wording, word for word, from searches run from Horseshoe
  * Bay and Marble Falls on 2026-11-22, logged in kz/website/faq-source-log.md.
  * Prices come from the cost pages and src/data/camera-prices.ts. No past job out here is claimed.
+ * 2026-12-29: home theater moved to /home-theater-installation-horseshoe-bay-tx/, so this page leads with
+ * cameras, Wi-Fi and audio (one page per search per town). "Do you need internet for security cameras" is a
+ * real search (about 40 a month in the US, DataForSEO, December 2026).
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroSection from '../../../components/sections/HeroSection.astro';
@@ -29,7 +32,7 @@ const schema = {
   "name": "KZ Audio & Video",
   "url": "https://kzaudioandvideo.com",
   "telephone": "+12109814098",
-  "description": "Home theater, wired security cameras, Starlink and Wi-Fi, whole-house and outdoor audio, and home control for homes around Horseshoe Bay, Marble Falls, Kingsland, Burnet and Lake Buchanan.",
+  "description": "Wired security cameras, Starlink and Wi-Fi, whole-house and outdoor audio, home control and home theater for homes around Horseshoe Bay, Marble Falls, Kingsland, Burnet and Lake Buchanan.",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "San Antonio",
@@ -55,20 +58,16 @@ const breadcrumb = {
 
 const faqs = [
   {
-    question: 'How much does it cost to install a home theater system?',
-    answer: "At KZ Audio & Video, surround sound added to a TV or projector you already have typically costs $3,000 to $5,000 for the speakers, subwoofer and AV receiver. A 4K projector and screen from KZ typically adds $4,000 to $25,000 for the projection parts, depending on the projector and the screen size. The biggest drivers are room size, projector or TV, how many speakers, and whether the room is new construction or already finished. In a new home around the Highland Lakes, the speaker and projector wire goes in at framing, so the finished room shows no cables. You get an itemized written quote after a free in-home consultation.",
-  },
-  {
-    question: 'How much does it cost to install a home theater room?',
-    answer: "At KZ Audio & Video, a media room in a room you already have, with a large 4K TV, surround sound and hidden wiring, runs $10,000 to $15,000. A dedicated KZ theater room with 4K projection, Dolby Atmos, tiered seating and acoustic treatment runs $15,000 to $50,000, and large custom rooms from KZ go to $100,000 or more. What moves the number is room size, projector or TV, how many speakers, and whether the walls are still open. If you are building, bring us in before drywall.",
-  },
-  {
     question: 'Can I install security cameras myself?',
     answer: `You can put up Wi-Fi cameras yourself, and for a spot with no way to run a cable, a Wi-Fi camera is what we would use too. A wired system is a different job: every camera needs a cable through the attic or walls to a recorder inside the house, each camera has to be placed and aimed, and the recorder and phone app have to be set up. In Texas, installing a camera system that records takes a license from the Texas Private Security Board, so look for a licensed installer. KZ Audio & Video holds license B-15669. At KZ, three to four wired 4K cameras with a recorder in your home run ${smallCams} installed, with no monthly fee.`,
   },
   {
     question: 'Where not to put security cameras?',
     answer: "Not where a camera cannot see what matters, and not where it sees what it should not. Skip spots that look straight into the afternoon sun or a bright light at night, places someone can reach the camera and turn it by hand, and anywhere it would look into a neighbor's windows or a bathroom. Mounted too high, every clip shows the top of a hat instead of a face. At a lake house, people forget the water side: the dock and the path up from the water are ways in too. We walk the property, find the real entry points, and give you a written quote.",
+  },
+  {
+    question: 'Do you need internet for security cameras?',
+    answer: "Not to record. A wired KZ Audio & Video system records to a box inside your house with no internet at all, so it keeps going when the service drops. You do need internet to watch live or play back video on your phone from somewhere else, and to get alerts. For a weekend house on the lake, that makes the internet worth getting right first. If there is no good cable service at the property, we put in Starlink and run the cameras off the same network.",
   },
 ];
 
@@ -86,7 +85,7 @@ const services = [
   {
     title: 'Home Theaters and Media Rooms',
     desc: 'A dedicated theater with a projector, Dolby Atmos and tiered seating, or a media room built around a big TV. At KZ Audio & Video, a dedicated theater runs $15,000 to $50,000 and large rooms go to $100,000 or more.',
-    href: '/home-theater-installation-san-antonio-tx/',
+    href: '/home-theater-installation-horseshoe-bay-tx/',
   },
   {
     title: 'Wired Security Cameras',
@@ -125,6 +124,8 @@ const awayList = [
 ];
 
 const nearby = [
+  { label: 'Horseshoe Bay & Kingsland theaters', href: '/home-theater-installation-horseshoe-bay-tx/' },
+  { label: 'Spicewood', href: '/service-areas/spicewood/' },
   { label: 'Johnson City & Blanco', href: '/service-areas/johnson-city-blanco/' },
   { label: 'Canyon Lake', href: '/service-areas/canyon-lake/' },
   { label: 'New Braunfels', href: '/service-areas/new-braunfels/' },
@@ -133,15 +134,15 @@ const nearby = [
 ---
 
 <BaseLayout
-  title="Horseshoe Bay & Marble Falls AV and Home Theater | KZ Audio"
-  description="Home theaters, wired security cameras, Starlink, Wi-Fi and outdoor audio for homes in Horseshoe Bay, Marble Falls, Kingsland and Lake Buchanan. (210) 981-4098."
+  title="Horseshoe Bay & Marble Falls Cameras, Wi-Fi & AV | KZ Audio"
+  description="Wired security cameras, Starlink, Wi-Fi and outdoor audio for lake homes in Horseshoe Bay, Marble Falls, Kingsland and Lake Buchanan. (210) 981-4098."
   schema={[schema, breadcrumb, faqSchema]}
 >
 
   <HeroSection
     overline="Highland Lakes · Lake LBJ · Lake Buchanan"
-    heading="Horseshoe Bay and Marble Falls Home Theater, Cameras and AV"
-    subhead="KZ Audio & Video wires lake homes from Horseshoe Bay and Marble Falls to Kingsland, Burnet and Lake Buchanan: home theaters, wired security cameras, Starlink and Wi-Fi, music inside and out, and the low voltage behind all of it."
+    heading="Horseshoe Bay and Marble Falls Cameras, Wi-Fi and Audio"
+    subhead="KZ Audio & Video wires lake homes from Horseshoe Bay and Marble Falls to Kingsland, Burnet and Lake Buchanan: wired security cameras, Starlink and Wi-Fi, music inside and out, home theaters, and the low voltage behind all of it."
     imageSrc="/images/projects/outdoor-av/san-antonio-projector-pool.jpg"
     imageAlt="Outdoor projector screen over a lit pool at a home KZ Audio & Video wired near San Antonio"
     imagePosition="object-center"
@@ -157,9 +158,9 @@ const nearby = [
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <div class="lg:col-span-7">
           <p class="overline mb-3">The Short Answer</p>
-          <h2 class="font-display text-h2 text-warm-white mb-6">Who Installs Home Theaters and Security Cameras Around Horseshoe Bay and Marble Falls?</h2>
+          <h2 class="font-display text-h2 text-warm-white mb-6">Who Installs Security Cameras, Wi-Fi and Audio Around Horseshoe Bay and Marble Falls?</h2>
           <p class="text-body-lg text-stone leading-relaxed">
-            KZ Audio & Video designs and installs home theaters, wired security cameras, Starlink and Wi-Fi, whole-house and outdoor audio, and home control for homes around Horseshoe Bay, Marble Falls, Kingsland, Burnet and Lake Buchanan. We have done this work since 1999 and are rated {REVIEWS_SENTENCE}. Our own crew runs the low voltage wire first, then installs and sets up the equipment, and we walk you through every piece before we leave. Camera work is done under our Texas Private Security Board license, B-15669. At KZ, three to four wired 4K cameras with a recorder in your home run {smallCams} with no monthly fee, a media room runs $10,000 to $15,000, and a dedicated theater runs $15,000 to $50,000. Building with a custom builder out here? We wire the house at framing, so the theater, speakers, cameras and Wi-Fi go in clean at trim. Every project starts with a free in-home consultation and an itemized written quote.
+            KZ Audio & Video designs and installs wired security cameras, Starlink and Wi-Fi, whole-house and outdoor audio, home control and home theaters for homes around Horseshoe Bay, Marble Falls, Kingsland, Burnet and Lake Buchanan. We have done this work since 1999 and are rated {REVIEWS_SENTENCE}. Our own crew runs the low voltage wire first, then installs and sets up the equipment, and we walk you through every piece before we leave. Camera work is done under our Texas Private Security Board license, B-15669. At KZ, three to four wired 4K cameras with a recorder in your home run {smallCams} with no monthly fee, a media room runs $10,000 to $15,000, and a dedicated theater runs $15,000 to $50,000. Building with a custom builder out here? We wire the house at framing, so the theater, speakers, cameras and Wi-Fi go in clean at trim. Every project starts with a free in-home consultation and an itemized written quote.
           </p>
         </div>
         <div class="lg:col-span-5 card p-7">
@@ -173,7 +174,7 @@ const nearby = [
             ))}
           </ul>
           <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-            <a href="/home-theater-cost-san-antonio/" class="btn-text text-sm cursor-pointer">Home theater prices &rarr;</a>
+            <a href="/home-theater-installation-horseshoe-bay-tx/" class="btn-text text-sm cursor-pointer">Home theaters out here &rarr;</a>
             <a href="/new-construction-prewire-guide/" class="btn-text text-sm cursor-pointer">Building a home? &rarr;</a>
           </div>
         </div>
@@ -250,7 +251,7 @@ const nearby = [
   />
 
   <FAQAccordion
-    heading="Highland Lakes Home Theater and Camera Questions"
+    heading="Highland Lakes Security Camera Questions"
     faqs={faqs}
   />
 

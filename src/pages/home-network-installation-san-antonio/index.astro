@@ -5,6 +5,7 @@ import TrustBar from '../../components/sections/TrustBar.astro';
 import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
 import FAQAccordion from '../../components/sections/FAQAccordion.astro';
 import CTASection from '../../components/sections/CTASection.astro';
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 import LowVoltageFirst from '../../components/sections/LowVoltageFirst.astro';
 import { GARY_S } from '../../data/reviews';
 
@@ -18,7 +19,7 @@ const schema = {
     "url": "https://kzaudioandvideo.com",
     "telephone": "+12109814098"
   },
-  "areaServed": "San Antonio, TX",
+  "areaServed": ["San Antonio, TX", "New Braunfels, TX", "Canyon Lake, TX", "Boerne, TX", "Spicewood, TX", "Bee Cave, TX", "Lakeway, TX", "Dripping Springs, TX", "Horseshoe Bay, TX", "Marble Falls, TX"],
   "description": "Home network and Wi-Fi installation in San Antonio TX. Whole-home Wi-Fi coverage, wired ethernet runs, network racks, and streaming-ready networks professionally installed.",
   "url": "https://kzaudioandvideo.com/home-network-installation-san-antonio/"
 };
@@ -129,7 +130,7 @@ const featured = GARY_S;
         Who Installs Home Networks in San Antonio?
       </h2>
       <p class="text-body-lg text-stone max-w-3xl leading-relaxed">
-        KZ Audio & Video installs home networks and whole-home Wi-Fi across San Antonio and the Texas Hill Country. A typical installation includes a professional router, wired access points for full-home coverage, ethernet runs to TVs and offices, and a clean network rack, with most projects landing between $800 and $3,500. The company has handled low voltage installation in San Antonio homes since 1999 and installs the theaters, whole-house audio, and camera systems that depend on those networks, so the network is designed around real streaming and smart home loads. Every project starts with a free in-home assessment that maps dead zones and device locations before anything is quoted. Call (210) 981-4098 to schedule.
+        KZ Audio & Video installs home networks and whole-home Wi-Fi across San Antonio, Spicewood and the Texas Hill Country. A typical installation includes a professional router, wired access points for full-home coverage, ethernet runs to TVs and offices, and a clean network rack, with most projects landing between $800 and $3,500. The company has handled low voltage installation in San Antonio homes since 1999 and installs the theaters, whole-house audio, and camera systems that depend on those networks, so the network is designed around real streaming and smart home loads. Every project starts with a free in-home assessment that maps dead zones and device locations before anything is quoted. Call (210) 981-4098 to schedule.
       </p>
 
       <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3">
@@ -155,6 +156,12 @@ const featured = GARY_S;
     rough="Data cable to every TV, office, and access point location, home-run to one network rack, pulled alongside the theater, audio, and camera wire."
     installs="We install the rack, switch, router, and wired access points, then test the coverage room by room."
     existing="In a finished home we add data lines where the house needs them, then install the network."
+  />
+
+  <LakeStrip
+    heading={'Wi-Fi in Spicewood, Out to the Shop and the Dock'}
+    body={'On acreage the house is the easy part. We have run internet to a boat dock on Lake Travis, and the Spicewood page covers what it takes.'}
+    links={[{ label: 'Starlink and Wi-Fi in Spicewood', href: '/starlink-installation-spicewood-tx/' }, { label: 'Everything we do in Spicewood', href: '/service-areas/spicewood/' }]}
   />
 
   <CTASection

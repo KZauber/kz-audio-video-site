@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import HeroSection from "../../components/sections/HeroSection.astro";
 import TrustBar from "../../components/sections/TrustBar.astro";
 import CTASection from "../../components/sections/CTASection.astro";
+import LakeStrip from '../../components/sections/LakeStrip.astro';
 
 const schema = {
   "@context": "https://schema.org",
@@ -14,7 +15,7 @@ const schema = {
     "url": "https://kzaudioandvideo.com",
     "telephone": "+12109814098",
   },
-  "areaServed": ["San Antonio", "Boerne", "Canyon Lake", "Helotes", "Bulverde", "Stone Oak", "New Braunfels", "Schertz", "Seguin"],
+  "areaServed": ["San Antonio", "Boerne", "Canyon Lake", "Helotes", "Bulverde", "Stone Oak", "New Braunfels", "Schertz", "Seguin", "Spicewood", "Bee Cave", "Lakeway", "Dripping Springs", "Horseshoe Bay", "Marble Falls"],
   "description": "What home theater, surround sound, whole-house audio, and AV installation costs in San Antonio TX. Real price ranges, an instant estimate calculator, and answers to the most common cost questions.",
   "url": "https://kzaudioandvideo.com/home-theater-cost-san-antonio/",
   "offers": {
@@ -392,6 +393,12 @@ const calcGroups = [
       </div>
     </div>
   </section>
+
+  <LakeStrip
+    heading={'Same KZ Prices in Spicewood and Around the Lakes'}
+    body={'These ranges hold for homes in Spicewood, Bee Cave, Lakeway and Horseshoe Bay. The room decides the price, and each of those towns has its own page on how to plan one.'}
+    links={[{ label: 'Home theaters in Spicewood', href: '/home-theater-installation-spicewood-tx/' }, { label: 'Horseshoe Bay and Kingsland', href: '/home-theater-installation-horseshoe-bay-tx/' }]}
+  />
 
   <CTASection
     heading="Get a Real Number for Your Space."

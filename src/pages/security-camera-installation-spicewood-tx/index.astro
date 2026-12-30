@@ -1,0 +1,125 @@
+---
+/**
+ * Spicewood security cameras (Kelly, 2026-12-29). The only page aimed at cameras in Spicewood.
+ * Prices come from src/data/camera-prices.ts. The 25 feet figure is the one on the San Antonio camera page
+ * (industry identification standard, 250 pixels per meter). 328 feet is the 100 meter limit for network cable.
+ * The Westlake job is real (filmed 2026-11-06); it is a Westlake job and is always labeled that way.
+ * FAQ questions: Google "People also ask" on "security camera installation near me", Spicewood, 2026-12-29, and
+ * "how far can security cameras see" (about 140 US searches a month, DataForSEO, December 2026).
+ * Left for the January camera work: no subscription, how long footage keeps, recording sound.
+ */
+import TownServicePage from '../../components/sections/TownServicePage.astro';
+import AdviceList from '../../components/sections/AdviceList.astro';
+import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
+import { CAMERA_TIERS } from '../../data/camera-prices';
+import { REVIEWS_SENTENCE } from '../../data/business';
+import { ALY_BEYNON, ZACK_CROFT, STAPLETON_FAMILY } from '../../data/reviews';
+import { SPICEWOOD_HUB, SPICEWOOD_PAGES, others } from '../../data/lake-pages';
+
+const PATH = '/security-camera-installation-spicewood-tx/';
+
+const spots = [
+  { t: 'The gate', d: 'A wide 4K camera can show you who somebody is from about 25 feet. If the house sits 300 feet back, the camera on the porch sees headlights. Put one at the gate, where cars slow down.' },
+  { t: 'The path up from the water', d: 'Aim it along the path and the stairs. Point it out at the lake and the glare off the water ruins the picture all afternoon.' },
+  { t: 'The shop, barn or boat garage', d: 'One camera on the door and one on whatever you would hate to lose.' },
+  { t: 'The house', d: 'Front door, back door, garage, and any side of the house the driveway does not pass.' },
+];
+
+const faqs = [
+  {
+    question: 'How much would it cost to have security cameras installed?',
+    answer: `At KZ Audio & Video, three to four wired 4K cameras with a recorder in your home run ${CAMERA_TIERS[0].p} installed. Five to eight run ${CAMERA_TIERS[1].p}, and nine to sixteen run ${CAMERA_TIERS[2].p}. On acreage, the camera count is only half of it. A gate at the end of a long driveway may need a trench, a pole or a wireless link, and we quote those per job after we walk the property.`,
+  },
+  {
+    question: 'What is the average cost of installing security cameras?',
+    answer: "For planning, figure $600 to $900 per wired camera at KZ Audio & Video. That counts the camera, the cable, the mounting, the setup and its share of the recorder. If the builder already ran the camera wire, there is less to do and it shows in the price. A camera 200 feet from the house takes more.",
+  },
+  {
+    question: 'How far can security cameras see?',
+    answer: "Farther than they can recognize anybody. A wide-angle 4K camera will show a truck moving at the end of a long driveway, but it can only identify a face from about 25 feet. To read a face or a plate farther out, you need a camera with a zoom lens aimed at one spot. At night, the range on the box is how far its light reaches, and that is not how far away you can tell who it is. KZ Audio & Video picks the lens for the distance at each spot.",
+  },
+];
+---
+
+<TownServicePage
+  title="Security Camera Installation Spicewood TX | KZ Audio & Video"
+  description="Wired security camera installation in Spicewood TX for gates, long driveways, shops and docks. Texas license B-15669, recorder in your home. (210) 981-4098."
+  path={PATH}
+  crumb="Security Camera Installation Spicewood TX"
+  serviceName="Security Camera Installation Spicewood"
+  serviceType="Security camera installation"
+  serviceDescription="Wired security camera installation for homes in Spicewood TX, Bee Cave and Lakeway, including gates, long driveways, outbuildings and the water side of the house."
+  areas={['Spicewood', 'Bee Cave', 'Lakeway']}
+  hero={{
+    overline: 'Spicewood · Wired Cameras · License B-15669',
+    heading: 'Security Camera Installation in Spicewood, TX',
+    subhead: 'Out here there is a gate, a long driveway, maybe a shop, and a side of the house that faces the water. KZ Audio & Video wires cameras for all of it.',
+    src: '/images/projects/westlake-cameras/aiming-turret-camera-stucco-westlake-austin-hero.jpg',
+    alt: 'KZ Audio & Video technician aiming a white turret security camera on a stucco wall in Westlake, Austin',
+    scrim: 0.4,
+  }}
+  answer={{
+    id: 'spicewood-camera-installer',
+    heading: 'Who Installs Security Cameras in Spicewood?',
+    text: `KZ Audio & Video installs wired security cameras in Spicewood, Bee Cave and Lakeway, under Texas Private Security Board license B-15669. Each camera gets one network cable that carries its power and its picture back to a recorder inside your house. You watch live or play it back on your phone, and a wired system from KZ has no monthly fee. We install Illumivue, Alibi and UniFi cameras. Where there is no way to get a cable, we test the signal and put a Wi-Fi camera there. If your builder already ran the camera wire, we can hang the cameras and set up the recorder. At KZ, three to four wired cameras with a recorder run ${CAMERA_TIERS[0].p}, and five to eight run ${CAMERA_TIERS[1].p}. KZ is rated ${REVIEWS_SENTENCE}. We walk the property with you first, then put the whole price in writing. Call or text (210) 981-4098.`,
+  }}
+  card={{
+    heading: 'What to ask any camera company',
+    links: [
+      { label: 'What does it cost, camera by camera?', href: '/security-camera-installation-cost-san-antonio/' },
+      { label: 'Where should each camera go?', href: '/security-camera-installation-san-antonio/' },
+      { label: 'Can the cameras share my UniFi network?', href: '/unifi-installer-san-antonio/' },
+      { label: 'What wire should I run before drywall?', href: '/new-construction-prewire-guide/' },
+    ],
+    more: { label: 'Camera prices and calculator', href: '/security-camera-installation-cost-san-antonio/' },
+  }}
+  faqHeading="Spicewood Security Camera Questions"
+  faqs={faqs}
+  linksOverline="More in Spicewood"
+  linksHeading="What Else KZ Does Out Here"
+  links={[...others(SPICEWOOD_PAGES, PATH), SPICEWOOD_HUB, { label: 'Cameras near Horseshoe Bay', href: '/service-areas/horseshoe-bay-marble-falls/' }]}
+  cta={{
+    heading: 'Walk the Property With Us',
+    body: 'We go from the gate to the water, mark where each camera should go, and send you an itemized written quote.',
+  }}
+>
+  <AdviceList
+    overline="Where They Go"
+    heading="A Place on Acreage Has More Than a Front Door"
+    lead="Most camera plans are drawn for a house on a city lot. Yours has ways in that a doorbell camera will never see."
+    items={spots}
+    after="A network cable is good for 328 feet. If the gate is farther than that, it takes a wireless link or a powered box partway, so measure the driveway before anybody quotes you."
+    photo={{
+      src: '/images/projects/unifi-cameras/unifi-camera-access-point-metal-building-corner.jpg',
+      alt: 'Wired security camera and outdoor Wi-Fi access point on the corner of a metal building, installed by KZ Audio & Video',
+      w: 1400, h: 1867,
+      caption: 'A metal building with a wired camera on the corner and Wi-Fi beside it.',
+    }}
+  />
+
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <figure class="lg:col-span-5 card overflow-hidden order-last lg:order-first">
+          <img src="/images/projects/westlake-cameras/mounting-security-camera-ladder-westlake-austin.jpg" alt="KZ Audio & Video technician on a ladder mounting a security camera high on a stucco house in Westlake, Austin" width="1080" height="1350" loading="lazy" class="w-full h-auto" />
+        </figure>
+        <div class="lg:col-span-7">
+          <p class="overline mb-3">A Real Job Down the Road</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">The Builder Ran the Wire. We Hung the Cameras.</h2>
+          <p class="text-body-lg text-stone leading-relaxed mb-4">
+            This house in Westlake was still going up when we came to finish the cameras. The wire was already in the walls. We drilled the stucco, put ends on each cable, set the base plates, then hung and aimed every camera from the ladder: garage, front, corner, back and pool.
+          </p>
+          <p class="text-body text-stone leading-relaxed mb-4">
+            If you are building in Spicewood, ask for that wire now, even if the cameras wait a year. One cable to each corner, each outside door, the garage and the gate.
+          </p>
+          <p class="text-body text-stone leading-relaxed mb-8">
+            Then put the recorder, the network switch and the router on one battery backup. The cameras get their power through the network cable, so when the lights blink, they keep recording.
+          </p>
+          <a href="/security-camera-installation-cost-san-antonio/" class="btn-text cursor-pointer">What cameras cost at KZ &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <TestimonialsSection title="From KZ Camera Customers" featured={ZACK_CROFT} secondary={[ALY_BEYNON, STAPLETON_FAMILY]} />
+</TownServicePage>

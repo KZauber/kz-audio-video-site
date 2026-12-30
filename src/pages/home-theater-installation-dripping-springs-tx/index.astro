@@ -1,0 +1,257 @@
+---
+/**
+ * Dripping Springs home theater page (Kelly, 2026-12-29: "Build them").
+ * The only page aimed at home theater in Dripping Springs. Why this town: the Google listing showed #2
+ * on the map there with the town typed (1 of 2 checks that day), and KZ's own site was not on page one
+ * (SocialMedia repo, kz/logs/KZ-Local-Searches-2026-10-26.md).
+ * Real work used: the Dripping Springs barn (src/data/area-jobs.ts). The Starlink quote is linked, not
+ * repeated, and is a quote, never called a finished job. No Dripping Springs theater is claimed.
+ * FAQ questions are Google "People also ask" wording, word for word, from "home theater installation
+ * near me" searched from Dripping Springs on 2026-12-29, logged in kz/website/faq-source-log.md.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/sections/HeroSection.astro';
+import TrustBar from '../../components/sections/TrustBar.astro';
+import ProjectsGrid from '../../components/sections/ProjectsGrid.astro';
+import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
+import FAQAccordion from '../../components/sections/FAQAccordion.astro';
+import LowVoltageFirst from '../../components/sections/LowVoltageFirst.astro';
+import CTASection from '../../components/sections/CTASection.astro';
+import { THEATER_PROJECTS } from '../../data/area-jobs';
+import { REVIEWS_SENTENCE } from '../../data/business';
+import { DENNIS_GARRETT, GARY_S, BRANDE_SCHRIEWER } from '../../data/reviews';
+
+const PAGE_URL = 'https://kzaudioandvideo.com/home-theater-installation-dripping-springs-tx/';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Home Theater Installation Dripping Springs",
+  "serviceType": "Home theater installation",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "KZ Audio & Video",
+    "url": "https://kzaudioandvideo.com",
+    "telephone": "+12109814098"
+  },
+  "areaServed": ["Dripping Springs", "Driftwood"].map((name) => ({
+    "@type": "City",
+    "name": name,
+    "containedInPlace": { "@type": "State", "name": "Texas" }
+  })),
+  "description": "Home theater and media room installation in Dripping Springs TX, with low voltage prewire for new homes and Wi-Fi, Starlink and music for barns and outbuildings.",
+  "url": PAGE_URL
+};
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kzaudioandvideo.com" },
+    { "@type": "ListItem", "position": 2, "name": "Service Areas", "item": "https://kzaudioandvideo.com/service-areas/" },
+    { "@type": "ListItem", "position": 3, "name": "Home Theater Installation Dripping Springs TX", "item": PAGE_URL }
+  ]
+};
+
+const faqs = [
+  {
+    question: 'What is the average cost of installing a home theater system?',
+    answer: "An average will not help you much, because a soundbar and a room with eight recliners both get called a home theater. Here is what the work costs at KZ Audio & Video. Surround sound added to a TV you already own runs $3,000 to $5,000. A media room, with a large 4K TV, surround sound and the wiring hidden, runs $10,000 to $15,000. A dedicated KZ theater with a projector, Dolby Atmos and tiered seating runs $15,000 to $50,000, and large custom rooms go to $100,000 or more. Room size, the screen, the number of speakers and whether the walls are still open decide where you land.",
+  },
+  {
+    question: 'What are some common home theater mistakes?',
+    answer: "Buying the gear before anyone measures the room is the big one. For a 4K picture you want to sit about 1 to 1.5 times the screen's diagonal away, so the couch picks the screen, not the store. The next ones: a projector in a room full of windows, a center speaker shut inside a cabinet, and the seats pushed flat against the back wall. In a new house, the mistake that costs the most to fix is closing the walls before the speaker wire is in them.",
+  },
+  {
+    question: 'Do I really need 5.1 surround sound?',
+    answer: "Not in every room. In a bedroom or a small den, a premium soundbar with a wireless subwoofer does the job, and at KZ Audio & Video that runs $800 to $2,000 installed. In the room where you sit down to watch a movie, 5.1 is where it starts to feel like a theater: three speakers up front, two at your sides and a subwoofer. A 5.1 or 7.1 system from KZ runs $3,000 to $5,000 added to a TV you already own. Building in Dripping Springs and not sure yet? Run the wire anyway and cap it behind the wall. The speakers can come later.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    "name": question,
+    "acceptedAnswer": { "@type": "Answer", "text": answer },
+  })),
+};
+
+const prices = [
+  { label: 'Surround sound added to your TV', price: '$3,000 to $5,000' },
+  { label: 'Media room with a large 4K TV', price: '$10,000 to $15,000' },
+  { label: 'Dedicated theater room', price: '$15,000 to $50,000' },
+  { label: 'Large custom rooms', price: 'to $100,000 or more' },
+];
+
+const rooms = [
+  {
+    title: 'A bonus room in the house',
+    desc: 'Usually the best pick. Take the room with the fewest windows and put a blackout shade on the one it has. With seats 10 feet from the screen wall, a 4K screen of about 80 to 120 inches fits.',
+  },
+  {
+    title: 'The great room',
+    desc: 'If the wall faces a lot of glass, choose a large TV over a projector, because daylight washes a projected picture out. Speakers go in the wall and ceiling, so the room still looks like a living room.',
+  },
+  {
+    title: 'The barn or the shop',
+    desc: 'It works once the building is insulated, finished inside, and heated and cooled, because bare metal walls echo. Get the wire in before the drywall, and plan how the internet reaches it from the house.',
+  },
+];
+---
+
+<BaseLayout
+  title="Home Theater Installation Dripping Springs TX | KZ Audio"
+  description="Home theater installation in Dripping Springs TX since 1999. A media room from KZ Audio & Video runs $10,000 to $15,000, a dedicated theater $15,000 to $50,000."
+  schema={[schema, breadcrumb, faqSchema]}
+>
+
+  <HeroSection
+    overline="Dripping Springs · Driftwood · Since 1999"
+    heading="Home Theater Installation in Dripping Springs, TX"
+    subhead="KZ Audio & Video designs and installs theater rooms and media rooms for homes in Dripping Springs and Driftwood. If the property has a barn, the same crew takes the Wi-Fi, Starlink and music out there too."
+    imageSrc="/images/projects/davids-theater/san-antonio-home-theater-star-wars-theme-hero.jpg"
+    imageAlt="Dedicated home theater with a fixed-frame screen and built-in display shelves, installed by KZ Audio & Video in San Antonio"
+    imagePosition="object-center"
+    scrim={0.5}
+    compact={true}
+  />
+
+  <TrustBar />
+
+  <!-- Self-contained answer, written to be quoted. Prices match the San Antonio theater and cost pages. -->
+  <section id="dripping-springs-home-theater-installer" class="section bg-charcoal">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7">
+          <p class="overline mb-3">The Short Answer</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">Who Installs Home Theaters in Dripping Springs?</h2>
+          <p class="text-body-lg text-stone leading-relaxed">
+            KZ Audio & Video designs and installs home theaters in Dripping Springs and Driftwood. We have been in the audio business since 1999 and are rated {REVIEWS_SENTENCE}. At KZ, a media room runs $10,000 to $15,000: a large 4K TV, surround sound and hidden wiring in a room you already have. A dedicated theater with a projector, Dolby Atmos and tiered seating runs $15,000 to $50,000. We already work in Dripping Springs. In one barn we ran the low voltage before the drywall, then came back and finished it with UniFi Wi-Fi, Starlink and two zones of music. Building a house? Call before the insulation goes in, while the theater wire can still run through open walls. If yours is already finished, we come out for a free in-home consultation, measure the room and send you an itemized quote. Call or text (210) 981-4098.
+          </p>
+        </div>
+        <div class="lg:col-span-5 card p-7">
+          <h3 class="font-sans font-semibold text-h4 text-warm-white mb-5">What it costs at KZ Audio & Video</h3>
+          <dl class="flex flex-col">
+            {prices.map(({ label, price }) => (
+              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-6 gap-y-1 py-3 border-b border-smoke/60">
+                <dt class="text-body-sm text-stone">{label}</dt>
+                <dd class="text-body-sm font-semibold text-warm-white whitespace-nowrap sm:text-right">{price}</dd>
+              </div>
+            ))}
+          </dl>
+          <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/home-theater-cost-san-antonio/" class="btn-text text-sm cursor-pointer">What moves the price &rarr;</a>
+            <a href="/home-theater-projects-san-antonio/" class="btn-text text-sm cursor-pointer">Finished theaters &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Which room -->
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">Pick the Room First</p>
+      <h2 class="font-display text-h2 text-warm-white mb-10">House, Great Room or Barn: Where the Theater Goes</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {rooms.map(({ title, desc }) => (
+          <div class="card p-7">
+            <h3 class="font-sans font-semibold text-h4 text-warm-white mb-3">{title}</h3>
+            <p class="text-body text-stone leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- The real local job -->
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <figure class="lg:col-span-5 card overflow-hidden order-last lg:order-first">
+          <img
+            src="/images/projects/barn-prewire/barn-low-voltage-prewire-dripping-springs.jpg"
+            alt="Low voltage cable runs across the floor of an insulated barn before drywall, prewired by KZ Audio & Video in Dripping Springs"
+            width="900"
+            height="1200"
+            loading="lazy"
+            class="w-full h-auto"
+          />
+          <figcaption class="p-5 text-body-sm text-stone">The barn while we were wiring it: insulation up, no drywall yet.</figcaption>
+        </figure>
+        <div class="lg:col-span-7">
+          <p class="overline mb-3">A Real Dripping Springs Job</p>
+          <h2 class="font-display text-h2 text-warm-white mb-6">We Wired This Barn Before the Drywall</h2>
+          <p class="text-body-lg text-stone leading-relaxed mb-4">
+            Every cable in the photo had to be in place before the walls closed. Today that barn has UniFi Wi-Fi, Starlink and two zones of music, with speakers on the wall.
+          </p>
+          <p class="text-body text-stone leading-relaxed mb-4">
+            A theater goes the same way. Speaker wire for every channel, a line to the projector and network cable at the screen wall all go in at framing, and nobody sees them again.
+          </p>
+          <p class="text-body text-stone leading-relaxed mb-8">
+            Need the internet carried from the house to a barn or a shop? Our Starlink page shows a real quote for a Dripping Springs property, with the price and what it covered.
+          </p>
+          <div class="flex flex-wrap gap-x-6 gap-y-3">
+            <a href="/starlink-installation-san-antonio/" class="btn-text cursor-pointer">See the Starlink quote &rarr;</a>
+            <a href="/new-construction-prewire-guide/" class="btn-text cursor-pointer">Prewire checklist &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProjectsGrid
+    projects={THEATER_PROJECTS}
+    overline="Finished Rooms"
+    heading="Theaters KZ Has Built From Canyon Lake to San Antonio"
+    bg="bg-slate-surface"
+    intro="Open a room to see the photos and what went into it."
+  />
+
+  <TestimonialsSection title="Reviews From KZ Customers" featured={DENNIS_GARRETT} secondary={[GARY_S, BRANDE_SCHRIEWER]} />
+
+  <LowVoltageFirst
+    heading="Building in Dripping Springs? Wire It First"
+    rough="Speaker wire for every channel, a line to the projector, network cable to the screen wall and the equipment rack, and a run toward the barn while the trenches are open."
+    installs="We come back at trim to hang the screen and projector, set the speakers and the rack, and calibrate the sound to your seats."
+    existing="In a finished Dripping Springs home, the same wire goes through the attic and the walls, and then we install."
+  />
+
+  <FAQAccordion
+    heading="Dripping Springs Home Theater Questions"
+    faqs={faqs}
+  />
+
+  <!-- Nearby areas -->
+  <section class="section bg-slate-surface">
+    <div class="container-main">
+      <p class="overline mb-3">Nearby</p>
+      <h2 class="font-display text-h2 text-warm-white mb-8">Home Theaters Around the Hill Country</h2>
+      <div class="flex flex-wrap gap-4">
+        {[
+          { label: 'Spicewood', href: '/home-theater-installation-spicewood-tx/' },
+          { label: 'Bee Cave', href: '/home-theater-installation-bee-cave-tx/' },
+          { label: 'Lakeway', href: '/home-theater-installation-lakeway-tx/' },
+          { label: 'Horseshoe Bay & Marble Falls', href: '/service-areas/horseshoe-bay-marble-falls/' },
+          { label: 'Johnson City & Blanco', href: '/service-areas/johnson-city-blanco/' },
+          { label: 'San Marcos', href: '/home-theater-installation-san-marcos-tx/' },
+        ].map(({ label, href }) => (
+          <a href={href} class="card card-hover px-6 py-4 text-body text-warm-white cursor-pointer">{label}</a>
+        ))}
+        <a href="/service-areas/" class="btn-text self-center cursor-pointer">All service areas &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    heading="Book a Free Consultation in Dripping Springs"
+    body="Tell us which room you have in mind, or send the plans if you are building. We come out, measure, and send an itemized written quote."
+    ctaLabel="Book a Free Consultation"
+    ctaHref="/contact-kz-audio-video-san-antonio-tx/"
+    secondaryLabel="Call (210) 981-4098"
+    secondaryHref="tel:2109814098"
+  />
+
+</BaseLayout>

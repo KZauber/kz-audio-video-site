@@ -1,0 +1,119 @@
+---
+/**
+ * Bee Cave home theater (Kelly, 2026-12-29). The only page aimed at home theater in Bee Cave.
+ * Its own angle: the room the plans call a "media room", and how to find out what is already wired in it.
+ * No past Bee Cave job is on file, so none is claimed. The hero is a real KZ theater; its town is not named.
+ * FAQ questions are real searches (DataForSEO, US, December 2026): "what is a media room" about 260 a month,
+ * "is a media room worth it" and "how much does it cost to build a media room" about 10 a month each.
+ */
+import TownServicePage from '../../components/sections/TownServicePage.astro';
+import AdviceList from '../../components/sections/AdviceList.astro';
+import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
+import { REVIEWS_SENTENCE } from '../../data/business';
+import { BRANDE_SCHRIEWER, CHRIS_NORRIS, DENNIS_GARRETT } from '../../data/reviews';
+import { LAKE_THEATER_PAGES, SPICEWOOD_HUB, others } from '../../data/lake-pages';
+
+const PATH = '/home-theater-installation-bee-cave-tx/';
+
+const clues = [
+  { t: 'Blank plates on the walls and ceiling.', d: 'Take one off and look. Two-conductor wire is for speakers. Count the plates: five or seven around the room means somebody planned surround sound.' },
+  { t: 'An outlet in the ceiling.', d: 'That is where the builder expected a projector to hang. Look for a cable next to it.' },
+  { t: 'A metal can in a closet.', d: 'The speaker, TV and network wires usually end there, or behind a plate in the back of the room.' },
+  { t: 'The date on the house.', d: 'An HDMI cable buried in the wall ten years ago may not carry today\'s 4K picture. Speaker wire that old is fine.' },
+];
+
+const levels = [
+  { t: 'Use the TV you have', p: '$3,000 to $5,000', d: 'KZ adds 5.1 or 7.1 surround sound on the wire that is already in the walls.' },
+  { t: 'Finish the media room', p: '$10,000 to $15,000', d: 'A large 4K TV, surround sound and every wire hidden, with one remote. The room still works for homework and football.' },
+  { t: 'Turn it into a theater', p: '$15,000 to $50,000', d: 'A projector, a fixed screen, Dolby Atmos, dark walls and seats on a riser. Large custom rooms from KZ go to $100,000 or more.' },
+];
+
+const faqs = [
+  {
+    question: 'What is a media room?',
+    answer: "A media room is a regular room set up for movies, games and sports, usually with a big TV, surround sound and comfortable seats. The lights can stay on and people can talk. A home theater is a room built for one thing: it is dark, it has a projector and a screen, and the seats face front. Builders use the two names loosely, so go by what is in the walls. KZ Audio & Video builds both.",
+  },
+  {
+    question: 'Is a media room worth it?',
+    answer: "If your family already piles onto the couch together, yes. It gets used on weeknights, which is more than some dedicated theaters can say. Go with a media room if the space has windows, doubles as a playroom or opens to the rest of the house. Go with a theater if you have a room with a door, few windows and nobody else asking for it. KZ Audio & Video will tell you which one your room can be.",
+  },
+  {
+    question: 'How much does it cost to build a media room?',
+    answer: "At KZ Audio & Video, a finished media room runs $10,000 to $15,000. That covers a large 4K TV, 5.1 or 7.1 surround sound, the hidden wiring and one remote for all of it. A room the builder already wired takes less work than one that was not. Furniture, paint and any carpentry are separate. If you own a good TV already, surround sound alone from KZ runs $3,000 to $5,000.",
+  },
+];
+---
+
+<TownServicePage
+  title="Home Theater Installation Bee Cave TX | KZ Audio & Video"
+  description="Home theater and media room installation in Bee Cave TX. How to find the wiring your builder left, and what it costs to finish the room. (210) 981-4098."
+  path={PATH}
+  crumb="Home Theater Installation Bee Cave TX"
+  serviceName="Home Theater Installation Bee Cave"
+  serviceType="Home theater installation"
+  serviceDescription="Home theater, media room and surround sound installation in Bee Cave TX, including rooms the builder already wired."
+  areas={['Bee Cave']}
+  hero={{
+    overline: 'Bee Cave · Media Rooms and Theaters',
+    heading: 'Home Theater Installation in Bee Cave, TX',
+    subhead: 'Is there a room upstairs the builder called a media room, with blank plates on the walls? KZ Audio & Video finds out what is behind them and finishes the job.',
+    src: '/images/projects/young-theater/stone-oak-home-theater-hero.jpg',
+    alt: 'Dedicated home theater with two rows of leather recliners, a projection screen and wall sconces, installed by KZ Audio & Video',
+    scrim: 0.35,
+  }}
+  answer={{
+    id: 'bee-cave-home-theater-installer',
+    heading: 'Who Installs Home Theaters in Bee Cave?',
+    text: `KZ Audio & Video installs home theaters and media rooms in Bee Cave. We have been in the audio business since 1999 and are rated ${REVIEWS_SENTENCE}. If your builder already ran wire for a media room, we test it, use what is good and tell you what is missing. If nothing was run, we fish the wire through the attic and walls. At KZ, surround sound added to your own TV runs $3,000 to $5,000, a finished media room runs $10,000 to $15,000, and a dedicated theater with a projector and Dolby Atmos runs $15,000 to $50,000. Our own crew does all of it, from the wire to the sound setup for your seats, and shows you how to run it before we go. You get a free in-home consultation and an itemized quote in writing before anything starts. Call or text (210) 981-4098.`,
+  }}
+  card={{
+    heading: 'Decide before you spend',
+    links: [
+      { label: 'How big a TV fits the room?', href: '/what-size-tv-for-my-room/' },
+      { label: 'Projector or TV?', href: '/projector-vs-tv-home-theater/' },
+      { label: 'Soundbar or surround sound?', href: '/soundbar-vs-surround-sound/' },
+      { label: 'Turning a spare room into a theater', href: '/home-theater-room-conversion-san-antonio/' },
+    ],
+    more: { label: 'Home theater prices', href: '/home-theater-cost-san-antonio/' },
+  }}
+  faqHeading="Bee Cave Media Room Questions"
+  faqs={faqs}
+  linksHeading="Theaters in Other Lake Towns"
+  links={[...others(LAKE_THEATER_PAGES, PATH), SPICEWOOD_HUB]}
+  cta={{
+    heading: 'Find Out What Is in Your Walls',
+    body: 'We open the plates, test the wire and tell you what the room can be. Then you get an itemized written quote.',
+  }}
+>
+  <AdviceList
+    overline="Look Before You Buy"
+    heading="The Room May Already Be Wired"
+    lead="Builders often wire a media room and stop there. Four things tell you how far they got."
+    items={clues}
+    after="Take a picture of each plate with the cover off and text them to us at (210) 981-4098. We can usually tell from the photos what the builder had in mind."
+    photo={{
+      src: '/images/projects/young-theater/stone-oak-theater-seating.jpeg.jpg',
+      alt: 'Two rows of quilted leather recliners in a finished black home theater by KZ Audio & Video',
+      w: 1400, h: 1866,
+      caption: 'KZ wired this theater at framing and came back to finish it.',
+    }}
+  />
+
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <p class="overline mb-3">Three Ways to Finish It</p>
+      <h2 class="font-display text-h2 text-warm-white mb-10">What the Room Costs at KZ</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {levels.map(({ t, p, d }) => (
+          <article class="card p-7 flex flex-col gap-3">
+            <h3 class="font-sans font-semibold text-h4 text-warm-white">{t}</h3>
+            <p class="text-body text-stone leading-relaxed">{d}</p>
+            <p class="font-display font-bold text-gold mt-auto pt-2" style="font-size:1.4rem;line-height:1.15;">{p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <TestimonialsSection title="From KZ Theater Owners" featured={BRANDE_SCHRIEWER} secondary={[DENNIS_GARRETT, CHRIS_NORRIS]} />
+</TownServicePage>

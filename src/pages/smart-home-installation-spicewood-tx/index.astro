@@ -1,0 +1,126 @@
+---
+/**
+ * Spicewood smart home (Kelly, 2026-12-29). The only page aimed at smart home in Spicewood.
+ * Prices come from /home-automation-cost-san-antonio/. No home control brand is ever named (Kelly, 2026-11-05).
+ * The Westlake job (2026-12-16): lights, TVs and music on one system, none of it working; the controller, a
+ * small computer in the rack, was stuck on a fixed network address nobody could find. KZ plugged a monitor and
+ * mouse into it, read the address, brought it back up and reconnected everything. KZ did not install that system.
+ * FAQ questions: Google "People also ask" on "smart home installation near me", Spicewood, 2026-12-29.
+ */
+import TownServicePage from '../../components/sections/TownServicePage.astro';
+import AdviceList from '../../components/sections/AdviceList.astro';
+import TestimonialsSection from '../../components/sections/TestimonialsSection.astro';
+import { REVIEWS_SENTENCE } from '../../data/business';
+import { ERIC_TURNER, GARY_S, ALY_BEYNON } from '../../data/reviews';
+import { SPICEWOOD_HUB, SPICEWOOD_PAGES, others } from '../../data/lake-pages';
+
+const PATH = '/smart-home-installation-spicewood-tx/';
+
+const handover = [
+  { t: 'The program file for your house.', d: 'Without it, the next company may have to start from nothing.' },
+  { t: 'Every login, in your name and email.', d: 'The router, the control system, the cameras and the music.' },
+  { t: 'A list of what is on the network and at what address.', d: 'That one sheet of paper would have saved the Westlake owner a lot of trouble.' },
+  { t: 'Labels on the rack.', d: 'If the internet drops, you should be able to find the right box by reading.' },
+];
+
+const buttons = [
+  { t: 'Leaving', d: 'Lights off, shades down, thermostat back, alarm on. One button by the garage door.' },
+  { t: 'West sun', d: 'Shades on the lake side drop in the late afternoon by themselves and come back up for sunset if you want them to.' },
+  { t: 'Company is here', d: 'Patio lights, music outside and the path lights on together.' },
+  { t: 'Movie', d: 'The screen, the sound and the lights in one press, from a remote a guest can use.' },
+];
+
+const faqs = [
+  {
+    question: 'How much does it cost to install a smart home?',
+    answer: "At KZ Audio & Video, a focused system that runs the TV, the music, streaming and a few rooms of lighting starts around $5,000 to $12,000 installed. Add lighting and motorized shades across the house and a KZ system runs $12,000 to $30,000. The count of light loads and shades moves the price most. In a house that is still at framing, the wire goes in with everything else.",
+  },
+  {
+    question: 'How much does a full smart home cost?',
+    answer: "A whole-home system from KZ Audio & Video, with music in many rooms, a theater, lighting, shades, climate and security on one control system, runs $30,000 to $150,000 or more. You do not have to do it all at once. Build the network and run the wire for the full plan first. Then add the shades or the theater when you are ready, without opening walls.",
+  },
+  {
+    question: 'What are common problems with smart homes?',
+    answer: "Weak Wi-Fi is behind a lot of them. After that: six apps that do not talk to each other, battery shades nobody recharges, and an installer who left without handing over the passwords. The Westlake house on this page had a different one, a controller sitting on a network address nobody knew. KZ Audio & Video starts with the network, puts everything it can on a wire, and gives you the logins in your own name.",
+  },
+  {
+    question: 'How can I turn my house into a smart home?',
+    answer: "Start with the network, because everything else rides on it. Pick one room you use every night and get its TV, sound and lights onto one remote or button. Live with it for a month. Then add what you keep wishing for, which around here is often shades on the west windows. KZ Audio & Video plans the whole house up front, so the first room still fits when you add the tenth.",
+  },
+];
+---
+
+<TownServicePage
+  title="Smart Home Installation Spicewood TX | KZ Audio & Video"
+  description="Smart home installation in Spicewood TX: lighting, shades, thermostats, alarm, TVs and music on one system, with every login in your name. (210) 981-4098."
+  path={PATH}
+  crumb="Smart Home Installation Spicewood TX"
+  serviceName="Smart Home Installation Spicewood"
+  serviceType="Smart home and home control installation"
+  serviceDescription="Home control for lighting, motorized shades, thermostats, security alarm, TVs and music in Spicewood TX, Bee Cave and Lakeway, including fixing systems another company left behind."
+  areas={['Spicewood', 'Bee Cave', 'Lakeway']}
+  hero={{
+    overline: 'Spicewood · Home Control',
+    heading: 'Smart Home Installation in Spicewood, TX',
+    subhead: 'KZ Audio & Video puts lights, shades, climate, the alarm, TVs and music on one system. And if somebody else installed yours and it quit, we fix those too.',
+    src: '/images/projects/canyon-lake-fireplace-tv-wall/canyon-lake-tv-wall-surround-sound.jpg',
+    alt: 'Lake house living room open to the patio, with a TV above a linear fireplace and speakers in the wall, by KZ Audio & Video in Canyon Lake',
+    scrim: 0.55,
+  }}
+  answer={{
+    id: 'spicewood-smart-home-installer',
+    heading: 'Who Installs Smart Homes in Spicewood?',
+    text: `KZ Audio & Video designs, installs and fixes smart home systems in Spicewood, Bee Cave and Lakeway. One system runs your lighting, motorized shades, thermostats, security alarm, TVs, music and theater from a keypad, a touchscreen or your phone. Our crew runs the wire, installs the equipment and programs it, then walks you through every button before we leave. We also take on systems another company put in, like the Westlake house below. At KZ, a focused system starts around $5,000 to $12,000 installed. Lighting, shades and AV across the whole house runs $12,000 to $30,000, and a full whole-home system runs $30,000 to $150,000 or more. KZ has been in business since 1999 and is rated ${REVIEWS_SENTENCE}. It starts with a free in-home consultation and an itemized quote in writing. Call or text (210) 981-4098.`,
+  }}
+  card={{
+    heading: 'Pick a starting point',
+    links: [
+      { label: 'Motorized shades and lighting control', href: '/motorized-shades-lighting-control-san-antonio/' },
+      { label: 'The network everything runs on', href: '/home-network-installation-san-antonio/' },
+      { label: 'A system that stopped working', href: '/av-repair-san-antonio-tx/' },
+      { label: 'Low voltage for a house at framing', href: '/low-voltage-prewire-builders-san-antonio/' },
+    ],
+    more: { label: 'Home automation prices', href: '/home-automation-cost-san-antonio/' },
+  }}
+  faqHeading="Spicewood Smart Home Questions"
+  faqs={faqs}
+  linksOverline="More in Spicewood"
+  linksHeading="What Else KZ Does Out Here"
+  links={[...others(SPICEWOOD_PAGES, PATH), SPICEWOOD_HUB]}
+  cta={{
+    heading: 'Show Us How You Live in the House',
+    body: 'We walk through it with you, pick the buttons worth having, and send an itemized written quote.',
+  }}
+>
+  <AdviceList
+    overline="A Real Job in Westlake"
+    heading="Nothing in the House Would Answer"
+    lead="The lights, the TVs and the music all ran from one home control system, and none of it worked. The controller, a small computer in the rack, was stuck on a network address nobody could find. We plugged in a monitor and a mouse, read the address off the screen, brought the system back up and reconnected everything to it. So whoever installs yours, get these four things before they leave."
+    items={handover}
+    links={[{ label: 'Get a dead system looked at', href: '/av-repair-san-antonio-tx/' }]}
+    photo={{
+      src: '/images/projects/westlake-home-control/home-control-keypad-westlake-austin.jpg',
+      alt: 'Brass keypad with six lit buttons labeled Kitchen, Accents, Pantry, Recess, Stairs and Pendants in a Westlake, Austin home',
+      w: 1200, h: 997,
+      caption: 'A keypad in the Westlake house. Each button says what it does, so a guest can use it.',
+    }}
+  />
+
+  <section class="section bg-charcoal">
+    <div class="container-main">
+      <p class="overline mb-3">Keep It Short</p>
+      <h2 class="font-display text-h2 text-warm-white mb-4">Four Buttons That Get Used at a Lake House</h2>
+      <p class="text-body-lg text-stone mb-10" style="max-width:62ch;">Most people press the same few buttons every day and never touch the rest. We would program these first.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {buttons.map(({ t, d }) => (
+          <div class="card p-6">
+            <h3 class="font-sans font-semibold text-h4 text-warm-white mb-2">{t}</h3>
+            <p class="text-body text-stone leading-relaxed">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <TestimonialsSection title="What Homeowners Say About KZ" featured={ERIC_TURNER} secondary={[GARY_S, ALY_BEYNON]} />
+</TownServicePage>
